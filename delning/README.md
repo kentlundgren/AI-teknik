@@ -5,13 +5,13 @@ Fyra delningsbilder (Open Graph, 1200×630 px, JPEG) som visar samma tabell med 
 | Bild | Markerad kolumn | Avsedd sida | Kopplad till sidan |
 | --- | --- | --- | --- |
 | [og-ai-teknik.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-ai-teknik.jpg) | alla tre | [AI-teknik](https://kentlundgren.github.io/AI-teknik/) | via [`_config.yml`](https://github.com/kentlundgren/AI-teknik/blob/main/_config.yml) i roten (ej verifierat live) |
-| [og-styrfiler.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-styrfiler.jpg) | styrfil | Agents, Del A (`#delA`) | nej, se nedan |
+| [og-styrfiler.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-styrfiler.jpg) | styrfil | [Agents/styrfiler/](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/) (Del A) | ja, via en egen delningssida |
 | [og-skills-filtyper.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-skills-filtyper.jpg) | skill | [Skills](https://kentlundgren.github.io/AI-teknik/Skills/) | ja, ersätter den äldre `Skills/delning/og-skills.jpg`, som ligger kvar |
 | [og-agentfiler.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-agentfiler.jpg) | agentfil | [Agents](https://kentlundgren.github.io/AI-teknik/Agents/) | ja |
 
 Bilderna byggs av [bygg_og_filtyper.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_filtyper.py) (Pillow, teckensnitt från Windows). Kör `python bygg_og_filtyper.py` i den här mappen. Ändra texterna och vilka kolumner som markeras i listorna `KOLUMNER` och `BILDER` överst i skriptet.
 
-`og-styrfiler.jpg` är gjord för länken `Agents/#delA`, men den kan inte kopplas till den adressen utan en egen sida. Delningsbilden hör till en hel sida, inte till ett avsnitt: en adress med `#delC` skickas inte till servern, så en länk till `Agents/#delC` visar samma bild som `Agents/`.
+`og-styrfiler.jpg` hör till `Agents/styrfiler/`, en liten sida som skickar vidare till `Agents/#delA`. Delningsbilden hör till en hel sida, inte till ett avsnitt: en adress med `#delC` skickas inte till servern, så en länk till `Agents/#delC` visar samma bild som `Agents/`.
 
 ## Repo
 
