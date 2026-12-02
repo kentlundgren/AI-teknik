@@ -32,6 +32,8 @@ Dela inte `Agents/#delA` när styrfil-bilden ska följa med: delen efter `#` ski
 
 X, LinkedIn och andra sparar bilden under dess adress. Ändras en bild efter att den delats: höj `?v=N` på bildadressen i sidans `og:image` och `twitter:image` (nu `?v=2`) och dela sidan med ett nytt `?v=N` sist, så att både kortet och bilden hämtas om.
 
+Bilderna används i LinkedIn-artikeln [AGENT:er som styrfil, agentfiler och SKILL](https://www.linkedin.com/pulse/agenter-som-styrfil-agentfiler-och-skill-kent-lundgren-0z2te/), där de tre delningsadresserna länkas.
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/AI-teknik/tree/main/delning

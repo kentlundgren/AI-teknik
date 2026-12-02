@@ -1,7 +1,7 @@
 /*
   script.js – Agents-sidan (index.html).
   UPPDATERING 2026-12-02: två delar (A–B), fokus på styrfiler.
-  UPPDATERING 2026-12-02 (version 1.14): tre delar (A–C). Del C handlar om agentfiler och flera roller i samma uppdrag, med källor, tabell över filformat och förklaringar vid hovring, delningsbild (og-agentfiler.jpg, rubriken agentfiler i gemener), Tabell 1 med agentfil före skill, bildtext i samma ordning, ?v=2 på delningsbildens adress, raden Tre sorters filer i Del A och Del C, länkar till delningsbilderna i Tabell 1, delningsbild för hela sidan (og-agents.jpg: styrfil och agentfiler).
+  UPPDATERING 2026-12-02 (version 1.16): tre delar (A–C). Del C handlar om agentfiler och flera roller i samma uppdrag, med källor, tabell över filformat och förklaringar vid hovring, delningsbild (og-agentfiler.jpg, rubriken agentfiler i gemener), Tabell 1 med agentfil före skill, bildtext i samma ordning, ?v=2 på delningsbildens adress, raden Tre sorters filer i Del A och Del C, länkar till delningsbilderna i Tabell 1, delningsbild för hela sidan (og-agents.jpg: styrfil och agentfiler), länk till LinkedIn-artikeln, ordningen styrfil, agentfil, skill överallt.
 */
 
 document.addEventListener("DOMContentLoaded", function () {

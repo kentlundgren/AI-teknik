@@ -25,7 +25,7 @@ KOLUMNER = [
 
 BILDER = [
     # filnamn, rubrik, underrubrik, markerade kolumner, adress, alt-text
-    ("og-ai-teknik.jpg", "AI-teknik", "Styrfiler, skills och agentfiler för AI-agenter",
+    ("og-ai-teknik.jpg", "AI-teknik", "Styrfiler, agentfiler och skills för AI-agenter",
      (0, 1, 2), "kentlundgren.github.io/AI-teknik"),
     ("og-agents.jpg", "Agents", "Styrfiler och agentfiler: regler och roller",
      (0, 1), "kentlundgren.github.io/AI-teknik/Agents"),

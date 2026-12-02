@@ -1,4 +1,4 @@
 # _config.yml: sajtinställningar för GitHub Pages (Jekyll) i AI-teknik.
 # Bara delningsbilden (Open Graph) för rotsidan, som byggs av README.md.
 # Övriga sidor har egna HTML-taggar och påverkas inte.
-image: https://kentlundgren.github.io/AI-teknik/delning/og-ai-teknik.jpg?v=2
+image: https://kentlundgren.github.io/AI-teknik/delning/og-ai-teknik.jpg?v=3

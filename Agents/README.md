@@ -12,7 +12,7 @@ Skill-diagram, fyra vägar till master och pekar-tabell finns på
 
 - **Del A** – styrfiler vs skills; en tumregel är att styrfiler känns ”alltid inlästa”, med nyans om workspace och närmaste `CLAUDE.md`.
 - **Del B** – var i repot styrfiler och skills placeras; länkar till Skills för pekare och diagram.
-- **Del C** – agentfiler: tre sorters filer (styrfil, skill, agentfil, Tabell 1), vad en agentfil i `.claude/agents/` innehåller, hur flera agenter placeras i ett projekt och var de ligger i Claude Code, Cursor, Codex och Gemini CLI (Tabell 2), frontmatter kontra TOML (Tabell 3, med förklaringar vid hovring), perspektiv-agenter med [partidebatten 2 december 2026](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) som prövat exempel, Diagram 1, vad debatten visade och fem källor.
+- **Del C** – agentfiler: tre sorters filer (styrfil, agentfil, skill, Tabell 1), vad en agentfil i `.claude/agents/` innehåller, hur flera agenter placeras i ett projekt och var de ligger i Claude Code, Cursor, Codex och Gemini CLI (Tabell 2), frontmatter kontra TOML (Tabell 3, med förklaringar vid hovring), perspektiv-agenter med [partidebatten 2 december 2026](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) som prövat exempel, Diagram 1, vad debatten visade och fem källor.
 
 Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
@@ -20,7 +20,7 @@ Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
 | Fil | Roll |
 | --- | --- |
-| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/) | Innehåll Del A–C, sidram (version 1.14) |
+| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/) | Innehåll Del A–C, sidram (version 1.16) |
 | [styles.css](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/styles.css) | Utseende (importerar Skills-tema) |
 | [script.js](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/script.js) | Tre flikar, teknikmodal, omdirigering av gamla `#b-` och `#c-`-ankare till Skills |
 
@@ -35,6 +35,8 @@ Delningsbilden hör till en hel sida. Delen efter `#` skickas inte till servern,
 | Hela sidan | [Agents/](https://kentlundgren.github.io/AI-teknik/Agents/) | [styrfil och agentfiler](https://kentlundgren.github.io/AI-teknik/delning/og-agents.jpg) | Del A |
 
 Skills har egen adress och bild: [Skills/](https://kentlundgren.github.io/AI-teknik/Skills/) med [skill-bilden](https://kentlundgren.github.io/AI-teknik/delning/og-skills-filtyper.jpg). Alla fem bilderna och hur de byggs finns i [delning/](https://github.com/kentlundgren/AI-teknik/tree/main/delning).
+
+LinkedIn-artikeln om samma ämne: [AGENT:er som styrfil, agentfiler och SKILL](https://www.linkedin.com/pulse/agenter-som-styrfil-agentfiler-och-skill-kent-lundgren-0z2te/).
 
 ## Repo
 
