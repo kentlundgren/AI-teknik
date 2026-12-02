@@ -20,7 +20,7 @@ Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
 | Fil | Roll |
 | --- | --- |
-| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/) | Innehåll Del A–C, sidram (version 1.10) |
+| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/) | Innehåll Del A–C, sidram (version 1.11) |
 | [styles.css](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/styles.css) | Utseende (importerar Skills-tema) |
 | [script.js](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/script.js) | Tre flikar, teknikmodal, omdirigering av gamla `#b-` och `#c-`-ankare till Skills |
 

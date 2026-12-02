@@ -8,7 +8,7 @@ Dela adressen `Agents/agentfiler/` när bilden ska följa med.
 
 | Fil | Innehåll |
 | --- | --- |
-| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/) | Delningstaggar, vidarebefordran och sidramen (version 1.0) |
+| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/) | Delningstaggar, vidarebefordran och sidramen (version 1.1) |
 
 ## Repo
 

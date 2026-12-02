@@ -26,6 +26,10 @@ Dela den adress som har rätt bild. Besökaren hamnar på rätt ställe i alla f
 
 Dela inte `Agents/#delA` eller `Agents/#delC` när bilden ska följa med: delen efter `#` skickas inte till servern, så den adressen visar bilden för hela Agents-sidan (agentfiler). Länkarna med `#` fungerar fortfarande för den som klickar.
 
+## Om en bild redan är delad
+
+X, LinkedIn och andra sparar bilden under dess adress. Ändras en bild efter att den delats: höj `?v=N` på bildadressen i sidans `og:image` och `twitter:image` (nu `?v=2`) och dela sidan med ett nytt `?v=N` sist, så att både kortet och bilden hämtas om.
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/AI-teknik/tree/main/delning

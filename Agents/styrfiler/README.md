@@ -8,7 +8,7 @@ Dela adressen `Agents/styrfiler/` när bilden ska följa med.
 
 | Fil | Innehåll |
 | --- | --- |
-| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/) | Delningstaggar, vidarebefordran och sidramen (version 1.0) |
+| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/) | Delningstaggar, vidarebefordran och sidramen (version 1.1) |
 
 ## Repo
 
