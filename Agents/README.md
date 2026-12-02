@@ -1,31 +1,27 @@
-# Agents – AGENTS.md, CLAUDE.md och vägen till skills
+# Agents – AGENTS.md och CLAUDE.md
 
 **Live-sida (GitHub Pages):** [https://kentlundgren.github.io/AI-teknik/Agents/](https://kentlundgren.github.io/AI-teknik/Agents/)
 
-Pedagogisk sida som kompletterar [Skills/](../Skills/): här handlar det om **styrfiler**
-(`AGENTS.md`, `CLAUDE.md`, Cursor-regler) och om **pekar-skills** så att master-skills i
-[`.claude/skills/`](../.claude/skills/) nås från andra repon på datorn.
+Pedagogisk sida om **styrfiler**: vad som ligger i kontexten hela sessionen
+(`AGENTS.md`, `CLAUDE.md`, Cursor-regler) kontra **skills** som laddas vid behov.
+
+Skill-diagram, fyra vägar till master och pekar-tabell finns på
+[Skills/, Del A](https://kentlundgren.github.io/AI-teknik/Skills/#a-ai-teknik-diagram-rubrik).
 
 ## Delar på live-sidan
 
-- **Del A** – skillnad mellan `AGENTS.md` och `CLAUDE.md`, vad som typiskt laddas varje tur respektive vid behov.
-- **Del B** – flöde och tabell: hur agenten hittar AI-teknik-skills från vilket kentlundgren-repo som helst.
-- **Del C** – pekar-skills, inkl. `humanizer-ton` och `ai-prompt-modes` (2026-12-02).
+- **Del A** – styrfiler vs skills; din tumregel ”alltid inläst” med nyans om workspace och närmaste `CLAUDE.md`.
+- **Del B** – var i repot du lägger vad; länkar till Skills för pekare och diagram.
 
-Kanonisk kort text för hela AI-teknik-repot: [`../AGENTS.md`](../AGENTS.md).
+Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
 ## Filer i mappen
 
 | Fil | Roll |
 | --- | --- |
-| `index.html` | Innehåll Del A–C, sidram |
-| `styles.css` | Utseende (importerar Skills-tema + flödesdiagram) |
-| `script.js` | Flikar, teknikmodal, rubrikankare |
-
-## Relaterat
-
-- [Skills – hur skills fungerar](https://kentlundgren.github.io/AI-teknik/Skills/)
-- [Katalog över skills i repot](../.claude/skills/README.md)
+| `index.html` | Innehåll Del A–B, sidram |
+| `styles.css` | Utseende (importerar Skills-tema) |
+| `script.js` | Flikar, teknikmodal, omdirigering av gamla `#b-`/`#c-`-ankare till Skills |
 
 ## Repo
 

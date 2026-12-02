@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agents – AGENTS.md, CLAUDE.md och vägen till AI-teknik-skills</title>
-  <meta name="description" content="Pedagogisk översikt: skillnaden mellan AGENTS.md och CLAUDE.md, vilka filer som laddas i Cursor och Claude Code, och hur pekar-skills gör att skills i AI-teknik nås från andra repon." />
+  <title>Agents – AGENTS.md och CLAUDE.md</title>
+  <meta name="description" content="Pedagogisk översikt: skillnaden mellan AGENTS.md och CLAUDE.md, vilka styrfiler som laddas i varje session kontra skills som laddas vid behov." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,20 +19,19 @@
   <header class="site-header">
     <div class="container">
       <p class="eyebrow">Projekt: AI-teknik · Styrfiler för agenter</p>
-      <h1>Agents – AGENTS.md, CLAUDE.md och vägen till skills</h1>
+      <h1>Agents – AGENTS.md och CLAUDE.md</h1>
       <p class="lead">
-        Den här sidan beskriver <strong>styrfiler</strong> som AI-agenter kan läsa i början av
-        en session – inte själva <code>SKILL.md</code>-modulerna. Tre delar:
-        <strong>Del A</strong> skillnaden mellan <code>AGENTS.md</code> och
-        <code>CLAUDE.md</code>, <strong>Del B</strong> hur du hittar skills i
-        <a href="https://github.com/kentlundgren/AI-teknik/tree/main/.claude/skills" target="_blank" rel="noopener">AI-teknik/.claude/skills</a>
-        från vilket repo som helst, och <strong>Del C</strong> pekar-skills (tunna kopior
-        på datorn).
+        Den här sidan handlar om <strong>styrfiler</strong> – korta regler som ofta ligger
+        i kontexten hela sessionen. Den handlar <em>inte</em> om <code>SKILL.md</code>
+        (det är <a href="../Skills/">Skills-sidan</a>, inkl.
+        <a href="../Skills/#a-ai-teknik-diagram-rubrik">vägen till AI-teknik-skills</a>).
+        Två delar: <strong>Del A</strong> vad som laddas alltid respektive vid behov,
+        <strong>Del B</strong> var du lägger styrfiler i ett repo.
       </p>
       <p class="related">
         Systersidor:
-        <a href="../Skills/">Skills</a> (vad en skill är och var skills bor) ·
-        <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md i rot</a> (kanonisk kort text för Cursor)
+        <a href="../Skills/">Skills</a> ·
+        <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md i rot</a> (kanonisk text för Cursor i AI-teknik)
       </p>
     </div>
   </header>
@@ -40,245 +39,177 @@
   <main class="container">
 
     <div class="toggle" role="tablist" aria-label="Välj del">
-      <button class="toggle-btn is-active" id="btn-a" role="tab" aria-selected="true" aria-controls="part-a">Del A · AGENTS.md och CLAUDE.md</button>
-      <button class="toggle-btn" id="btn-b" role="tab" aria-selected="false" aria-controls="part-b">Del B · Hitta AI-teknik-skills</button>
-      <button class="toggle-btn" id="btn-c" role="tab" aria-selected="false" aria-controls="part-c">Del C · Pekar-skills</button>
+      <button class="toggle-btn is-active" id="btn-a" role="tab" aria-selected="true" aria-controls="part-a">Del A · Alltid inläst kontra vid behov</button>
+      <button class="toggle-btn" id="btn-b" role="tab" aria-selected="false" aria-controls="part-b">Del B · Var i repot</button>
     </div>
 
     <section id="part-a" class="part" role="tabpanel" aria-labelledby="btn-a">
       <section class="card highlight" aria-labelledby="a-intro-rubrik">
-        <h2 id="a-intro-rubrik">Del A · Två filnamn, liknande syfte</h2>
+        <h2 id="a-intro-rubrik">Del A · Din tumregel stämmer – med en nyans</h2>
         <p>
-          <code>AGENTS.md</code> och <code>CLAUDE.md</code> är båda avsedda som <strong>kort
-          agentminne</strong> för ett repo: regler, struktur, var saker ligger. De är
-          <em>inte</em> samma fil och de laddas inte av samma verktyg på samma sätt.
-          Kent ser dem som samma <em>roll</em> (beskriv hur agenten ska arbeta), men
-          <code>AGENTS.md</code> riktar sig till fler agentytor (Cursor, Grok Build m.fl.),
-          medan <code>CLAUDE.md</code> följer Claude Codes konvention.
+          <code>AGENTS.md</code> och <code>CLAUDE.md</code> är till för att ligga
+          <strong>tidigt i kontexten</strong> under en session – till skillnad från
+          <code>SKILL.md</code>, där agenten först ser en kort <code>description</code>
+          och läser hela skillen <strong>först när uppgiften passar</strong>.
+        </p>
+        <p>
+          Du tänker rätt: styrfiler ska kännas ”alltid på” för det repor eller den mapp
+          du arbetar i. Det som behöver nyanseras är <em>vilka</em> filer som faktiskt
+          plockas in – inte varje <code>CLAUDE.md</code> i hela trädet samtidigt, utan
+          det som gäller <strong>öppen workspace</strong> (Cursor) eller
+          <strong>projektrot / närmaste mapp</strong> (Claude Code).
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="a-alltid-rubrik">
+        <h2 id="a-alltid-rubrik">Styrfiler vs skills</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Typ</th>
+                <th>Typiskt läge</th>
+                <th>Kostnad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code> (repo du öppnat i Cursor)</td>
+                <td><strong>Varje tur</strong> i den workspace</td>
+                <td>Håll kort – hela repots minne</td>
+              </tr>
+              <tr>
+                <td><code>.cursor/rules/*.mdc</code> (samma repo)</td>
+                <td><strong>Alltid</strong> när regeln är ”always applied”</td>
+                <td>Samma som ovan</td>
+              </tr>
+              <tr>
+                <td><code>CLAUDE.md</code> (Claude Code)</td>
+                <td><strong>Vid projektstart</strong> och för närmaste giltiga mapp längs sökvägen du jobbar i – inte alla undermappers filer på en gång</td>
+                <td>Flera <code>CLAUDE.md</code> i samma repo är okej, men bara relevanta laddas</td>
+              </tr>
+              <tr>
+                <td><code>SKILL.md</code></td>
+                <td><strong>Vid behov</strong> (matchning + uttrycklig läsning)</td>
+                <td>Stora skills ska inte klistras in i <code>AGENTS.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="formula">
+          Styrfiler = bakgrund · Skills = verktyg du plockar fram när de behövs
         </p>
       </section>
 
       <section class="card" aria-labelledby="a-jamforelse-rubrik">
-        <h2 id="a-jamforelse-rubrik">Vad laddas när – en tumregel</h2>
+        <h2 id="a-jamforelse-rubrik">AGENTS.md och CLAUDE.md – samma roll, olika läsare</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Fil</th>
-                <th>Verktyg som typiskt läser den</th>
-                <th>När</th>
+                <th>Verktyg</th>
                 <th>AI-teknik i dag</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><code>AGENTS.md</code> (rot)</td>
-                <td>Cursor (workspace rules), vissa andra agenter</td>
-                <td>Ofta <strong>varje tur</strong> i repot som är öppet</td>
+                <td><code>AGENTS.md</code> i rot</td>
+                <td>Cursor, Grok Build m.fl.</td>
                 <td><a href="https://github.com/kentlundgren/AI-teknik/blob/main/AGENTS.md" target="_blank" rel="noopener">finns</a></td>
               </tr>
               <tr>
-                <td><code>CLAUDE.md</code> (rot eller mapp)</td>
+                <td><code>CLAUDE.md</code></td>
                 <td>Claude Code</td>
-                <td>Vid projektstart / när rot eller närmaste mapp används</td>
-                <td>Ingen i rot; undermappar t.ex. <code>Presentationer/</code></td>
-              </tr>
-              <tr>
-                <td><code>.cursor/rules/*.mdc</code></td>
-                <td>Cursor</td>
-                <td>Alltid applicerade regler (t.ex. sidram för HTML)</td>
-                <td><code>.cursor/rules/horn-lankar-github-teknik.mdc</code></td>
-              </tr>
-              <tr>
-                <td><code>.claude/skills/*/SKILL.md</code></td>
-                <td>Cursor, Claude Code</td>
-                <td><strong>Vid behov</strong> – utlöst av <code>description</code> eller explicit läsning</td>
-                <td>Masterkatalog för Kent-skills</td>
+                <td>T.ex. <code>Presentationer/CLAUDE.md</code> – ingen i rot</td>
               </tr>
               <tr>
                 <td><code>RAG/agents.md</code></td>
-                <td>Cursor/RAG-sessioner i den mappen</td>
-                <td>RAG-policy, inte samma som rot-<code>AGENTS.md</code></td>
-                <td>Egen policy</td>
+                <td>RAG-arbete i den mappen</td>
+                <td>Egen policy – inte rot-<code>AGENTS.md</code></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          GitHub-kontot samlar repon – det <strong>laddar inte</strong> automatiskt skills från
-          AI-teknik i ett annat repo. Kopplingen skapas av <em>var du arbetar</em> och ev.
-          <a href="#delC">pekar-skills</a> på datorn.
+          Kent ser dem som samma <em>slags</em> dokument (agentminne för ett repo), men
+          duplicerar inte innehåll mellan dem – <strong>peka</strong> i stället.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="a-overliggande-rubrik">
+        <h2 id="a-overliggande-rubrik">”Överliggande” filer – vad som gäller i praktiken</h2>
+        <ul class="phases">
+          <li><strong>Cursor med ett repo öppet:</strong> rotens <code>AGENTS.md</code> + ev. globala user rules + <code>.cursor/rules</code>. En annan maps <code>AGENTS.md</code> laddas inte bara för att den finns högre upp i OneDrive – det är <em>workspace-roten</em> som styr.</li>
+          <li><strong>Flera repo-rötter (multi-root workspace):</strong> varje rot kan ha sin egen <code>AGENTS.md</code> – då gäller flera styrfiler samtidigt.</li>
+          <li><strong>Claude Code i en undermapp:</strong> närmaste <code>CLAUDE.md</code> (och ofta projektroten) följer med; syskon-undermappers <code>CLAUDE.md</code> laddas inte utan att du arbetar där.</li>
+          <li><strong>Skills:</strong> se <a href="../Skills/#b-intro-rubrik">progressiv laddning</a> – kort lista i metadata, full fil vid behov.</li>
+        </ul>
+        <p class="note">
+          Verktygen utvecklas. Tabellen ovan beskriver hur Kent använder Cursor och
+          Claude Code 2026-12-02, inte en garanti för alla agenter.
         </p>
       </section>
 
       <section class="card" aria-labelledby="a-dubbel-rubrik">
-        <h2 id="a-dubbel-rubrik">Undvik dubletter</h2>
+        <h2 id="a-dubbel-rubrik">Kort AGENTS.md, peka till skills</h2>
         <p>
-          Skriv regeln <strong>en gång</strong> (i skill eller i en styrfil) och <strong>peka</strong>
-          från övriga ställen. Kopiera inte hela <code>humanizer-ton</code> in i
-          <code>AGENTS.md</code> – det kostar tokens varje tur. I AI-teknik står i stället
-          <em>när</em> agenten ska öppna full <code>SKILL.md</code>.
+          I AI-teknik står i <code>AGENTS.md</code> <em>när</em> agenten ska öppna
+          <code>humanizer-ton</code> eller <code>ai-prompt-modes</code> – inte hela
+          procedurerna. Det följer samma princip som den här sidan: styrfilen alltid
+          kort; skillen vid behov.
         </p>
       </section>
     </section>
 
     <section id="part-b" class="part is-hidden" role="tabpanel" aria-labelledby="btn-b">
       <section class="card highlight" aria-labelledby="b-intro-rubrik">
-        <h2 id="b-intro-rubrik">Del B · Så hittar en agent till AI-teknik-skills</h2>
-        <p>
-          Oavsett vilket <a href="https://github.com/kentlundgren" target="_blank" rel="noopener">kentlundgren</a>-repo
-          du har öppet, finns masterkopian ofta här:
-          <a href="https://github.com/kentlundgren/AI-teknik/tree/main/.claude/skills" target="_blank" rel="noopener">.claude/skills/</a>.
-          Nedan: tre startpunkter (globalt, session, konto) och målet
-          <strong>full SKILL.md i AI-teknik</strong>.
-        </p>
-      </section>
-
-      <section class="card" aria-labelledby="b-diagram-rubrik">
-        <h2 id="b-diagram-rubrik">Flöde (förenklad)</h2>
-        <div class="flowchart-wrap">
-          <div class="flowchart">
-            <div class="flow-row">
-              <div class="flow-node">
-                <strong>Ny session</strong>
-                Vilken mapp är öppen?
-              </div>
-            </div>
-            <div class="flow-row">
-              <div class="flow-node">
-                <strong>AI-teknik</strong>
-                <small>Repots <code>.claude/skills/*</code></small>
-              </div>
-              <div class="flow-node">
-                <strong>Annat repo</strong>
-                <small>Det repots skills, om de finns</small>
-              </div>
-              <div class="flow-node">
-                <strong><code>~/.claude/skills/</code></strong>
-                <small>Globalt på datorn</small>
-              </div>
-              <div class="flow-node">
-                <strong>Claude-konto</strong>
-                <small>Uppladdade / synced skills</small>
-              </div>
-            </div>
-            <div class="flow-arrow-row">↓ &nbsp; ↓ &nbsp; ↓</div>
-            <div class="flow-row">
-              <div class="flow-node flow-target">
-                <strong>Full SKILL.md</strong>
-                <small>AI-teknik (master)</small>
-              </div>
-              <div class="flow-node">
-                <strong>Lokala skills</strong>
-                <small>bara det repot</small>
-              </div>
-              <div class="flow-node">
-                <strong>Pekare</strong>
-                <small>Agenten läser enligt pekaren → master</small>
-              </div>
-              <div class="flow-node">
-                <strong>Kontots kopia</strong>
-                <small>Egen version – synka medvetet</small>
-              </div>
-            </div>
-            <p class="flow-caption">Gamla <code>humanizer_ton</code> (underscore) är avvecklad – använd <code>humanizer-ton</code>.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="b-vagar-rubrik">
-        <h2 id="b-vagar-rubrik">Fyra vägar</h2>
+        <h2 id="b-intro-rubrik">Del B · Var du lägger vad</h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Väg</th><th>När den funkar</th><th>Exempel</th></tr>
+              <tr><th>Behov</th><th>Fil / plats</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>1. Öppna AI-teknik</td>
-                <td>Cursor / Claude Code i den mappen</td>
-                <td><code>humanizer-ton</code>, <code>ai-prompt-modes</code>, alla skills i katalogen</td>
+                <td>Regler för Cursor (hela repot)</td>
+                <td><code>AGENTS.md</code> i rot</td>
               </tr>
               <tr>
-                <td>2. Pekar-skill globalt</td>
-                <td>Annat repo öppet; pekare i <code>%USERPROFILE%\.claude\skills\</code></td>
-                <td><code>kent-ai-arbetssatt</code>, <code>humanizer-ton</code> (sedan 2026-12-02)</td>
+                <td>Regler för Claude Code (projekt eller delmapp)</td>
+                <td><code>CLAUDE.md</code></td>
               </tr>
               <tr>
-                <td>3. Läs via URL/sökväg</td>
-                <td>Agenten får läsa fil (nätverk eller lokal sökväg)</td>
-                <td>Länk i <code>AGENTS.md</code> eller användarens begäran</td>
+                <td>Återanvändbar metod eller procedur</td>
+                <td><code>.claude/skills/&lt;namn&gt;/SKILL.md</code></td>
               </tr>
               <tr>
-                <td>4. Claude-kontot</td>
-                <td>claude.ai, Cowork, synced</td>
-                <td>Sparad <code>humanizer-ton</code> – håll versionsnummer i synk med GitHub</td>
+                <td>Skill ska gälla alla repon på datorn</td>
+                <td>Tunn pekare i <code>%USERPROFILE%\.claude\skills\</code> – se <a href="../Skills/#a-pekare-rubrik">Skills</a></td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
-    </section>
 
-    <section id="part-c" class="part is-hidden" role="tabpanel" aria-labelledby="btn-c">
-      <section class="card highlight" aria-labelledby="c-intro-rubrik">
-        <h2 id="c-intro-rubrik">Del C · Pekar-skills</h2>
+      <section class="card" aria-labelledby="b-skills-lank-rubrik">
+        <h2 id="b-skills-lank-rubrik">Skills och diagram – på Skills-sidan</h2>
         <p>
-          En <strong>pekare</strong> är en kort <code>SKILL.md</code> i
-          <code>C:\Users\&lt;du&gt;\.claude\skills\&lt;namn&gt;\</code> som säger:
-          läs masterfilen i AI-teknik. En källa till sanning på GitHub, funktion i alla repon.
-          Modell: <code>kent-manadsrapport</code>, <code>kent-ai-arbetssatt</code>.
+          Flöde (globalt, öppet repo, konto), fyra vägar till master och pekar-tabellen
+          ligger på Skills, Del A:
         </p>
-      </section>
-
-      <section class="card" aria-labelledby="c-exempel-rubrik">
-        <h2 id="c-exempel-rubrik">humanizer-ton och ai-prompt-modes (2026-12-02)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Skill</th><th>Master (GitHub)</th><th>Global pekare</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>humanizer-ton</code></td>
-                <td><a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/humanizer-ton/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td>
-                <td><code>%USERPROFILE%\.claude\skills\humanizer-ton\</code></td>
-              </tr>
-              <tr>
-                <td><code>ai-prompt-modes</code></td>
-                <td><a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/ai-prompt-modes/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td>
-                <td><code>%USERPROFILE%\.claude\skills\ai-prompt-modes\</code></td>
-              </tr>
-              <tr>
-                <td><code>humanizer_ton</code> <span class="badge-deprecated">legacy</span></td>
-                <td>—</td>
-                <td>Omdirigering till <code>humanizer-ton</code>; arkiv: <code>SKILL_archived_2026-12-02.md</code></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Pekarens <code>description</code> ska trigga som skillen – men brödtexten instruerar:
-          öppna masterfilen. Kör <strong>inte</strong> blader/humanizer parallellt med
-          humanizer-ton (står i båda skills och i <code>AGENTS.md</code>).
-        </p>
-      </section>
-
-      <section class="card" aria-labelledby="c-skapa-rubrik">
-        <h2 id="c-skapa-rubrik">Skapa en ny pekare</h2>
-        <ol class="phases">
-          <li>Bygg och versionshantera master i <code>AI-teknik/.claude/skills/&lt;namn&gt;/</code>.</li>
-          <li>Skapa <code>%USERPROFILE%\.claude\skills\&lt;namn&gt;\SKILL.md</code> med frontmatter + tre rader: GitHub, lokal sökväg, «läs master».</li>
-          <li>Duplicera inte hela skillen globalt om master redan finns i AI-teknik.</li>
-          <li>Dokumentera i <a href="../.claude/skills/README.md">skills-katalogen</a> om skillen hör till hela ekosystemet.</li>
-        </ol>
+        <ul class="phases">
+          <li><a href="../Skills/#a-ai-teknik-diagram-rubrik">Diagram: hitta AI-teknik-skills</a></li>
+          <li><a href="../Skills/#a-vagar-rubrik">Fyra vägar</a></li>
+          <li><a href="../Skills/#a-pekare-rubrik">Pekar-skills</a></li>
+        </ul>
       </section>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.0 · 2026-12-02 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.1 · 2026-12-02 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
@@ -288,31 +219,22 @@
     <div class="modal">
       <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
       <h2 id="techTitle">Hur den här sidan är byggd</h2>
-      <p>Två delar: tekniken i sidan och metoden bakom innehållet.</p>
       <h3 class="tech-section-title">Tekniken</h3>
       <div class="tech-grid">
         <div class="tech-card">
           <h3>Tre filer</h3>
-          <p><code>index.html</code>, <code>styles.css</code> (importerar temat från <code>../Skills/styles.css</code>) och <code>script.js</code>. Inga ramverk.</p>
+          <p><code>index.html</code>, <code>styles.css</code> (importerar Skills-tema), <code>script.js</code>.</p>
         </div>
         <div class="tech-card">
-          <h3>Delar A–C</h3>
-          <p>Flikar med klassen <code>is-hidden</code> och hash-länkar <code>#delA</code>–<code>#delC</code>. Rubriker med klickbart <code>#</code>.</p>
-        </div>
-        <div class="tech-card">
-          <h3>Flödesdiagram</h3>
-          <p>HTML och flexbox – ingen Mermaid – så sidan fungerar offline på GitHub Pages.</p>
+          <h3>Version 1.1</h3>
+          <p>Skill-diagram och pekare flyttades till Skills Del A. Den här sidan fokuserar på styrfiler.</p>
         </div>
       </div>
       <h3 class="tech-section-title">Metoden</h3>
       <div class="tech-grid">
         <div class="tech-card">
-          <h3>Systersida Skills</h3>
-          <p>Samma sidram (brödsmulor, hörn, versionsrad, teknikruta). Innehållet kompletterar Del A om var skills bor.</p>
-        </div>
-        <div class="tech-card">
-          <h3>En masterkopia</h3>
-          <p>Skills beskrivs och länkas; full <code>SKILL.md</code> ligger bara under <code>.claude/skills/</code>.</p>
+          <h3>En fråga i taget</h3>
+          <p>Kents undran om ”alltid inläst” blev eget avsnitt under Del A; skills-hantering hör hemma på Skills.</p>
         </div>
       </div>
     </div>

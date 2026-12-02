@@ -1,15 +1,13 @@
 /*
   script.js – Agents-sidan (index.html).
-  UPPDATERING 2026-12-02: tre delar (A–C), teknikmodal, rubrikankare.
-  Växling mellan delar + #delA / #delB / #delC. Ingen extern kod.
+  UPPDATERING 2026-12-02: två delar (A–B), fokus på styrfiler.
 */
 
 document.addEventListener("DOMContentLoaded", function () {
 
   const flikar = [
     { knapp: document.getElementById("btn-a"), del: document.getElementById("part-a"), hash: "delA" },
-    { knapp: document.getElementById("btn-b"), del: document.getElementById("part-b"), hash: "delB" },
-    { knapp: document.getElementById("btn-c"), del: document.getElementById("part-c"), hash: "delC" }
+    { knapp: document.getElementById("btn-b"), del: document.getElementById("part-b"), hash: "delB" }
   ];
 
   function visaDel(valtIndex) {
@@ -32,10 +30,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const hash = location.hash.replace("#", "");
     let index = 0;
     if (hash === "delB") index = 1;
-    else if (hash === "delC") index = 2;
-    else if (hash.startsWith("b-") || hash.startsWith("c-") || hash.startsWith("a-")) {
-      if (hash.startsWith("b-")) index = 1;
-      else if (hash.startsWith("c-")) index = 2;
+    else if (hash.startsWith("b-")) index = 1;
+    else if (hash.startsWith("a-")) index = 0;
+    // Tidigare del B/C på Agents – innehållet flyttades till Skills
+    if (hash === "b-diagram-rubrik" || hash === "b-vagar-rubrik" || hash.startsWith("c-")) {
+      window.location.href = "../Skills/#a-ai-teknik-diagram-rubrik";
+      return;
     }
     visaDel(index);
     if (hash && document.getElementById(hash)) {

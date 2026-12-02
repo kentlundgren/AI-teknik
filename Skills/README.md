@@ -16,7 +16,10 @@ går att länka till direkt:
 [#delC](https://kentlundgren.github.io/AI-teknik/Skills/#delC) och
 [#delD](https://kentlundgren.github.io/AI-teknik/Skills/#delD).
 
-- **Del A – Var skills bor och hur de nås.** De fyra platserna på disken
+- **Del A – Var skills bor och hur de nås.** Inkl. diagram och tabeller om vägen till
+  [AI-teknik-skills från annat repo](https://kentlundgren.github.io/AI-teknik/Skills/#a-ai-teknik-diagram-rubrik)
+  samt [pekar-skills](https://kentlundgren.github.io/AI-teknik/Skills/#a-pekare-rubrik).
+  De fyra platserna på disken
   (`.cursor\skills-cursor\`, `.cursor\skills\`, `.claude\skills\` och
   `.claude\plugins\marketplaces\…`), varför Cursor även kan läsa `.claude`-skills
   (gemensamt `SKILL.md`-format + flera läsare), samt skillnaden mellan **global**
@@ -83,6 +86,7 @@ version för version.
 
 ## Relaterat
 
+- Systersida: [Agents](https://kentlundgren.github.io/AI-teknik/Agents/) – `AGENTS.md` och `CLAUDE.md` (styrfiler, alltid i kontext kontra skills vid behov).
 - Systersida: [Claude-kompassen](https://kentlundgren.github.io/AI-teknik/AI_modeller/Claude/olika_Claude_modeller/) beskriver arbetssättet (ytor, Cursor, Git och GitHub); den här sidan beskriver verktyget skills.
 - Projektets startsida: [`../README.md`](../README.md)
 - RAG-delen: [`../RAG/`](../RAG/)

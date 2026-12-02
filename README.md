@@ -22,8 +22,8 @@ Projektet är under uppbyggnad och kommer att växa över tid med fler tekniker,
   **Live-sida (GitHub Pages):**
   - Skills-översikt: https://kentlundgren.github.io/AI-teknik/Skills/
 
-- **[Agents – AGENTS.md, CLAUDE.md och pekar-skills](./Agents/)**
-  Hur styrfiler laddas i Cursor och Claude Code, och hur skills i `.claude/skills/` nås från andra repon.
+- **[Agents – AGENTS.md och CLAUDE.md](./Agents/)**
+  Styrfiler som ligger i kontexten hela sessionen, till skillnad från skills (Skills-sidan).
   **Live-sida (GitHub Pages):**
   - Agents-översikt: https://kentlundgren.github.io/AI-teknik/Agents/
 
