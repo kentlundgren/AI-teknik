@@ -38,6 +38,16 @@ Sidan ska också ha `index.html` som startsida i mappen (då visar mappens adres
 GitHub Pages sidan; lokalt visar `file:///…/mapp/` bara en fillista) och en README
 med live-länken överst och `## Repo` sist.
 
+## Ton på pedagogiska sidor (Skills, Agents, RAG)
+
+Texten ska kunna läsas av **vem som helst** som hittar sidan på GitHub Pages, inte
+som svar i en privat chatt. Undvik formuleringar som ”du tänker rätt”, ”din tumregel”
+eller andra direkta tilltal utan nytta. Använd neutral form: tumregel, ”en vanlig
+uppfattning”, passiv eller ”läsaren”. Sökvägar får gärna ha platshållaren
+`C:\Users\<du>\` där det är teknisk dokumentation. Namn på avsändaren hör hemma i
+versionsraden och i teknikrutan om metoden, inte i undervisningstexten – om det inte
+är nödvändigt för förståelsen (t.ex. signerade exempel).
+
 ## Länkar i löptext (mörkt tema)
 
 På pedagogiska sidor med mörk bakgrund (mönster `Skills/` och `RAG/`): länkar i

@@ -26,7 +26,7 @@
         (det är <a href="../Skills/">Skills-sidan</a>, inkl.
         <a href="../Skills/#a-ai-teknik-diagram-rubrik">vägen till AI-teknik-skills</a>).
         Två delar: <strong>Del A</strong> vad som laddas alltid respektive vid behov,
-        <strong>Del B</strong> var du lägger styrfiler i ett repo.
+        <strong>Del B</strong> var styrfiler placeras i ett repo.
       </p>
       <p class="related">
         Systersidor:
@@ -45,7 +45,7 @@
 
     <section id="part-a" class="part" role="tabpanel" aria-labelledby="btn-a">
       <section class="card highlight" aria-labelledby="a-intro-rubrik">
-        <h2 id="a-intro-rubrik">Del A · Din tumregel stämmer – med en nyans</h2>
+        <h2 id="a-intro-rubrik">Del A · Styrfiler ”alltid på” – med en nyans</h2>
         <p>
           <code>AGENTS.md</code> och <code>CLAUDE.md</code> är till för att ligga
           <strong>tidigt i kontexten</strong> under en session – till skillnad från
@@ -53,8 +53,8 @@
           och läser hela skillen <strong>först när uppgiften passar</strong>.
         </p>
         <p>
-          Du tänker rätt: styrfiler ska kännas ”alltid på” för det repor eller den mapp
-          du arbetar i. Det som behöver nyanseras är <em>vilka</em> filer som faktiskt
+          En vanlig tumregel: styrfiler ska upplevas som ”alltid på” för det repo eller
+          den mapp sessionen arbetar i. Nyansen är <em>vilka</em> filer som faktiskt
           plockas in – inte varje <code>CLAUDE.md</code> i hela trädet samtidigt, utan
           det som gäller <strong>öppen workspace</strong> (Cursor) eller
           <strong>projektrot / närmaste mapp</strong> (Claude Code).
@@ -74,7 +74,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>AGENTS.md</code> (repo du öppnat i Cursor)</td>
+                <td><code>AGENTS.md</code> (repo som är öppet i Cursor)</td>
                 <td><strong>Varje tur</strong> i den workspace</td>
                 <td>Håll kort – hela repots minne</td>
               </tr>
@@ -85,7 +85,7 @@
               </tr>
               <tr>
                 <td><code>CLAUDE.md</code> (Claude Code)</td>
-                <td><strong>Vid projektstart</strong> och för närmaste giltiga mapp längs sökvägen du jobbar i – inte alla undermappers filer på en gång</td>
+                <td><strong>Vid projektstart</strong> och för närmaste giltiga mapp längs aktuell sökväg – inte alla undermappers filer på en gång</td>
                 <td>Flera <code>CLAUDE.md</code> i samma repo är okej, men bara relevanta laddas</td>
               </tr>
               <tr>
@@ -97,7 +97,7 @@
           </table>
         </div>
         <p class="formula">
-          Styrfiler = bakgrund · Skills = verktyg du plockar fram när de behövs
+          Styrfiler = bakgrund · Skills = verktyg som plockas fram vid behov
         </p>
       </section>
 
@@ -132,8 +132,8 @@
           </table>
         </div>
         <p>
-          Kent ser dem som samma <em>slags</em> dokument (agentminne för ett repo), men
-          duplicerar inte innehåll mellan dem – <strong>peka</strong> i stället.
+          De kan ses som samma <em>slags</em> dokument (agentminne för ett repo), men
+          innehållet dupliceras inte mellan dem – <strong>peka</strong> i stället.
         </p>
       </section>
 
@@ -142,12 +142,12 @@
         <ul class="phases">
           <li><strong>Cursor med ett repo öppet:</strong> rotens <code>AGENTS.md</code> + ev. globala user rules + <code>.cursor/rules</code>. En annan maps <code>AGENTS.md</code> laddas inte bara för att den finns högre upp i OneDrive – det är <em>workspace-roten</em> som styr.</li>
           <li><strong>Flera repo-rötter (multi-root workspace):</strong> varje rot kan ha sin egen <code>AGENTS.md</code> – då gäller flera styrfiler samtidigt.</li>
-          <li><strong>Claude Code i en undermapp:</strong> närmaste <code>CLAUDE.md</code> (och ofta projektroten) följer med; syskon-undermappers <code>CLAUDE.md</code> laddas inte utan att du arbetar där.</li>
+          <li><strong>Claude Code i en undermapp:</strong> närmaste <code>CLAUDE.md</code> (och ofta projektroten) följer med; syskon-undermappers <code>CLAUDE.md</code> laddas inte förrän arbetet sker i den mappen.</li>
           <li><strong>Skills:</strong> se <a href="../Skills/#b-intro-rubrik">progressiv laddning</a> – kort lista i metadata, full fil vid behov.</li>
         </ul>
         <p class="note">
-          Verktygen utvecklas. Tabellen ovan beskriver hur Kent använder Cursor och
-          Claude Code 2026-12-02, inte en garanti för alla agenter.
+          Verktygen utvecklas. Tabellen ovan beskriver ett typiskt upplägg i Cursor och
+          Claude Code (2026-12-02), inte en garanti för alla agenter.
         </p>
       </section>
 
@@ -164,7 +164,7 @@
 
     <section id="part-b" class="part is-hidden" role="tabpanel" aria-labelledby="btn-b">
       <section class="card highlight" aria-labelledby="b-intro-rubrik">
-        <h2 id="b-intro-rubrik">Del B · Var du lägger vad</h2>
+        <h2 id="b-intro-rubrik">Del B · Var styrfiler och skills placeras</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -209,7 +209,7 @@
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.2 · 2026-12-02 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.3 · 2026-12-02 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
@@ -233,8 +233,8 @@
       <h3 class="tech-section-title">Metoden</h3>
       <div class="tech-grid">
         <div class="tech-card">
-          <h3>En fråga i taget</h3>
-          <p>Kents undran om ”alltid inläst” blev eget avsnitt under Del A; skills-hantering hör hemma på Skills.</p>
+          <h3>Ton och struktur</h3>
+          <p>Texten riktar sig till allmän läsare (inte ”du tänker rätt” från chatt). Avsnittet om alltid inläst styrfiler; skills på Skills-sidan.</p>
         </div>
       </div>
     </div>
