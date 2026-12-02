@@ -1,0 +1,18 @@
+# delning: delningsbilder för AI-teknik
+
+Tre delningsbilder (Open Graph, 1200×630 px, JPEG) som visar samma tabell med tre sorters filer: **styrfil**, **skill** och **agentfil**. I varje bild är en annan kolumn markerad, så att de läses som tre delar av samma helhet (jämför Tabell 1 på [Agents, Del C](https://kentlundgren.github.io/AI-teknik/Agents/#c-agent-rubrik)).
+
+| Bild | Markerad kolumn | Avsedd sida | Kopplad till sidan |
+| --- | --- | --- | --- |
+| [og-ai-teknik.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-ai-teknik.jpg) | alla tre | [AI-teknik](https://kentlundgren.github.io/AI-teknik/) | via [`_config.yml`](https://github.com/kentlundgren/AI-teknik/blob/main/_config.yml) i roten (ej verifierat live) |
+| [og-skills-filtyper.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-skills-filtyper.jpg) | skill | [Skills](https://kentlundgren.github.io/AI-teknik/Skills/) | ja, ersätter den äldre `Skills/delning/og-skills.jpg`, som ligger kvar |
+| [og-agentfiler.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-agentfiler.jpg) | agentfil | [Agents](https://kentlundgren.github.io/AI-teknik/Agents/) | ja |
+
+Bilderna byggs av [bygg_og_filtyper.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_filtyper.py) (Pillow, teckensnitt från Windows). Kör `python bygg_og_filtyper.py` i den här mappen. Ändra texterna och vilka kolumner som markeras i listorna `KOLUMNER` och `BILDER` överst i skriptet.
+
+Delningsbilden hör till en hel sida, inte till ett avsnitt: en adress med `#delC` skickas inte till servern, så en länk till `Agents/#delC` visar samma bild som `Agents/`.
+
+## Repo
+
+- GitHub: https://github.com/kentlundgren/AI-teknik/tree/main/delning
+- Lokal sökväg: `C:\Users\kentl\OneDrive\AI\AI-teknik\delning`
