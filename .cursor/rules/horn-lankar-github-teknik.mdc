@@ -38,15 +38,18 @@ Sidan ska också ha `index.html` som startsida i mappen (då visar mappens adres
 GitHub Pages sidan; lokalt visar `file:///…/mapp/` bara en fillista) och en README
 med live-länken överst och `## Repo` sist.
 
-## Ton på pedagogiska sidor (Skills, Agents, RAG)
+## Ton på pedagogiska sidor (Skills, Agents, RAG, README till live-sidor)
 
-Texten ska kunna läsas av **vem som helst** som hittar sidan på GitHub Pages, inte
-som svar i en privat chatt. Undvik formuleringar som ”du tänker rätt”, ”din tumregel”
-eller andra direkta tilltal utan nytta. Använd neutral form: tumregel, ”en vanlig
-uppfattning”, passiv eller ”läsaren”. Sökvägar får gärna ha platshållaren
-`C:\Users\<du>\` där det är teknisk dokumentation. Namn på avsändaren hör hemma i
-versionsraden och i teknikrutan om metoden, inte i undervisningstexten – om det inte
-är nödvändigt för förståelsen (t.ex. signerade exempel).
+Texten ska vända sig till **vem som helst** som hittar sidan (GitHub, GitHub Pages),
+inte som svar i en privat chatt. Gäller `index.html`, README och andra texter som
+beskriver samma innehåll.
+
+- **Nej:** ”du tänker rätt”, ”din tumregel”, ”var du lägger …” när det går att skriva neutralt.
+- **Ja:** ”en tumregel är …”, ”en vanlig uppfattning …”, passiv form, ”läsaren”.
+- **Undantag:** `C:\Users\<du>\` som platshållare i sökvägar; tydliga bruksanvisningar
+  (“så hittar man …”) där andra person är naturligt i en handbok.
+- **Avsändare:** namn hör hemma i versionsraden och i teknikrutan (metod), inte i
+  undervisningstexten – om det inte behövs för förståelsen (t.ex. signerat exempel).
 
 ## Länkar i löptext (mörkt tema)
 
@@ -72,4 +75,4 @@ fakta om just den sidan.
 Den här Cursor-regeln finns för att den globala skillen `kent-bygg-sidor` (Regel 6)
 tidigare missades när nya undersidor skapades i det här repot. Uppdaterad
 2026-11-24: brödsmulor och versionsrad lades till, så att regeln beskriver hela
-sidramen.
+sidramen. 2026-12-02: ton (neutral adressering) och länkar i löptext.

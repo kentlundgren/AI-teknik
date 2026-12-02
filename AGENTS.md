@@ -67,8 +67,11 @@ Synlig hel URL är standard. **Den utskrivna URL:en ska vara klickbar** — i HT
 ## Ton
 
 Pedagogisk, precist om status och osäkerhet, inga påhittade bibliotek eller citat.
+På live-sidor och tillhörande README (Skills, Agents, RAG): text till **vem som helst**,
+inte chatt-tilltal – t.ex. ”en tumregel är …”, inte ”din tumregel …”. Se `.cursor/rules/horn-lankar-github-teknik.mdc`, avsnittet om ton.
 
 *Uppdaterad 2026-09-12: klickbara URL:er i källförteckning.*
 *Uppdaterad 2026-10-29: README har live-sidan överst och avsnittet `## Repo` (GitHub och lokal sökväg) sist.*
 *Uppdaterad 2026-12-02: avsnittet «Text och prompt-lägen i det här repot» (när humanizer-ton och ai-prompt-modes ska läsas, utan att alltid ladda dem).*
 *Uppdaterad 2026-12-02: länk till pedagogiska sidan Agents/ och pekar-skills humanizer-ton och ai-prompt-modes.*
+*Uppdaterad 2026-12-02: ton för live-sidor (neutral adressering, hänvisning till horn-lankar-regeln).*

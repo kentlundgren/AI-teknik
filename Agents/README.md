@@ -10,8 +10,8 @@ Skill-diagram, fyra vägar till master och pekar-tabell finns på
 
 ## Delar på live-sidan
 
-- **Del A** – styrfiler vs skills; din tumregel ”alltid inläst” med nyans om workspace och närmaste `CLAUDE.md`.
-- **Del B** – var i repot du lägger vad; länkar till Skills för pekare och diagram.
+- **Del A** – styrfiler vs skills; en tumregel är att styrfiler känns ”alltid inlästa”, med nyans om workspace och närmaste `CLAUDE.md`.
+- **Del B** – var i repot styrfiler och skills placeras; länkar till Skills för pekare och diagram.
 
 Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
