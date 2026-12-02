@@ -94,3 +94,9 @@
   border-radius: 6px;
   margin-left: 0.35rem;
 }
+/* Diskret länk "bild" i tabellrubriker (Tabell 1): öppnar delningsbilden */
+table th a.bildlank, .card table th a.bildlank:visited, .card th a.bildlank {
+  font-size: 0.72rem; font-weight: 400; margin-left: 0.35rem;
+  color: var(--muted) !important; text-decoration: none !important; border-bottom: 1px dotted var(--muted);
+}
+.card th a.bildlank:hover, .card th a.bildlank:focus-visible { color: var(--accent) !important; border-bottom-color: var(--accent); }
