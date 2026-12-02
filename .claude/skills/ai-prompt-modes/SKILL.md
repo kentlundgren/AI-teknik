@@ -7,10 +7,11 @@ metadata:
   created_via: conversation
   purpose: Make prompt modes like L99, OODA and /ghost visible and usable for smarter generative AI work, with periodic discovery of new ones
   created: 2026-12-02
-  last_updated: 2026-12-02 08:55 CEST (Stockholm)
+  last_updated: 2026-12-02 09:10 CEST (Stockholm)
 ---
 
 ## Senaste ändringar
+- **2026-12-02 09:10 CEST (Stockholm)**: Lade till sektion om skillnader och likheter mellan /ghost och Humanizer-skillen (blader/humanizer), förklaring av namnet "ghost", samt andra sätt att humanisera text.
 - **2026-12-02 08:55 CEST (Stockholm)**: Skapade skill:et. Beskriver L99, OODA, /ghost och liknande prompt-modes. Inkluderar instruktioner för proaktiv påminnelse när det passar och periodisk sökning efter fler liknande kommandon.
 
 # AI Prompt Modes – L99, OODA, /ghost och liknande
@@ -53,6 +54,32 @@ Skriv `OODA` (eller “Använd OODA-loop”) **i början** av prompten. Modellen
 Prefixet `/ghost` får modellen att skriva om texten och ta bort typiska AI-mönster (överanvändning av tankstreck, hedging, polerad “AI-rytm”, “I hope this helps”-stil).
 
 **Bäst för:** Mail, Slack, dokumentation, LinkedIn-kommentarer, blogginlägg eller annan text där det ska låta naturligt och mänskligt.
+
+### /ghost vs Humanizer-skillen – skillnader och likheter
+
+**Humanizer** (främst [blader/humanizer](https://github.com/blader/humanizer), hög-stjärnig community-skill) är en mer systematisk approach baserad på Wikipedia:s "Signs of AI writing". Den identifierar och skriver om specifika mönster (t.ex. "Not X but Y", forced triads, "Let that sink in", inflated significance, chatbot residue, overused AI-words som "delve") samtidigt som den bevarar mening och fakta. Den kan visa first rewrite + kritik + final version, och stödjer voice matching med skrivprov. Den fungerar som installerad skill i Claude Code, Codex m.fl. och syftar till mänsklig läsbarhet (inte primärt att lura detektorer – de flesta output flaggas fortfarande).
+
+**/ghost** är en enkel, snabb prompt-prefix/community-konvention. Den triggar en mer avslappnad, mindre polerad stil (färre tankstreck, mindre hedging, mindre "AI-rytm") men är mindre systematisk och pålitlig än en full Humanizer-skill. Resultatet varierar mer.
+
+**Likheter:** Båda vill ta bort typiska AI-tells och göra texten mer naturlig/mänsklig. Båda är community-drivna, inte officiella Anthropic-features.
+
+**Skillnader:**
+- /ghost: Lätt, snabb, en rad i prompten. Bra för snabba omskrivningar.
+- Humanizer: Djupare, mönsterbaserad checklista, bättre för längre texter där man vill bevara claims exakt. Kräver installation eller explicit instruktioner.
+
+**Varför heter det "ghost"?**  
+Det finns ingen officiell förklaring från Anthropic. Namnet är community-upptäckt och har fastnat som shorthand för "gör så att det inte låter som AI / skriv som en människa". En teori (från vissa analyser) är att det lånats från spel-cheat-koder (t.ex. Unreal/Doom där `ghost` låter dig flyga genom väggar – "osynlig" eller "genom systemen"). I praktiken är det bara en etikett som modellen lärt sig associera med en viss skrivstil från många användarexempel. Det är inte en dold funktion eller riktig slash-command i Claude Code (där det ofta ger "Unknown skill").
+
+### Andra sätt att humanisera text
+- **Explicit prompt med checklista**: Lista konkreta saker att undvika (em-dashes, "I hope this helps", forced lists of three, hedging, "Furthermore/However", polished closers) och be om varierad meninglängd + specifika detaljer.
+- **Wikipedia Signs of AI writing**: Använd som bas (som Humanizer gör) – https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing.
+- **Voice matching**: Ge 2–3 stycken eget skrivprov och be modellen matcha rytm, ordval och quirks.
+- **Custom Style / Persona**: I Claude (Projects eller Styles) spara en stil baserad på egna texter.
+- **Andra skills**: Det finns flera liknande (t.ex. Cam3L1/ghost-skill som mer aggressivt riktar sig mot detektorer, eller generiska "humanize-ai-writing"-prompter).
+- **Efterbearbetning**: Skriv först normalt, sedan "Humanize this text" eller kör genom Humanizer-skillen.
+- **Manuell redigering**: Lägg till små imperfektioner, personliga exempel, kortare meningar och ta bort överdrivet formella övergångar.
+
+Rekommendation: Använd /ghost för snabba saker. För viktigare texter (blogg, LinkedIn, rapporter) – kombinera med Humanizer-approach eller explicit mönsterlista. Testa alltid mot hur det låter för en människa.
 
 ### Andra vanliga
 - **ARTIFACTS**: Strukturerar output som numrerade konkreta leveranser. Bra när flera delar ska produceras.
@@ -97,6 +124,8 @@ Dokumentera intressanta fynd kort i svaret eller föreslå att de läggs till i 
 - CLSkills (2026) ‘Claude L99 vs OODA vs ARTIFACTS: Tested on 24 Tasks’. *CLSkills*. Tillgänglig på: https://clskillshub.com/blog/claude-l99-vs-ooda-vs-artifacts (Hämtad: 2026-12-02).
 - Aj (2026) ‘The Secret Commands Inside Claude Code That Nobody Talks About’. *Medium / Clouded Ventures*. Tillgänglig på: https://www.cloudedventures.com/articles/5-claude-code-prompt-frameworks-that-actually-work-tested-after-1000-hours (Hämtad: 2026-12-02).
 - CLSkills (2026) ‘I Found the One Claude Command That Makes AI Writing Undetectable’. Tillgänglig på: https://clskillshub.com/blog/ghost-claude-prompt (Hämtad: 2026-12-02).
+- blader (2026) *Humanizer*. GitHub. Tillgänglig på: https://github.com/blader/humanizer (Hämtad: 2026-12-02).
+- Wikipedia (2026) ‘Wikipedia:Signs of AI writing’. Tillgänglig på: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (Hämtad: 2026-12-02).
 
 ## Framtida optimering med SkillOpt (när du sitter vid dator)
 
