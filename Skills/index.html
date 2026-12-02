@@ -61,6 +61,7 @@
                 UPPDATERING 2026-12-02: bildtexten säger agentfiler (bilden skriver det i gemener). Version 1.24.
                 UPPDATERING 2026-12-02: kolumnordningen i delningsbilden (styrfil, agentfiler, skill). Version 1.25.
                 UPPDATERING 2026-12-02: ?v=2 på delningsbildens adress, så att X och LinkedIn hämtar om bilden. Version 1.26.
+                UPPDATERING 2026-12-02: raden Tre sorters filer (länkar till Agents Del A och Del C). Version 1.27.
 -->
 <html lang="sv">
 <head>
@@ -136,6 +137,13 @@
       Interaktiviteten (visa/dölj) hanteras i script.js.
       Syftet är att hålla de två delarna tydligt åtskilda, enligt önskemål.
     -->
+    <nav class="filtyper" aria-label="Tre sorters filer">
+      <span class="filtyper-etikett">Tre sorters filer:</span>
+      <a class="filtyper-del" href="../Agents/#delA"><strong>Styrfil</strong> <code>AGENTS.md, CLAUDE.md</code></a>
+      <a class="filtyper-del" href="../Agents/#delC"><strong>Agentfiler</strong> <code>.claude/agents/</code></a>
+      <span class="filtyper-del is-aktiv" aria-current="true"><strong>Skill</strong> <code>SKILL.md</code></span>
+    </nav>
+
     <div class="toggle" role="tablist" aria-label="Välj del">
       <button class="toggle-btn is-active" id="btn-a"
               role="tab" aria-selected="true" aria-controls="part-a">
@@ -1478,7 +1486,7 @@ eventuella länkar till andra filer i skill-mappen.</pre>
     Höj versionsnumret och datumet vid varje ändring av sidan.
   -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.26 · 2026-12-02 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.27 · 2026-12-02 · Kent Lundgren</p>
   </footer>
 
   <!--
