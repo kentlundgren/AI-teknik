@@ -25,12 +25,14 @@
         i kontexten hela sessionen. Den handlar <em>inte</em> om <code>SKILL.md</code>
         (det är <a href="../Skills/">Skills-sidan</a>, inkl.
         <a href="../Skills/#a-ai-teknik-diagram-rubrik">vägen till AI-teknik-skills</a>).
-        Två delar: <strong>Del A</strong> vad som laddas alltid respektive vid behov,
-        <strong>Del B</strong> var styrfiler placeras i ett repo.
+        Tre delar: <strong>Del A</strong> vad som laddas alltid respektive vid behov,
+        <strong>Del B</strong> var styrfiler placeras i ett repo,
+        <strong>Del C</strong> när flera agenter med olika roller arbetar i samma uppdrag.
       </p>
       <p class="related">
         Systersidor:
         <a href="../Skills/">Skills</a> ·
+        <a href="../Debatter/Politik/261202/">Partidebatt 2 december 2026</a> (exempel på perspektiv-agenter) ·
         <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md i rot</a> (kanonisk text för Cursor i AI-teknik)
       </p>
     </div>
@@ -41,6 +43,7 @@
     <div class="toggle" role="tablist" aria-label="Välj del">
       <button class="toggle-btn is-active" id="btn-a" role="tab" aria-selected="true" aria-controls="part-a">Del A · Alltid inläst kontra vid behov</button>
       <button class="toggle-btn" id="btn-b" role="tab" aria-selected="false" aria-controls="part-b">Del B · Var i repot</button>
+      <button class="toggle-btn" id="btn-c" role="tab" aria-selected="false" aria-controls="part-c">Del C · Flera agenter i samma uppdrag</button>
     </div>
 
     <section id="part-a" class="part" role="tabpanel" aria-labelledby="btn-a">
@@ -187,6 +190,10 @@
                 <td>Skill ska gälla alla repon på datorn</td>
                 <td>Tunn pekare i <code>%USERPROFILE%\.claude\skills\</code> – se <a href="../Skills/#a-pekare-rubrik">Skills</a></td>
               </tr>
+              <tr>
+                <td>Agent med egen roll, egna verktyg och eget minne</td>
+                <td><code>.claude/agents/&lt;namn&gt;.md</code> – se <a href="#c-agentfil-rubrik">Del C</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -206,10 +213,148 @@
       </section>
     </section>
 
+    <section id="part-c" class="part is-hidden" role="tabpanel" aria-labelledby="btn-c">
+      <section class="card highlight" aria-labelledby="c-agent-rubrik">
+        <h2 id="c-agent-rubrik">Del C · Styrfil och agent är olika saker</h2>
+        <p>
+          En <strong>styrfil</strong> (<code>AGENTS.md</code>, <code>CLAUDE.md</code>) sätter regler för
+          hela sessionen. En <strong>agent</strong> är en <em>aktör</em> i sessionen: en roll med egna
+          instruktioner, egna verktyg och eget minne. Flera agenter kan arbeta i samma repo och samma
+          uppdrag, och styrfilen gäller dem alla.
+        </p>
+        <p id="tabell-c1" class="bildtext"><strong>Tabell 1.</strong> Styrfil jämförd med agent.</p>
+        <div class="table-wrap">
+          <table aria-labelledby="tabell-c1">
+            <thead>
+              <tr><th>&nbsp;</th><th>Styrfil</th><th>Agent</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vad den är</td>
+                <td>Regler och bakgrund</td>
+                <td>En aktör som utför arbete</td>
+              </tr>
+              <tr>
+                <td>Gäller</td>
+                <td>Hela sessionen och alla som arbetar i den</td>
+                <td>Bara agentens egna turer</td>
+              </tr>
+              <tr>
+                <td>Har egna verktyg</td>
+                <td>Nej</td>
+                <td>Ja, angivna i agentfilen (till exempel sökning och läsning)</td>
+              </tr>
+              <tr>
+                <td>Har eget minne</td>
+                <td>Nej</td>
+                <td>Ja, mellan turerna i samma session</td>
+              </tr>
+              <tr>
+                <td>Ligger i</td>
+                <td><code>AGENTS.md</code>, <code>CLAUDE.md</code></td>
+                <td><code>.claude/agents/&lt;namn&gt;.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="c-agentfil-rubrik">
+        <h2 id="c-agentfil-rubrik">Vad en agentfil innehåller</h2>
+        <p>
+          En agentfil är en markdown-fil. Överst står en <strong>frontmatter</strong> (ett litet block
+          mellan två rader med <code>---</code> som verktyget läser som inställningar):
+          <code>name</code> (namnet), <code>description</code> (när agenten ska användas) och
+          <code>tools</code> (vilka verktyg den får). Under blocket står rollen, reglerna och svarsformatet.
+        </p>
+        <pre class="formula" style="text-align:left; white-space:pre-wrap;">---
+name: debatt-m
+description: Perspektiv-agent för Moderaterna (M) i en simulerad partidebatt …
+tools: WebSearch, WebFetch, Read
+---
+
+# Du är Moderaterna (M)
+Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.</pre>
+        <p class="note">
+          Utdrag ur <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a>.
+          En agentfil som läggs till under en pågående session kan registreras först senare, så en ny
+          agent kan behöva en ny session innan den hittas under sitt namn.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="c-perspektiv-rubrik">
+        <h2 id="c-perspektiv-rubrik">Perspektiv-agenter: samma ämne, olika utgångspunkter</h2>
+        <p>
+          En <strong>perspektiv-agent</strong> får en roll som betyder ”se på frågan härifrån”. Det
+          prövade exemplet är
+          <a href="../Debatter/Politik/261202/">partidebatten den 2 december 2026</a>: åtta partiagenter
+          (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare, alla i samma session och med
+          var sin agentfil. En <strong>regissör</strong> (huvudagenten, som startar de andra och för
+          vidare det som sägs) lät dem svara på tre sakfrågor om jobb, statsfinanser och el.
+        </p>
+        <p>
+          Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden.
+          Siffrorna är inte kvalitetssäkrade och bör kontrolleras mot källan på debattsidan.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="c-flode-rubrik">
+        <h2 id="c-flode-rubrik">Så rör sig en fråga genom agenterna</h2>
+        <p id="diagram-c1" class="bildtext"><strong>Diagram 1.</strong> Regissören, debattledaren och partiagenterna (förenklat).</p>
+        <div class="flowchart-wrap">
+          <div class="flowchart" style="min-width:0" role="group" aria-labelledby="diagram-c1">
+            <div class="flow-row">
+              <div class="flow-node flow-target">
+                <strong>Regissör</strong>
+                Huvudagenten i sessionen. Startar agenterna och för vidare frågor och svar.
+                <small>Läser <code>AGENTS.md</code> och <code>CLAUDE.md</code></small>
+              </div>
+            </div>
+            <p class="flow-arrow-row" aria-hidden="true">↓ ↑</p>
+            <div class="flow-row">
+              <div class="flow-node">
+                <strong>Debattledare</strong>
+                Journalist-agent. Ställer frågan, kontrollerar siffror och sammanfattar.
+                <small><code>debatt-journalist.md</code></small>
+              </div>
+            </div>
+            <p class="flow-arrow-row" aria-hidden="true">↓ ↑</p>
+            <div class="flow-row">
+              <div class="flow-node">
+                <strong>Partiagenter</strong>
+                Åtta agenter som svarar var för sig, i partiets roll.
+                <small><code>debatt-s.md</code> … <code>debatt-l.md</code></small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol class="phases">
+          <li><strong>Debattledaren</strong> formulerar frågan och säger vilka partier som ska svara.</li>
+          <li><strong>Regissören</strong> skickar frågan till partiagenterna och samlar svaren.</li>
+          <li><strong>Partiagenterna</strong> svarar var för sig. I andra vågen får de se sammandrag av de första svaren.</li>
+          <li><strong>Debattledaren</strong> får svaren, kontrollerar en siffra, ställer en motfråga och sammanfattar.</li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="c-varning-rubrik">
+        <h2 id="c-varning-rubrik">Vad debatten visade om arbetssättet</h2>
+        <ul class="phases">
+          <li><strong>Agenterna pratar inte med varandra.</strong> Allt går via regissören.</li>
+          <li><strong>Regissören komprimerar.</strong> Det som skickas vidare är ett sammandrag, inte ordagrant, och det kan färga vad nästa agent svarar.</li>
+          <li><strong>Ett perspektiv är inte ett partis ord.</strong> Rollen återger en tolkning av partiets källor.</li>
+          <li><strong>Agenterna kan rätta varandra.</strong> I debatten drogs tre uppgifter tillbaka under samtalets gång; de redovisas på debattsidan.</li>
+          <li><strong>Siffror är inte kvalitetssäkrade.</strong> De hämtades ur källor som agenterna själva sökte upp.</li>
+        </ul>
+        <p class="note">
+          Beskrivningen gäller ett upplägg i Claude Code (2026-12-02). Andra verktyg kan hantera agenter på annat sätt.
+        </p>
+      </section>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.3 · 2026-12-02 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.4 · 2026-12-02 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
@@ -226,8 +371,8 @@
           <p><code>index.html</code>, <code>styles.css</code> (importerar Skills-tema), <code>script.js</code>.</p>
         </div>
         <div class="tech-card">
-          <h3>Version 1.1</h3>
-          <p>Skill-diagram och pekare flyttades till Skills Del A. Den här sidan fokuserar på styrfiler.</p>
+          <h3>Version 1.4</h3>
+          <p>Del C lades till: flera agenter i samma uppdrag, med Tabell 1 och Diagram 1. Skill-diagram och pekare ligger på Skills Del A.</p>
         </div>
       </div>
       <h3 class="tech-section-title">Metoden</h3>
