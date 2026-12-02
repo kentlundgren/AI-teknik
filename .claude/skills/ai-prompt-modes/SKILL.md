@@ -7,10 +7,11 @@ metadata:
   created_via: conversation
   purpose: Make prompt modes like L99, OODA and /ghost visible and usable for smarter generative AI work, with periodic discovery of new ones
   created: 2026-12-02
-  last_updated: 2026-12-02 09:10 CEST (Stockholm)
+  last_updated: 2026-12-02 09:22 CEST (Stockholm)
 ---
 
 ## Senaste ändringar
+- **2026-12-02 09:22 CEST (Stockholm)**: Lade till installationsinstruktioner för Humanizer-skillen (blader/humanizer) via Claude Code plugin-kommandon.
 - **2026-12-02 09:10 CEST (Stockholm)**: Lade till sektion om skillnader och likheter mellan /ghost och Humanizer-skillen (blader/humanizer), förklaring av namnet "ghost", samt andra sätt att humanisera text.
 - **2026-12-02 08:55 CEST (Stockholm)**: Skapade skill:et. Beskriver L99, OODA, /ghost och liknande prompt-modes. Inkluderar instruktioner för proaktiv påminnelse när det passar och periodisk sökning efter fler liknande kommandon.
 
@@ -80,6 +81,32 @@ Det finns ingen officiell förklaring från Anthropic. Namnet är community-uppt
 - **Manuell redigering**: Lägg till små imperfektioner, personliga exempel, kortare meningar och ta bort överdrivet formella övergångar.
 
 Rekommendation: Använd /ghost för snabba saker. För viktigare texter (blogg, LinkedIn, rapporter) – kombinera med Humanizer-approach eller explicit mönsterlista. Testa alltid mot hur det låter för en människa.
+
+### Installera Humanizer i Claude Code
+Humanizer (blader/humanizer) kan installeras som plugin i Claude Code:
+
+```
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+```
+
+Kräver Claude Code version **2.1.142 eller nyare**.
+
+Aktivera sedan med:
+```
+/humanizer
+[klistra in texten]
+```
+
+Eller naturligt: “Humanize this text: …” eller “Humanize the prose in docs/fil.md”.
+
+På äldre versioner av Claude Code:
+```
+npx skills add blader/humanizer --global --agent claude-code
+```
+
+För Claude.ai / Desktop: Ladda ner ZIP från repot och ladda upp som skill i Settings.  
+I andra verktyg (Codex, Cursor m.fl.) finns motsvarande installationsvägar via `npx skills add`.
 
 ### Andra vanliga
 - **ARTIFACTS**: Strukturerar output som numrerade konkreta leveranser. Bra när flera delar ska produceras.
