@@ -19,8 +19,8 @@ DIM_TEXT = "#64748b"     # ej markerad kolumn
 
 KOLUMNER = [
     ("STYRFIL", "AGENTS.md, CLAUDE.md", "Regler · alltid på"),
-    ("SKILL", "SKILL.md", "Metod · vid behov"),
     ("agentfiler", "debatt-m.md, debatt-s.md …", "Roller · eget minne"),
+    ("SKILL", "SKILL.md", "Metod · vid behov"),
 ]
 
 BILDER = [
@@ -28,9 +28,11 @@ BILDER = [
     ("og-ai-teknik.jpg", "AI-teknik", "Styrfiler, skills och agentfiler för AI-agenter",
      (0, 1, 2), "kentlundgren.github.io/AI-teknik"),
     ("og-skills-filtyper.jpg", "Skills", "Metoder som läses först när uppgiften passar",
-     (1,), "kentlundgren.github.io/AI-teknik/Skills"),
+     (2,), "kentlundgren.github.io/AI-teknik/Skills"),
     ("og-agentfiler.jpg", "Agentfiler", "Flera roller i samma uppdrag",
-     (2,), "kentlundgren.github.io/AI-teknik/Agents/#delC"),
+     (1,), "kentlundgren.github.io/AI-teknik/Agents/#delC"),
+    ("og-styrfiler.jpg", "Styrfiler", "Regler som gäller hela sessionen",
+     (0,), "kentlundgren.github.io/AI-teknik/Agents/#delA"),
 ]
 
 def bygg(filnamn, rubrik, under, lysta, adress):
