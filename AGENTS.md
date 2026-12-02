@@ -41,7 +41,7 @@ Ingen annan rad i README:n anger repo, GitHub-adress eller lokal sökväg till m
 
 ## Skills
 
-Skills ligger direkt under repots rot, i `.claude/skills/<namn>/`. Det läses av Claude Code och Cursor. Ska Grok Build också använda en skill behövs en tunn pekare i `.grok/skills/<namn>/` som pekar på den fullständiga filen. Det finns ännu inga sådana pekare här, och om Grok hittar `.claude/skills/` själv är inte verifierat: kör `grok inspect` i repot för att se. Skills som gäller alla repon har en tunn pekare globalt i `~/.claude/skills/`. Fullständigt resonemang, källor och vad som är osäkert: Regel 4 i skillen `kent-meta-regler-for-code`.
+Skills ligger direkt under repots rot, i `.claude/skills/<namn>/`. Det läses av Claude Code och Cursor. Ska Grok Build också använda en skill behövs en tunn pekare i `.grok/skills/<namn>/` som pekar på den fullständiga filen. Det finns ännu inga sådana pekare här, och om Grok hittar `.claude/skills/` själv är inte verifierat: kör `grok inspect` i repot för att se. Skills som gäller alla repon har en tunn pekare globalt i `~/.claude/skills/` (t.ex. `humanizer-ton`, `ai-prompt-modes` — se [Agents/](https://kentlundgren.github.io/AI-teknik/Agents/), Del C). Fullständigt resonemang, källor och vad som är osäkert: Regel 4 i skillen `kent-meta-regler-for-code`. Pedagogik om `AGENTS.md` kontra `CLAUDE.md`: live-sidan [Agents/](https://kentlundgren.github.io/AI-teknik/Agents/).
 
 Här skedde en uppdatering 2026-10-02: avsnittet lades till.
 
@@ -71,3 +71,4 @@ Pedagogisk, precist om status och osäkerhet, inga påhittade bibliotek eller ci
 *Uppdaterad 2026-09-12: klickbara URL:er i källförteckning.*
 *Uppdaterad 2026-10-29: README har live-sidan överst och avsnittet `## Repo` (GitHub och lokal sökväg) sist.*
 *Uppdaterad 2026-12-02: avsnittet «Text och prompt-lägen i det här repot» (när humanizer-ton och ai-prompt-modes ska läsas, utan att alltid ladda dem).*
+*Uppdaterad 2026-12-02: länk till pedagogiska sidan Agents/ och pekar-skills humanizer-ton och ai-prompt-modes.*

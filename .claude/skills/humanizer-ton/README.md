@@ -18,6 +18,8 @@ Kommando: `/humanizer-ton` följt av en text eller en filsökväg.
 
 Versionsnumret står i rubriken i SKILL.md. Kontokopian och kopian här ska ha samma nummer.
 
+Global pekare (andra repon på datorn): `C:\Users\kentl\.claude\skills\humanizer-ton\`. Förklaring: [Agents/](https://kentlundgren.github.io/AI-teknik/Agents/#c-exempel-rubrik).
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/AI-teknik/tree/main/.claude/skills/humanizer-ton

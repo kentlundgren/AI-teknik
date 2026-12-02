@@ -22,6 +22,11 @@ Projektet är under uppbyggnad och kommer att växa över tid med fler tekniker,
   **Live-sida (GitHub Pages):**
   - Skills-översikt: https://kentlundgren.github.io/AI-teknik/Skills/
 
+- **[Agents – AGENTS.md, CLAUDE.md och pekar-skills](./Agents/)**
+  Hur styrfiler laddas i Cursor och Claude Code, och hur skills i `.claude/skills/` nås från andra repon.
+  **Live-sida (GitHub Pages):**
+  - Agents-översikt: https://kentlundgren.github.io/AI-teknik/Agents/
+
 - **[Claude – att förstå och kontrollera Claudes ekosystem](./AI_modeller/Claude/)**
   Bloggtext och interaktivt verktyg om Claudes tre faser.
   Se [`AI_modeller/Claude/README.md`](./AI_modeller/Claude/README.md).

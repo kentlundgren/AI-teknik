@@ -54,12 +54,25 @@ Skills som bara gäller **en del av repot** kan ligga närmare innehållet, till
 1. Skapa mappen `.claude/skills/<namn>/` med `SKILL.md` (frontmatter med tydlig `description`: *vad* och *när*).
 2. Lägg till `README.md` om skillen är större, har referensfiler eller behöver förklara publik/privat gräns.
 3. Uppdatera vid behov live-sidan under [`Skills/`](../../Skills/) om skillen hör till agentiska arbetsflöden eller ska vara pedagogiskt synlig.
-4. För skills som ska gälla **alla** Kents repon: överväg tunn pekare i `~/.claude/skills/` enligt [`AGENTS.md`](../../AGENTS.md).
+4. För skills som ska gälla **alla** Kents repon: tunn pekare i `~/.claude/skills/` enligt [`AGENTS.md`](../../AGENTS.md). Steg-för-steg och diagram: live-sidan [`Agents/`](../../Agents/).
+
+## Pekar-skills (globalt, alla repon)
+
+Master ligger här; på datorn finns tunna kopior under `C:\Users\kentl\.claude\skills\`:
+
+| Namn | Master i det här repot | Global pekare |
+| --- | --- | --- |
+| `humanizer-ton` | [`humanizer-ton/`](./humanizer-ton/) | `~/.claude/skills/humanizer-ton/` |
+| `ai-prompt-modes` | [`ai-prompt-modes/`](./ai-prompt-modes/) | `~/.claude/skills/ai-prompt-modes/` |
+| `kent-ai-arbetssatt` m.fl. | respektive mapp | pekare enligt samma mönster |
+
+Legacy: `humanizer_ton` (underscore) är avvecklad och ska inte konkurrera med `humanizer-ton`.
 
 ## Relaterat
 
 - Projektets startsida: [`README.md`](../../README.md)
 - Skills-live-sida: [https://kentlundgren.github.io/AI-teknik/Skills/](https://kentlundgren.github.io/AI-teknik/Skills/)
+- Agents-live-sida (AGENTS.md, CLAUDE.md, pekare): [https://kentlundgren.github.io/AI-teknik/Agents/](https://kentlundgren.github.io/AI-teknik/Agents/)
 - Färdiga månadsrapporter: [`Manadsrapport/`](../../Manadsrapport/)
 
 ## Repo
