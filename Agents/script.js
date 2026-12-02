@@ -1,7 +1,7 @@
 /*
   script.js – Agents-sidan (index.html).
   UPPDATERING 2026-12-02: två delar (A–B), fokus på styrfiler.
-  UPPDATERING 2026-12-02 (version 1.5): tre delar (A–C). Del C handlar om agentfiler och flera roller i samma uppdrag, med källor.
+  UPPDATERING 2026-12-02 (version 1.6): tre delar (A–C). Del C handlar om agentfiler och flera roller i samma uppdrag, med källor, tabell över filformat och förklaringar vid hovring.
 */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (hash === "delB") index = 1;
     else if (hash === "delC") index = 2;
     else if (hash.startsWith("b-")) index = 1;
-    else if (hash.startsWith("c-") || hash === "tabell-c1" || hash === "tabell-c2" || hash === "diagram-c1" || hash.startsWith("ref-")) index = 2;
+    else if (hash.startsWith("c-") || /^tabell-c\d$/.test(hash) || hash === "diagram-c1" || hash.startsWith("ref-")) index = 2;
     else if (hash.startsWith("a-")) index = 0;
     // Gamla ankare från tidigare Del B/C på Agents – innehållet flyttades till Skills
     const gamla = ["b-diagram-rubrik", "b-vagar-rubrik", "c-exempel-rubrik", "c-intro-rubrik", "c-skapa-rubrik"];

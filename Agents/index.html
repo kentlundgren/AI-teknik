@@ -273,7 +273,7 @@
       <section class="card" aria-labelledby="c-agentfil-rubrik">
         <h2 id="c-agentfil-rubrik">Vad en agentfil innehåller</h2>
         <p>
-          En agentfil är oftast en markdown-fil. Överst står en <strong>frontmatter</strong> (ett litet block
+          En agentfil är oftast en markdown-fil. Överst står en <strong><span class="term" tabindex="0" data-tip="Frontmatter: ett litet block överst i en markdown-fil, mellan två rader med ---, där inställningar står som nyckel: värde (formatet YAML). Allt under blocket är vanlig text.">frontmatter</span></strong> (ett litet block
           mellan två rader med <code>---</code> som verktyget läser som inställningar):
           <code>name</code> (namnet), <code>description</code> (när agenten ska användas) och
           <code>tools</code> (vilka verktyg den får). Under blocket står rollen, reglerna och svarsformatet.
@@ -309,41 +309,86 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
         <div class="table-wrap">
           <table aria-labelledby="tabell-c2">
             <thead>
-              <tr><th>Verktyg</th><th>Projektets mapp</th><th>Personlig mapp</th><th>Format</th></tr>
+              <tr><th>Verktyg</th><th>Projektets mapp</th><th>Personlig mapp</th><th>Filformat (en fil per agent)</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td>Claude Code (<a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Anthropic, u.å.</a>)</td>
                 <td><code>.claude/agents/</code></td>
                 <td><code>~/.claude/agents/</code></td>
-                <td>Markdown med frontmatter</td>
+                <td>Markdown med <span class="term term-r" tabindex="0" data-tip="Frontmatter: ett litet block överst i en markdown-fil, mellan två rader med ---, där inställningar står som nyckel: värde (formatet YAML). Allt under blocket är vanlig text.">frontmatter</span></td>
               </tr>
               <tr>
                 <td>Cursor (<a href="https://cursor.com/docs/subagents" target="_blank" rel="noopener">Cursor, u.å.</a>)</td>
                 <td><code>.cursor/agents/</code>, läser även <code>.claude/agents/</code></td>
                 <td><code>~/.cursor/agents/</code></td>
-                <td>Markdown med frontmatter</td>
+                <td>Markdown med <span class="term term-r" tabindex="0" data-tip="Frontmatter: ett litet block överst i en markdown-fil, mellan två rader med ---, där inställningar står som nyckel: värde (formatet YAML). Allt under blocket är vanlig text.">frontmatter</span></td>
               </tr>
               <tr>
                 <td>Codex (<a href="https://developers.openai.com/codex/subagents" target="_blank" rel="noopener">OpenAI, u.å.</a>)</td>
                 <td><code>.codex/agents/</code></td>
                 <td><code>~/.codex/agents/</code></td>
-                <td>TOML, en fil per agent</td>
+                <td><span class="term term-r term-upp" tabindex="0" data-tip="TOML (Tom’s Obvious, Minimal Language): ett enkelt format för inställningar där varje rad är nyckel = &quot;värde&quot;. Hela filen är inställningar. Långa texter, som agentens instruktioner, skrivs som en textsträng inom tre citattecken.">TOML</span></td>
               </tr>
               <tr>
                 <td>Gemini CLI (<a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md" target="_blank" rel="noopener">Google, u.å.</a>)</td>
                 <td><code>.gemini/agents/</code></td>
                 <td><code>~/.gemini/agents/</code></td>
-                <td>Markdown med frontmatter</td>
+                <td>Markdown med <span class="term term-r term-upp" tabindex="0" data-tip="Frontmatter: ett litet block överst i en markdown-fil, mellan två rader med ---, där inställningar står som nyckel: värde (formatet YAML). Allt under blocket är vanlig text.">frontmatter</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="note">
-          Tre av fyra använder samma idé: markdown med frontmatter, en fil per roll. Codex använder TOML.
+          I alla fyra verktygen är det <strong>en fil per agent</strong>. Det som skiljer är mapp och
+          filformat: tre använder markdown med frontmatter, Codex använder TOML (se Tabell 3).
           Heter två agenter lika vinner projektets mapp före den personliga i Claude Code, och
           <code>.cursor/</code> före <code>.claude/</code> i Cursor. Tabellen gäller kod- och
           terminalverktygen; för andra modeller och appar gäller deras egen dokumentation.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="c-format-rubrik">
+        <h2 id="c-format-rubrik">Frontmatter eller TOML: samma innehåll, olika förpackning</h2>
+        <p>
+          Båda formaten bär samma tre saker: ett namn, en beskrivning av när agenten ska användas och
+          agentens instruktioner. Skillnaden är hur filen är uppbyggd. Valet säger ingenting om hur
+          bra agenten blir.
+        </p>
+        <p id="tabell-c3" class="bildtext"><strong>Tabell 3.</strong> Markdown med frontmatter jämfört med TOML (min bedömning, med Codex dokumentation som underlag).</p>
+        <div class="table-wrap">
+          <table aria-labelledby="tabell-c3">
+            <thead>
+              <tr><th>&nbsp;</th><th>Markdown med frontmatter</th><th>TOML</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Så ser filen ut</td>
+                <td>Ett litet inställningsblock överst, sedan fri text</td>
+                <td>Hela filen är inställningar, rad för rad: <code>name = "reviewer"</code></td>
+              </tr>
+              <tr>
+                <td>Var instruktionerna står</td>
+                <td>Som vanlig text under blocket, med rubriker och listor</td>
+                <td>I ett fält, till exempel <code>developer_instructions</code>, som en textsträng inom tre citattecken</td>
+              </tr>
+              <tr>
+                <td>Styrka</td>
+                <td>Läses som ett vanligt dokument och går att förhandsgranska, och instruktionerna kan formateras fritt</td>
+                <td>Strikt och entydig struktur som är lätt för ett program att läsa, och samma format som Codex egna inställningsfil <code>config.toml</code></td>
+              </tr>
+              <tr>
+                <td>Svaghet</td>
+                <td>Inställningsblocket (YAML) är känsligt för indrag och citattecken, och blandar två format i en fil</td>
+                <td>Långa instruktioner blir en textsträng som är mindre läsvänlig och inte visas som formaterad text</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Poängen med frontmatter är att en fil blir både inställning och läsbart dokument. Poängen med
+          TOML är att allt har samma strikta form. För den som skriver agentfiler för hand är markdown
+          oftast bekvämast; TOML passar när verktyget redan konfigureras med TOML, som Codex.
         </p>
       </section>
 
@@ -449,7 +494,7 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.5 · 2026-12-02 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.6 · 2026-12-02 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
@@ -466,8 +511,8 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
           <p><code>index.html</code>, <code>styles.css</code> (importerar Skills-tema), <code>script.js</code>.</p>
         </div>
         <div class="tech-card">
-          <h3>Version 1.5</h3>
-          <p>Del C lades till: agentfiler och flera roller i samma uppdrag, med Tabell 1 och 2, Diagram 1 och källor. Skill-diagram och pekare ligger på Skills Del A.</p>
+          <h3>Version 1.6</h3>
+          <p>Del C lades till: agentfiler och flera roller i samma uppdrag, med Tabell 1–3, Diagram 1, förklaringar av frontmatter och TOML vid hovring och källor. Skill-diagram och pekare ligger på Skills Del A.</p>
         </div>
       </div>
       <h3 class="tech-section-title">Metoden</h3>
