@@ -38,6 +38,15 @@ Sidan ska också ha `index.html` som startsida i mappen (då visar mappens adres
 GitHub Pages sidan; lokalt visar `file:///…/mapp/` bara en fillista) och en README
 med live-länken överst och `## Repo` sist.
 
+## Länkar i löptext (mörkt tema)
+
+På pedagogiska sidor med mörk bakgrund (mönster `Skills/` och `RAG/`): länkar i
+ingress, brödtext och sidfot ska ha **accentfärg och understreck**, inte
+webbläsarens standardlila. Gäller även länkar i **`.lead` och `.related` i
+header** (annars saknas ofta CSS och texten blir oläslig). Kopiera blocket
+«Länkar i löptext» från `Skills/styles.css` eller importera den filen. Hörn
+(`.corner`) och knapplänkar (`.btn`) ska inte få samma understreck.
+
 ## Mönster att kopiera
 
 - Hörn och teknikruta: `Presentationer/Nr1/` (`index.html`, `style.css`, `script.js`),
