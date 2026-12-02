@@ -45,6 +45,16 @@ Skills ligger direkt under repots rot, i `.claude/skills/<namn>/`. Det läses av
 
 Här skedde en uppdatering 2026-10-02: avsnittet lades till.
 
+## Text och prompt-lägen i det här repot
+
+`AGENTS.md` ska förbli kort: **läs inte in hela skill-filer i varje session**. Ladda full [`SKILL.md`](./.claude/skills/) först när uppgiften kräver det.
+
+- **Löpande text åt Kent** (blogg, LinkedIn, PRD, README-brödtext, kommentarer i hans namn): läs och följ [humanizer-ton](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/humanizer-ton/SKILL.md). Gäller inte ren kod, HTML-kommentarer, källförteckningar eller tabeller med bara siffror.
+- **Komplex analys, beslut under osäkerhet, prompt-teknik eller när text ska låta mänsklig med snabba lägen** (L99, OODA, `/ghost`): läs [ai-prompt-modes](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/ai-prompt-modes/SKILL.md) och påminn kort om passande mode när det tydligt hjälper.
+- **humanizer-ton före blader/humanizer** i det här repot; kör inte två humanizer-skills parallellt.
+
+Här skedde en uppdatering 2026-12-02: avsnittet lades till.
+
 ## Månadsrapport
 
 Skriver Kent nyckelordet **månadsrapport** (eventuellt med månad), eller frågar "vad har jag gjort den här månaden?": läs skillen [kent-manadsrapport](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/kent-manadsrapport/SKILL.md) och följ den. Den räknar projekt över alla Kents repon och kräver att du kan köra Python och Git på hans dator. Färdiga rapporter finns i [Manadsrapport/](https://github.com/kentlundgren/AI-teknik/blob/main/Manadsrapport/README.md). Lokalt ligger skillen i `C:\Users\kentl\OneDrive\AI\AI-teknik\.claude\skills\kent-manadsrapport`. Committa och pusha inte på eget initiativ.
@@ -60,3 +70,4 @@ Pedagogisk, precist om status och osäkerhet, inga påhittade bibliotek eller ci
 
 *Uppdaterad 2026-09-12: klickbara URL:er i källförteckning.*
 *Uppdaterad 2026-10-29: README har live-sidan överst och avsnittet `## Repo` (GitHub och lokal sökväg) sist.*
+*Uppdaterad 2026-12-02: avsnittet «Text och prompt-lägen i det här repot» (när humanizer-ton och ai-prompt-modes ska läsas, utan att alltid ladda dem).*

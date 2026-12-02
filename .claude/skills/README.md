@@ -11,7 +11,7 @@ Pedagogisk översikt om *vad* en skill är, *var* skills bor globalt kontra per 
 | Del | Roll |
 | --- | --- |
 | `SKILL.md` | Kärnan: frontmatter (`name`, `description`) + instruktioner som laddas vid behov |
-| `README.md` | Valfri mänsklig översikt (fyra skills har egen README; se tabellen nedan) |
+| `README.md` | Valfri mänsklig översikt (fem skills har egen README; se tabellen nedan) |
 | `references/` | Fördjupning som läses vid behov (t.ex. [`kent-agentiska-arbetsfloden`](./kent-agentiska-arbetsfloden/references/)) |
 | `LOGG.md`, skript, exempel | Uppföljning, verktyg eller publika exempel utan privat data |
 
@@ -25,7 +25,7 @@ Pedagogisk översikt om *vad* en skill är, *var* skills bor globalt kontra per 
 
 | Skill | Version | Kort om vad den gör | Egen README |
 | --- | --- | --- | --- |
-| [`ai-prompt-modes`](./ai-prompt-modes/) | v1.0 | Prompt-lägen och prefix (L99, OODA, /ghost m.fl.), proaktiva påminnelser och koppling till humanizer-ton | — |
+| [`ai-prompt-modes`](./ai-prompt-modes/) | v1.0 | Prompt-lägen och prefix (L99, OODA, /ghost m.fl.), proaktiva påminnelser och koppling till humanizer-ton | [ja](./ai-prompt-modes/README.md) |
 | [`humanizer-ton`](./humanizer-ton/) | v2 | Granskar och skriver om text till Kents röst; 26 AI-mönster och åtta steg utan att ändra fakta | [ja](./humanizer-ton/README.md) |
 | [`kent-agentiska-arbetsfloden`](./kent-agentiska-arbetsfloden/) | v7.3 | Metaskill / playbook: designa återkommande flöden med connectorer, riskklassning och tio faser | [ja](./kent-agentiska-arbetsfloden/README.md) |
 | [`langkatekesen-protokoll`](./langkatekesen-protokoll/) | v6 | Uppgiftsskill: protokollembryo vid kallelse och granskning före justering (referensexempel ovan) | [ja](./langkatekesen-protokoll/README.md) |
