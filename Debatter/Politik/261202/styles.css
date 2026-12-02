@@ -1,7 +1,7 @@
 /*
   styles.css
   Utseende för partidebatten (Debatter/Politik/261202).
-  Version 1.0 · 2026-12-02. Mörkt tema. Gult används inte (reserverat för inmatningsfält).
+  Version 2.0 · 2026-12-02. Mörkt tema. Gult används inte (reserverat för inmatningsfält).
 */
 :root {
   --bg: #0f172a;
@@ -81,6 +81,55 @@ h2:hover .ankare, h3:hover .ankare, .ankare:focus-visible { opacity: 1; }
 .osakert summary { cursor: pointer; color: var(--warn); }
 .osakert ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 
+/* ---- Agentkort (version 2.0) ---- */
+.agentgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 0.8rem 0 1rem; }
+.agentkort { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.agentkort-dl { grid-column: 1 / -1; border-color: var(--accent-2); }
+.agentkort h3 { margin-bottom: 0.4rem; }
+.agentkort dl { margin: 0; font-size: 0.86rem; }
+.agentkort dt { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.45rem; }
+.agentkort dd { margin: 0.1rem 0 0; }
+.chip-dl { border-color: var(--accent-2); color: var(--accent-2); }
+
+/* ---- Turer i den ledda debatten ---- */
+.sakrubrik { font-size: 1.2rem; margin: 1.6rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
+.tur { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.8rem 1.1rem; margin: 0 0 0.8rem 0; }
+.tur-dl { border-left-color: var(--accent-2); background: #12302a; margin-left: 0; }
+.tur-parti { margin-left: 1.2rem; }
+.tur-huvud { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+.nr { display: inline-block; min-width: 1.8rem; text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; font-size: 0.78rem; color: var(--muted); padding: 0.05rem 0.3rem; }
+.vag { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.55rem; }
+.vag-v1 { border-color: #38bdf8; }
+.vag-v2 { border-color: #a78bfa; }
+.vag-u { border-color: var(--warn); }
+.vag-dl { border-color: var(--accent-2); }
+.svarar { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.5rem; }
+.svarar .pil { color: var(--accent); }
+.tur .inlagg p { margin: 0 0 0.6rem; }
+ol.sakfragor { margin: 0 0 0.6rem; padding-left: 1.3rem; }
+.tur[hidden] { display: none; }
+
+/* ---- Filter per agent ---- */
+.filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.4rem; }
+.filter button { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.85rem; cursor: pointer; }
+.filter button:hover, .filter button:focus-visible { border-color: var(--accent); }
+.filter button[aria-pressed="true"] { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 700; }
+.filterstatus { font-size: 0.85rem; color: var(--muted); min-height: 1.2rem; margin: 0 0 0.6rem; }
+
+/* ---- Diagram 1 ---- */
+.diagram { color-scheme: dark; margin: 1rem 0 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem 0.8rem 0.4rem; overflow-x: auto; }
+.diagram figcaption { font-weight: 700; padding: 0 0 0.4rem; }
+.dg { width: 100%; min-width: 600px; height: auto; display: block; }
+.dg-spar line { stroke: var(--border); stroke-dasharray: 3 5; stroke-width: 1.5; }
+.dg-rubrik rect { fill: var(--surface-2); stroke: var(--accent); stroke-width: 1.3; }
+.dg-rubrik text { fill: var(--text); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.dg-rubrik .dg-liten { font-size: 12px; font-weight: 400; fill: var(--muted); }
+.dg-pilar line { stroke: var(--accent); stroke-width: 2; }
+.dg-pilar .dg-svar line { stroke: var(--accent-2); stroke-dasharray: 7 4; }
+.dg-pilar text { fill: var(--text); font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.dg-head { fill: var(--accent); }
+.bildtext { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0.4rem; }
+
 /* ---- Förklaringar vid hovring, fokus och tryck ---- */
 .term {
   border-bottom: 1px dotted var(--accent); cursor: help; position: relative;
@@ -159,6 +208,8 @@ ul.kallor li {
   .tech-grid { grid-template-columns: 1fr; }
   .modal { padding: 1.4rem; }
   .kort { padding: 0.9rem; }
+  .agentgrid { grid-template-columns: 1fr; }
+  .tur-parti { margin-left: 0.3rem; }
 }
 
 @media print {

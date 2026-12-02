@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<!--
+  index.html
+  Partidebatt om ekonomi och politik: en simulering med åtta perspektiv-agenter, en per riksdagsparti.
+  Live-sida för mappen Debatter/Politik/261202 i projektet AI-teknik.
+
+  Koden är uppdelad i index.html (innehåll), styles.css (utseende) och script.js (förklaringar och teknik-ruta).
+  Debattens text och källförteckning är genererade i en enda omgång och ligger som vanlig HTML, så sidan fungerar utan JavaScript.
+
+  UPPDATERING 2026-12-02: ny sida. Version 1.0.
+-->
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partidebatt om ekonomi och politik: en simulering med åtta perspektiv-agenter</title>
+  <meta name="description" content="Simulerad debatt där varje riksdagsparti är en egen agent som debatterar ekonomi och politik i tre rundor, med källor och en redovisning av vad som är osäkert.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- Brödsmulor uppe till vänster (sidramen, regel 6). Mappen har en sida: skriven för hand. -->
+  <nav class="brodsmulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="https://kentlundgren.github.io/AI-teknik/Agents/">AI-teknik: Agents</a></li>
+      <li aria-current="page">Partidebatt 2 december 2026</li>
+    </ol>
+  </nav>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Projekt: AI-teknik · Debatter · Politik</p>
+      <h1>Partidebatt om ekonomi och politik: en simulering med åtta perspektiv-agenter</h1>
+      <p class="lead">
+        Varje riksdagsparti är en egen <strong>agent</strong>. Agenterna debatterar Sveriges ekonomi och
+        politik i tre rundor: öppningsanförande, replik och slutanförande. Alla åtta får alltså tala tre gånger.
+      </p>
+      <p class="notering">
+        <strong>Det här är en simulering.</strong> Inläggen är skrivna utifrån partiernas egna källor, men de är
+        inte partiernas uttalanden och inte citat från någon person. Siffrorna är hämtade ur källorna
+        längst ned, är inte kvalitetssäkrade och bör kontrolleras mot källan innan något återges.
+        Under varje inlägg står vad som är osäkert.
+      </p>
+      <ul class="innehall">
+        <li><a href="#laget">Läget</a></li>
+        <li><a href="#metod">Så gick det till</a></li>
+        <li><a href="#runda1">Runda 1</a></li>
+        <li><a href="#runda2">Runda 2</a></li>
+        <li><a href="#runda3">Runda 3</a></li>
+        <li><a href="#sammanfattning">Sammanfattning</a></li>
+        <li><a href="#begransningar">Begränsningar</a></li>
+        <li><a href="#kallor">Källor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="laget" aria-labelledby="laget-rubrik">
+      <h2 id="laget-rubrik">Läget i debatten <a class="ankare" href="#laget" aria-label="Länk till avsnittet Läget">#</a></h2>
+      <p>
+        Simuleringen utgår från läget den 2 december 2026. Valet hölls den 13 september, och mandatfördelningen
+        är enligt <a href="https://www.riksdagen.se/en/news/articles/2026/sep/19/the-new-riksdag-after-the-elections_cmsad780a37-f1ae-4d47-a4a7-b6ea2a69a21een/" target="_blank" rel="noopener">Sveriges riksdag (2026d)</a> den som visas i <a href="#Tabell1">Tabell 1</a>. Riksdagen godkände den 30 november
+        Ulf Kristersson (M) som statsminister, med 127 ja, 158 nej och 63 som avstod (<a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-talmannens-forslag-till_he191130-1/" target="_blank" rel="noopener">Sveriges riksdag (2026b)</a>).
+        Regeringen är en minoritetsregering av M, C, KD och L (<a href="https://www.svt.se/nyheter/inrikes/ulf-kristersson-vald-till-statsminister-det-har-hander-nu" target="_blank" rel="noopener">SVT Nyheter (2026b)</a>; <a href="https://www.sverigesradio.se/artikel/regeringsbildningen-efter-valet-2026" target="_blank" rel="noopener">Sveriges Radio (2026)</a>). SD avstod i omröstningen.
+        Regeringsskiftet sker enligt <a href="https://www.regeringen.se/pressmeddelanden/2026/12/information-och-schema-for-regeringsskiftet-den-4-december/" target="_blank" rel="noopener">Statsrådsberedningen (2026)</a> den 4 december, medan <a href="https://www.tv4.se/artikel/7Isg4WQwVkQS0qFccouvAd/klart-kristersson-vald-till-statsminister" target="_blank" rel="noopener">TV4 (2026)</a> anger den 14 december för
+        regeringsförklaringen. Debatten äger alltså rum innan regeringen har tillträtt.
+      </p>
+      <p>
+        Siffror som flera partier återkommer till kommer från <a href="https://www.konj.se/publikationer/konjunkturlaget/2026-09-30-inflationen-tydligt-over-inflationsmalet-nasta-ar/" target="_blank" rel="noopener">Konjunkturinstitutet (2026)</a> (arbetslöshet ungefär 8,7 procent 2026)
+        och <a href="https://www.regeringen.se/globalassets/regeringen/dokument/finansdepartementet/pdf/2027/nyckeltal-prognos-12-november-2026.pdf" target="_blank" rel="noopener">Finansdepartementet (2026)</a>.
+      </p>
+
+      <div class="tabell-wrap">
+        <table id="Tabell1">
+          <caption>Tabell 1. Mandat och roll efter valet 2026 <a class="ankare" href="#Tabell1" aria-label="Länk till Tabell 1">#</a></caption>
+          <thead>
+            <tr><th scope="col">Parti</th><th scope="col">Förk.</th><th scope="col" class="tal">Mandat</th><th scope="col">Läge den 2 december 2026</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Socialdemokraterna</td><td>S</td><td class="tal">99</td><td>Opposition</td></tr>
+            <tr><td>Moderaterna</td><td>M</td><td class="tal">70</td><td>Regeringsparti, statsministerns parti</td></tr>
+            <tr><td>Sverigedemokraterna</td><td>SD</td><td class="tal">62</td><td>Utanför regeringen, avstod i statsministeromröstningen</td></tr>
+            <tr><td>Vänsterpartiet</td><td>V</td><td class="tal">30</td><td>Opposition</td></tr>
+            <tr><td>Centerpartiet</td><td>C</td><td class="tal">25</td><td>Regeringsparti (gruppen röstade delat: 16 ja, 7 nej, 2 avstod)</td></tr>
+            <tr><td>Kristdemokraterna</td><td>KD</td><td class="tal">22</td><td>Regeringsparti</td></tr>
+            <tr><td>Miljöpartiet</td><td>MP</td><td class="tal">22</td><td>Opposition</td></tr>
+            <tr><td>Liberalerna</td><td>L</td><td class="tal">19</td><td>Regeringsparti</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">Summa</th><td class="tal">349</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="metod" aria-labelledby="metod-rubrik">
+      <h2 id="metod-rubrik">Så gick simuleringen till <a class="ankare" href="#metod" aria-label="Länk till avsnittet Så gick det till">#</a></h2>
+      <p>
+        En <strong>perspektiv-agent</strong> är en agent som får i uppgift att se ett ämne ur ett bestämt perspektiv,
+        här ett partis. En styrfil som <code>AGENTS.md</code> eller <code>CLAUDE.md</code> bestämmer vad som gäller för en hel session.
+        Perspektiv-agenter är i stället flera roller med varsin uppgift inom samma arbete, som sedan möts i en gemensam
+        diskussion.
+      </p>
+      <ol class="steg">
+        <li><strong>Åtta agenter, en per parti.</strong> Varje agent fick en roll (partiet), regler (tala i partiets röst, inga
+          påhittade citat, inga namngivna personer, bara siffror med en källa) och uppgiften att ta reda på vad partiet
+          faktiskt står för, i första hand i partiets egna källor och kompletterat med neutrala siffror.</li>
+        <li><strong>Runda 1, öppningsanförande.</strong> Agenterna arbetade samtidigt och ingen såg de andras inlägg.</li>
+        <li><strong>Runda 2, replik.</strong> Alla fick läsa alla åtta öppningsanföranden och bemöta minst två andra partier vid namn,
+          och säga var samarbete är möjligt.</li>
+        <li><strong>Runda 3, slutanförande.</strong> Alla fick läsa alla repliker och sammanfatta: den största skiljelinjen, var
+          partiet kan göra upp med vem, och en sak partiet inte går med på.</li>
+        <li><strong>Redovisning.</strong> Varje inlägg har sina källor och en lista över vad som är osäkert. Källorna är
+          kontrollerade i omgången som beskrivs under <a href="#begransningar">Begränsningar</a>.</li>
+      </ol>
+      <p>
+        Varje agent behöll sitt eget minne mellan rundorna, så det som hittades i runda 1 fanns kvar i runda 2 och 3. Ordningen
+        i varje runda följer mandatantalet (S, M, SD, V, C, KD, MP, L). Eftersom agenterna skrev samtidigt i varje runda
+        svarar replikerna på de föregående rundorna och inte på varandra inom samma runda.
+      </p>
+    </section>
+
+    <section id="runda1" aria-labelledby="runda1-rubrik">
+      <h2 id="runda1-rubrik">Runda 1: öppningsanföranden <a class="ankare" href="#runda1" aria-label="Länk till runda 1">#</a></h2>
+      <p class="intro">Varje parti väljer själv tyngdpunkt. Under varje inlägg: underlag och vad som är osäkert.</p>
+    <article class="kort" id="runda1-S">
+      <h3><span class="chip">S</span> Socialdemokraterna <a class="ankare" href="#runda1-S" aria-label="Länk till Socialdemokraterna, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="S">
+        <p>Vi går in i den här debatten som landets största parti, med 99 mandat, men utanför regeringen. Riksdagen har valt Ulf Kristersson till statsminister, och SD avstod i omröstningen. Vi tar rollen som opposition på allvar och lägger vår tyngdpunkt på tre saker: jobben, plånboken och välfärdens finansiering.</p>
+        <p>Sverige har haft för låg tillväxt, för hög arbetslöshet och för många konkurser. Enligt vårt valprogram är ungefär 100 000 fler svenskar arbetslösa nu än när Tidöregeringen tillträdde. Därför vill vi sätta fart på svensk ekonomi med en tillväxtpakt tillsammans med näringslivet, en svensk investeringsbank, en offensiv investeringspolitik för bostäder, järnväg och el, och en bred energiöverenskommelse som ger mer billig fossilfri el av alla kraftslag. Ungdomsarbetslösheten ska brytas med ett jobbkontrakt och fler utbildningsplatser.</p>
+        <p>Den som arbetar ska få mer kvar. Vi vill prioritera satsningar för människor med vanliga inkomster framför skattesänkningar för dem som tjänar mest. Vi vill avskaffa karensen och säger nej till försämringen av a-kassan. Vi säger också nej till marknadshyror.</p>
+        <p>Det tredje är välfärden. Vi vill att statens tillskott till vård, skola och omsorg ska följa med när kostnaderna stiger med inflationen, så att smygnedskärningarna upphör. Det är ett av få förslag där vi har sträckt ut handen till andra partier.</p>
+        <p>Ordning och reda i statsfinanserna är inget motsatsförhållande till detta. Vi vill vända underskottspolitiken och minska slöseriet med skattemedel, och vi vill göra det utan att vård och skola får betala. Vi kommer att granska regeringens politik och lägga fram konkreta alternativ, så att väljarna ser vad som skiljer.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://www.socialdemokraterna.se/download/18.40fb56b21a04255a9803c1e/1788259051237/Soc%20Valprogram%202026.pdf" target="_blank" rel="noopener">Socialdemokraterna (2026a)</a>, <a href="https://via.tt.se/pressmeddelande/4498024/s-presenterar-vallofte-storsta-principiella-forandringen-av-valfardens-finansiering-pa-over-30-ar" target="_blank" rel="noopener">Socialdemokraterna (2026b)</a>, <a href="https://sv.wikipedia.org/wiki/Regeringsbildningen_i_Sverige_efter_valet_2026" target="_blank" rel="noopener">Wikipedia (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Förslaget om att statens tillskott ska följa inflationen anges utan belopp eller tidsplan i källorna, så ingen kostnad nämns.</li>
+          <li>Siffran om ungefär 100 000 fler arbetslösa är partiets egen och inte kontrollerad mot SCB.</li>
+          <li>Meningen om att S sträckt ut handen till andra partier är agentens formulering, byggd på pressmeddelandet.</li>
+          <li>Inga neutrala siffror (SCB, KI, Riksbanken) användes.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-M">
+      <h3><span class="chip">M</span> Moderaterna <a class="ankare" href="#runda1-M" aria-label="Länk till Moderaterna, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="M">
+        <p>Sverige har lämnat lågkonjunkturen, men för många hushåll syns det inte i vardagen. Arbetslösheten ligger enligt Konjunkturinstitutet fortfarande på ungefär 8,7 procent i år, och därför börjar vi där: jobben. Ansträngning ska löna sig. Vår väg är en tydlig arbetslinje, med lägre skatt på arbete, tydligare krav i bidragssystemet och en a-kassa som trappas ned snabbare. Målet är att halvera antalet som lever på försörjningsstöd och att komma åt bidragsfusket.</p>
+        <p>Vårt mål är att en vanlig barnfamilj ska få ungefär 5 000 kronor mer kvar varje månad under mandatperioden. Det är inte ett nytt bidrag. Det är summan av lägre inkomstskatt, ett extra jobbskatteavdrag för föräldrar, avgiftsfri förskola och fritids samt skattefria arbetsgivarbetalda kollektivtrafikkort. Våra reformer kostar enligt vår egen kalkyl ungefär 78 miljarder kronor, och vi vill finansiera dem med besparingar på byråkrati, bidrag och bistånd, med ett generellt besparingskrav på förvaltningen från budgeten för 2027 och med högre tillväxt. Försvar, rättsväsende och stöd till Ukraina värnar vi. Vi går fram i den takt som det ekonomiska utrymmet tillåter, och Konjunkturinstitutet bedömer utrymmet till ungefär 120 miljarder 2027 till 2030.</p>
+        <p>Vi vill också ha fler investeringar och växande företag: lägre bolagsskatt över tid, snabbare tillståndsprocesser och mindre regelkrångel. Vi säger nej till förmögenhetsskatt och nya skatter på sparande, och vill höja den skattefria nivån på ISK till 500 000 kronor.</p>
+        <p>Statsfinanserna ska stå stadigt, inflationen ska hållas nere och Sverige ska nå den högsta levnadsstandarden i EU. Efter en lång regeringsbildning vill vi nu leda ett samarbete över den gamla blockgränsen, som tar ansvar för ekonomin.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://moderaterna.se/valmanifest-2026/" target="_blank" rel="noopener">Moderaterna (2026b)</a>, <a href="https://hurbra.se/moderaternas-valmanifest-2026/" target="_blank" rel="noopener">HurBra (2026a)</a>, <a href="https://www.aktiespararna.se/nyheter/moderaternas-vallofte-en-halv-miljon-skattefritt-pa-isk" target="_blank" rel="noopener">Aktiespararna (2026)</a>, <a href="https://www.foretagarna.se/politik-paverkan/rapporter/2026/foretagarna-granskar-partiernas-valmanifest/" target="_blank" rel="noopener">Företagarna (2026)</a>, <a href="https://www.placera.se/telegram/politik-ekonomi-och-trygghet-i-fokus-i-m-s-valmanifest-20260901" target="_blank" rel="noopener">Placera (2026c)</a>, <a href="https://www.placera.se/telegram/ki-hojer-bnp-prognosen-for-2026--ser-hogre-inflation-2027-20260930" target="_blank" rel="noopener">Placera (2026a)</a>, <a href="https://www.svt.se/nyheter/inrikes/regeringsbildningen-steg-for-steg" target="_blank" rel="noopener">SVT Nyheter (2026a)</a>, <a href="https://www.tv4.se/artikel/7Isg4WQwVkQS0qFccouvAd/klart-kristersson-vald-till-statsminister" target="_blank" rel="noopener">TV4 (2026)</a>, <a href="https://www.altinget.se/artikel/riksdagen-rostar-om-ulf-kristersson" target="_blank" rel="noopener">Altinget (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Manifestets PDF gick inte att öppna. Siffrorna (78 miljarder, 5 000 kronor) kommer via en tredje part och är M:s egna kalkyler.</li>
+          <li>KI-siffrorna (8,7 procent, ungefär 120 miljarder) kommer via nyhetsbyrån Finwire/Placera, inte från KI:s egen rapport.</li>
+          <li>Placera anger ungefär 120 miljarder som total finansiering av M:s reformer, vilket inte stämmer med 78 miljarder i kostnad. Olika avgränsningar är möjliga men oklara.</li>
+          <li>”Har lämnat lågkonjunkturen” och ”samarbete över blockgränsen” är agentens tolkningar.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-SD">
+      <h3><span class="chip">SD</span> Sverigedemokraterna <a class="ankare" href="#runda1-SD" aria-label="Länk till Sverigedemokraterna, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="SD">
+        <p>Vi Sverigedemokrater går in i den här debatten med en enkel utgångspunkt: Sverige ska prioriteras, och landets ekonomi ska hanteras ansvarsfullt. Konjunkturinstitutet räknar med att arbetslösheten ligger på ungefär 8,7 procent i år och 8,2 procent nästa år. Det är för många människor utan arbete, och det är ett misslyckande för politiken, inte en naturlag.</p>
+        <p>Statsfinanserna är i grunden starka. Skulden är låg, ungefär 36 procent av BNP, och underskottet är litet. Men budgetutrymmet är begränsat, ungefär 120 miljarder kronor för hela perioden 2027-2030 enligt Konjunkturinstitutet. Därför måste prioriteringarna bli annorlunda. Vi vill frigöra utrymme genom att minska biståndet, dra ned på kostsam klimatpolitik och slå ihop myndigheter. Enligt vår egen beräkning, som inte är en extern bedömning, kan det handla om upp till 140 miljarder under mandatperioden.</p>
+        <p>Pengarna ska gå till vanligt folks vardag. Vi vill sänka skatten på arbete så att mer blir kvar av lönen, och vi vill permanent sänka elskatten och minska kostnaderna för drivmedel och mat. Vi vill stärka a-kassan och på sikt göra den statlig och gemensam, höja golvet i aktivitetsstödet för långtidsarbetslösa, och låta tandvårdens högkostnadsskydd omfatta fler medborgare.</p>
+        <p>Det finns ett villkor: välfärden ska i första hand vara till för dem som bor här, är medborgare och bidrar. Därför vill vi ha lägst migration i EU, och vi menar att migrationspolitiken är nyckeln till både trygghet och en ansvarsfull ekonomi.</p>
+        <p>Vi har sagt att en sverigedemokrat ska ansvara för migrationspolitiken i en ny regering. Nu när regeringsfrågan är i rörelse kommer vi att väga varje förslag mot vad det innebär för trygghet, jobb och välfärd för svenska medborgare.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://hurbra.se/sverigedemokraternas-valmanifest-2026/" target="_blank" rel="noopener">Karlsson, M. (2026)</a>, <a href="https://via.tt.se/pressmeddelande/4533611/sverigedemokraternas-valmanifest-2026?publisherId=3236128" target="_blank" rel="noopener">Sverigedemokraterna (2026a)</a>, <a href="https://www.sd.se/vad-vi-vill/" target="_blank" rel="noopener">Sverigedemokraterna (2026b)</a>, <a href="https://www.konj.se/publikationer/konjunkturlaget/2026-09-30-inflationen-tydligt-over-inflationsmalet-nasta-ar/" target="_blank" rel="noopener">Konjunkturinstitutet (2026)</a>, <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-talmannens-forslag-till_he191130-1/" target="_blank" rel="noopener">Sveriges riksdag (2026b)</a>, <a href="https://www.riksdagen.se/en/news/articles/2026/nov/3/no-to-elisabeth-thand-ringqvist-cen-as-prime_cms6afacb7c-be00-432a-b75e-37e169872323en/" target="_blank" rel="noopener">Sveriges riksdag (2026a)</a>, <a href="https://www.tv4.se/artikel/7Isg4WQwVkQS0qFccouvAd/klart-kristersson-vald-till-statsminister" target="_blank" rel="noopener">TV4 (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Partiets manifest 2026 gick inte att läsa i originaltext. En fil från sd.se visade sig vara 2022 års manifest och användes inte.</li>
+          <li>”Upp till 140 miljarder” är SD:s egen beräkning enligt en nyhetssammanfattning.</li>
+          <li>Reformpunkterna är inte kontrollerade mot manifestet.</li>
+          <li>Partiets syn på regeringsfrågan efter valet är inte belagd, så slutmeningen är formulerad generellt.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-V">
+      <h3><span class="chip">V</span> Vänsterpartiet <a class="ankare" href="#runda1-V" aria-label="Länk till Vänsterpartiet, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="V">
+        <p>Sverige har fått en ny högerledd regering, och den möter ett land där arbetslösheten ligger kring 8,7 procent i år enligt Konjunkturinstitutets senaste prognos. Det är inte en ekonomi i balans, hur mycket regeringen än talar om ordning och reda. Vi i Vänsterpartiet säger det som är sant: de senaste åren har skatten sänkts för dem som redan har mest, ungefär 110 miljarder kronor under mandatperioden enligt vår budgetmotion, medan välfärden, sjukvården och skolan har fått klara sig på för lite. Det är en politisk prioritering, inte en naturlag. Vi vill vända på den. Vi vill att bankernas övervinster beskattas, att kapitalinkomster, fastigheter och höga inkomster bär mer, och att pengarna går till det som människor faktiskt märker: starkare statsbidrag till kommuner och regioner, tandvård, personal i förskola och elevhälsa, högre barnbidrag och högre pensioner. Hushållen ska skyddas mot prischocker. Vi har föreslagit ett elpristak för hushållen och separata Sverigepriser, så att familjer inte betalar för exportens priser. Vi vill ge SBAB tillbaka ett konkurrensuppdrag för att pressa bolåneräntorna. Vi vill också investera: i järnvägsunderhåll, elnät, förnybar el och bostäder, och i beredskapsjobb för dem som står utanför arbetsmarknaden. Och vi vill på sikt förkorta arbetstiden med bibehållen lön. Vi gick till val på en rödgrön regering med oss i. Det blev inte så, och vi står fast vid att vi inte stöder en regering på andras villkor utan inflytande över politiken. Nu är vi i opposition, och vi lovar att göra den oppositionen konkret: vi lägger fram finansierade alternativ, vi pekar ut vem som får betala och vem som får nytta, och vi ställer oss på löntagarnas, pensionärernas och de arbetslösas sida.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/motion/en-ny-regering-for-ett-starkare-och-tryggare_hd022792/html/" target="_blank" rel="noopener">Sveriges riksdag (2025)</a>, <a href="https://via.tt.se/pressmeddelande/4532180/pressinbjudan-idag-presenterar-vansterpartiet-sitt-valmanifest?lang=sv" target="_blank" rel="noopener">Vänsterpartiet (2026)</a>, <a href="https://www.placera.se/telegram/ki-bnp-3-0-2026-inflation-over-malet-2027-ny-20260930" target="_blank" rel="noopener">Placera (2026b)</a>, <a href="https://www.sverigesradio.se/artikel/regeringsbildningen-efter-valet-2026" target="_blank" rel="noopener">Sveriges Radio (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Partiets egen webbplats svarade 403, så valmanifestet 2026 är inte läst. Inlägget bygger på budgetmotionen för 2026 (hösten 2025).</li>
+          <li>”Ungefär 110 miljarder” i skattesänkningar kommer från en sammanfattning av motionen.</li>
+          <li>Uppgifter om arbetstidsförkortning och höjda pensioner kommer från en sökresumé av valplattformen.</li>
+          <li>Formuleringen om att inte stödja en regering på andras villkor är en tolkning av V:s krav.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-C">
+      <h3><span class="chip">C</span> Centerpartiet <a class="ankare" href="#runda1-C" aria-label="Länk till Centerpartiet, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="C">
+        <p>Sverige har gått ur en lång regeringsbildning, och Centerpartiet har tagit ansvar för att landet ska få en regering som kan arbeta. Vi är med i en samarbetsregering med Moderaterna, Kristdemokraterna och Liberalerna. Det var ett svårt beslut, och vi vet att många av våra väljare och medlemmar tvekade. Vi väljer ändå att pröva att få ut politik av det, i stället för att stå vid sidan.</p>
+        <p>Vår tyngdpunkt är jobb och tillväxt. Arbetslösheten ligger enligt Finansdepartementets prognos ungefär 8,5 procent i år, bland de högre i EU. Under valrörelsen föreslog vi att de första 15 319 kronorna i månadsinkomst blir skattefria. Det ger ungefär 1 200 kronor mer i plånboken i månaden vid en lön på 25 000 kronor. Vi föreslog också slopad arbetsgivaravgift för småföretagens första tio anställda och för den som anställer någon långt från arbetsmarknaden. Målet är 150 000 nya jobb. Det är vår linje. Överenskommelsen innehåller skattesänkningar, regelförenklingar och ett tillväxtmål, men inte just de förslagen.</p>
+        <p>Klimatomställning och trygg elförsörjning är också tillväxtpolitik. Överenskommelsen ger ett elektrifieringsmål för nyförsäljning av fordon och bredare elbilspremie. Alla fossilfria kraftslag ska ges bättre förutsättningar, och havsbaserad vindkraft ska ses som ett viktigt kraftslag.</p>
+        <p>Vi tillsätter också en utredning om för- och nackdelar med att införa euron. Vi säger det rakt: regeringen saknar egen majoritet och måste söka stöd i riksdagen. Vår linje mot Sverigedemokraterna ligger fast. Vi mäts på om fler kommer i arbete, om företag kan växa i hela landet och om klimatomställningen går snabbare.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://via.tt.se/pressmeddelande/4454210/centerpartiet-presenterar-plan-for-150-000-nya-jobb?lang=sv" target="_blank" rel="noopener">Centerpartiet (2026)</a>, <a href="https://moderaterna.se/app/uploads/2026/11/En_samarbetsregering_for_tillvaxt_och_valfard__inklusive_bilaga_.pdf" target="_blank" rel="noopener">Moderaterna (2026a)</a>, <a href="https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/" target="_blank" rel="noopener">Sveriges riksdag (2026e)</a>, <a href="https://www.sverigesradio.se/artikel/regeringsbildningen-efter-valet-2026" target="_blank" rel="noopener">Sveriges Radio (2026)</a>, <a href="https://www.regeringen.se/globalassets/regeringen/dokument/finansdepartementet/pdf/2027/nyckeltal-prognos-12-november-2026.pdf" target="_blank" rel="noopener">Finansdepartementet (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Valmanifestet gick inte att öppna (certifikatfel). Siffrorna om skattefri grundlön och 150 000 jobb bygger på pressmeddelandet från juni 2026.</li>
+          <li>Arbetslösheten ”ungefär 8,5 procent” är en tolkning av en svårläst tabell hos Finansdepartementet. KI:s septemberprognos anger 8,7 procent.</li>
+          <li>Texten säger inte vem som krävt vad i överenskommelsen, så inlägget påstår inte vad C drivit igenom.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-KD">
+      <h3><span class="chip">KD</span> Kristdemokraterna <a class="ankare" href="#runda1-KD" aria-label="Länk till Kristdemokraterna, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="KD">
+        <p>Vi tror på Sverige, och vi vill att välfärden går att lita på. Efter ett val som lämnade landet utan ny statsminister i 78 dagar behövs ordning och reda: ansvar med skattepengarna och en politik som prioriterar det som verkligen spelar roll för människor.</p>
+        <p>Vårt första besked gäller vården. Köerna måste kortas, och postnumret ska inte avgöra när och hur du får vård. Därför vill vi göra vården till ett nationellt ansvar och avveckla dagens 21 regioner, stärka primärvården och införa en fortbildningsmiljard för psykisk hälsa. Ingen ska behöva avstå medicin eller nödvändig tandvård av ekonomiska skäl.</p>
+        <p>Vi vill också att vanliga familjer ska vara vinnare. Vi vill höja barnbidraget till 2 000 kronor och värdesäkra det, förlänga föräldraförsäkringen med sex månader och sänka skatten för landets hushåll, för pengar i plånboken är också välfärd. Reavinstskatten fungerar i praktiken som en flyttskatt och ska trappas bort efter en tids ägande, och vi vill se en ny egnahemsrörelse med fler småhus.</p>
+        <p>Sverige ska också byggas starkt. Det betyder stabil, fossilfri el med nya kärnkraftverk, vägar och järnvägar som rustas upp, enklare tillståndsprocesser och principen en regel in, två regler ut för företagen. Under en tjugoårsperiod vill vi göra undantag från statens balanskrav för investeringar som leder till tillväxt. Det kräver goda skäl och tydliga prioriteringar, men Sverige får inte tappa fart av rädsla för att investera.</p>
+        <p>Slutligen trygghet. Polisen ska kunna agera på nätet som den agerar på ett torg, och kontrakt och utbetalningar till utförare i välfärden med kopplingar till organiserad brottslighet ska kunna stoppas.</p>
+        <p>Vi går nu in i en minoritetsregering och vet att vi måste söka stöd i riksdagen. Vi gör det med frihet under ansvar som ledstjärna.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://wp.kristdemokraterna.se/soderkoping/files/2026/08/valmanifest2026-kd.pdf" target="_blank" rel="noopener">Kristdemokraterna (2026)</a>, <a href="https://www.svt.se/nyheter/inrikes/ulf-kristersson-vald-till-statsminister-det-har-hander-nu" target="_blank" rel="noopener">SVT Nyheter (2026b)</a>, <a href="https://www.regeringen.se/pressmeddelanden/2026/12/information-och-schema-for-regeringsskiftet-den-4-december/" target="_blank" rel="noopener">Statsrådsberedningen (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Manifestet är en kopia på en lokalavdelnings webbplats med underrubriken ”Uppdateringar inför VU + nya ändringar”. Det är inte bekräftat att det är identiskt med slutversionen.</li>
+          <li>”78 dagar” är räknat från valdagen till omröstningen och inte ordagrant bekräftat i källan.</li>
+          <li>Det är inte belagt vilka av manifestets förslag som blir regeringspolitik.</li>
+          <li>Inga neutrala siffror (SCB, KI, Riksbanken) användes.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-MP">
+      <h3><span class="chip">MP</span> Miljöpartiet <a class="ankare" href="#runda1-MP" aria-label="Länk till Miljöpartiet, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="MP">
+        <p>Sverige har råd att vända utvecklingen, och Sverige vinner på grön politik. Efter fyra år med Tidöpolitik har utsläppen ökat, elektrifieringen bromsat in och utbyggnaden av förnybar el tvärnitat, samtidigt som klyftorna vuxit och vardagen blivit dyrare. Vi står utanför regeringen och driver våra frågor lika hårt därifrån. Vår tyngdpunkt är att ekonomi och klimat hänger ihop. Statsfinanserna är starka: skulden är ungefär 35 till 36 procent av BNP enligt Finansdepartementets prognos från november, och arbetslösheten ligger ungefär på 8,5 procent i år. Då är det dåligt hushållande att låta elnät, järnväg och grön industri vänta. Vi vill komplettera budgetbalansmålet med ett investeringsmål och ett investeringsutrymme för grön omställning, lånefinansierat och granskat av Finanspolitiska rådet, och vi menar att det är dyrare att vänta än att investera nu. Vi säger nej till regeringens ram på 440 miljarder kronor i statliga lån för ny kärnkraft och vill i stället satsa på sol, vind, vattenkraft, lagring och energieffektivisering. Samtidigt ska hushållen få pengar tillbaka genom en grön återbäring, höjt barnbidrag och bostadsbidrag samt ett tillägg för ensamstående föräldrar, medan de superrika och de största utsläpparna betalar mer, bland annat genom en mer progressiv beskattning av stora kapitalinnehav och en flygskatt. Välfärden ska stärkas i stället för skattesänkningar för dem som har mest: mer till skola och vård, slut på vinstuttag i skolan och slopad karensdag. Vi vill ha ett Sverigekort för kollektivtrafiken på 499 kronor i månaden, en snabbare väg mot fyra dagars arbetsvecka och ett starkare skydd för naturen. Det är en politik för jobb, trygghet och en framtid som håller.</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://www.mp.se/wp-content/uploads/2026/08/miljopartiets-valmanifest-2026.pdf" target="_blank" rel="noopener">Miljöpartiet (2026a)</a>, <a href="https://www.mp.se/wp-content/uploads/2026/08/mp_valmanifest_latt_svenska.pdf" target="_blank" rel="noopener">Miljöpartiet (2026b)</a>, <a href="https://www.mp.se/wp-content/uploads/2025/10/mp-budgetmotion-2026.pdf" target="_blank" rel="noopener">Miljöpartiet (2025)</a>, <a href="https://www.realtid.se/realtidtv/miljopartiets-radikala-forslag-lana-till-klimatet/" target="_blank" rel="noopener">Realtid (2026)</a>, <a href="https://www.regeringen.se/globalassets/regeringen/dokument/finansdepartementet/pdf/2027/nyckeltal-prognos-12-november-2026.pdf" target="_blank" rel="noopener">Finansdepartementet (2026)</a>, <a href="https://sv.wikipedia.org/wiki/Regeringsbildningen_i_Sverige_efter_valet_2026" target="_blank" rel="noopener">Wikipedia (2026)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Manifestfilens metadata antyder en intern version. Texten stämmer med lättläst-versionen.</li>
+          <li>Inget belopp för ”grön återbäring” eller investeringsutrymmet finns i källorna.</li>
+          <li>Skuldnivån (ungefär 35 till 36 procent av BNP) och arbetslösheten (ungefär 8,5 procent) är tolkade ur en svårläst tabell.</li>
+          <li>Budgetmotionen är från hösten 2025.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda1-L">
+      <h3><span class="chip">L</span> Liberalerna <a class="ankare" href="#runda1-L" aria-label="Länk till Liberalerna, runda 1">#</a></h3>
+      <div class="inlagg" data-kod="L">
+        <p>Sverige behöver tillväxt, och tillväxt kommer av att det lönar sig att arbeta, spara och driva företag. Konjunkturinstitutet räknar i sin septemberprognos med att arbetslösheten är ungefär 8,7 procent i år och ungefär 8,2 procent nästa år, och att inflationen mätt som KPIF hamnar över målet 2027. Det är för högt, och det kan inte lösas med fler bidrag eller mer byråkrati.</p>
+        <p>Därför vill vi halvera den statliga inkomstskatten på sikt, med fokus på dem som arbetar eller har arbetat. Vi vill höja gränsen för skattefritt ISK-sparande från 300 000 till 500 000 kronor, permanenta arbetsgivaravgiften för unga och sänka kostnaden för att anställa nyexaminerade. Vi vill att den som går från bidrag till jobb behåller mer av sin inkomst, och att närvaro krävs för bidrag och SFI. Företagare ska slippa regelbörda, och vi vill underlätta kvalificerad arbetskraftsinvandring.</p>
+        <p>Energi är ekonomisk politik. Vi vill sänka elskatten, bygga ny kärnkraft och öka batterilagringen, så att företag och hushåll får stabila elpriser. Vi vill också utreda och förbereda ett svenskt euroinförande, med folkomröstning i samband med valet 2030.</p>
+        <p>Välfärdens grund är kunskap. Max 20 elever per klass och en lärobok per elev och ämne är för oss en ekonomisk investering, eftersom den som lär sig läsa och räkna får ett jobb. Yrkesutbildning, lärlingsutbildning och yrkeshögskola ska byggas ut.</p>
+        <p>Det här är ett liberalt svar: öppen ekonomi, frihandel, lägre skatt på arbete och en stat som sätter människor i arbete i stället för att försörja dem. Vi står bakom den överenskommelse som vi har presenterat tillsammans med M, KD och C, och vi kommer att pröva varje förslag mot ett enkelt mått: får fler ett jobb och en bättre framtid?</p>
+      </div>
+      <p class="underlag">Underlag: <a href="https://www.liberalerna.se/prioriterade-fragor/en-starkare-ekonomi" target="_blank" rel="noopener">Liberalerna (2026a)</a>, <a href="https://www.liberalerna.se/liberalernas-valmanifest-2026" target="_blank" rel="noopener">Liberalerna (2026c)</a>, <a href="https://www.liberalerna.se/samarbetsregeringen/nya-samarbetsregeringens-plan-for-en-starkare-ekonomi" target="_blank" rel="noopener">Liberalerna (2026d)</a>, <a href="https://www.liberalerna.se" target="_blank" rel="noopener">Liberalerna (2026b)</a>, <a href="https://www.konj.se/publikationer/konjunkturlaget/2026-09-30-inflationen-tydligt-over-inflationsmalet-nasta-ar/" target="_blank" rel="noopener">Konjunkturinstitutet (2026)</a>, <a href="https://data.riksdagen.se/anforande/HE098-4/html" target="_blank" rel="noopener">Sveriges riksdag (2026c)</a>.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Partiets sidor lästes som sammanfattningar, inte ordagrant. Siffror som ISK-gränsen 300 000 till 500 000 kronor och folkomröstning om euron 2030 kommer därifrån.</li>
+          <li>Regeringsläget var motstridigt i de källor agenten först hittade (riksdagsprotokollet 15 oktober och partiets egen sida 2 december). Det bekräftas av SVT och regeringen.se bland källorna.</li>
+          <li>Kopplingen mellan skola och ekonomi är agentens tolkning.</li>
+        </ul>
+      </details>
+    </article>
+    </section>
+
+    <section id="runda2" aria-labelledby="runda2-rubrik">
+      <h2 id="runda2-rubrik">Runda 2: repliker <a class="ankare" href="#runda2" aria-label="Länk till runda 2">#</a></h2>
+      <p class="intro">Varje parti har läst alla öppningsanföranden och svarar minst två andra partier.</p>
+    <article class="kort" id="runda2-S">
+      <h3><span class="chip">S</span> Socialdemokraterna <a class="ankare" href="#runda2-S" aria-label="Länk till Socialdemokraterna, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="S">
+        <p>Moderaterna talar om ansträngning och 5 000 kronor mer per månad för en barnfamilj, men säger samtidigt att a-kassan ska trappas ned snabbare. Den som blir arbetslös i en ekonomi med ungefär 8,7 procents arbetslöshet får då mindre trygghet just när jobben saknas. Reformerna ska dessutom betalas med besparingar på bidrag och förvaltning till ungefär 78 miljarder kronor, och vi vill veta vad som faktiskt skärs bort och vem det drabbar.</p>
+        <p>Sverigedemokraterna vill hitta upp till 140 miljarder genom att dra ned på bistånd och klimatpolitik. Det är en egen beräkning, och den betalas med klimatinvesteringar som skapar jobb. Samtidigt avstod ni när riksdagen röstade om statsminister, och ni lämnar därmed regeringen utan avtal. Då frågar vi vad ni kräver i budgetförhandlingen och vem ni räknar med att få stöd av.</p>
+        <p>Vi kan samarbeta, och vi vill. Kristdemokraterna vill att investeringar som ger tillväxt får undantag från balanskravet, och Miljöpartiet vill ha ett investeringsutrymme: vi är beredda att pröva en bred lösning för bostäder, järnväg och elnät. Centerpartiet, Kristdemokraterna och Liberalerna talar om mer fossilfri el, och vi har föreslagit en blocköverskridande energiöverenskommelse. Vi gillar också att Centerpartiet vill förbättra villkoren för elektrifiering. Stäng inte dörren till oss.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Siffrorna för M (78 miljarder, 5 000 kronor) och SD (140 miljarder) är partiernas egna och inte externt kontrollerade.</li>
+          <li>Meningen att SD:s besparingar betalas med klimatinvesteringar som skapar jobb är politisk argumentation.</li>
+          <li>”Beredda att pröva en bred lösning” om investeringsutrymme är agentens formulering. S har inte lagt fram något konkret förslag om balanskravet.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-M">
+      <h3><span class="chip">M</span> Moderaterna <a class="ankare" href="#runda2-M" aria-label="Länk till Moderaterna, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="M">
+        <p>Socialdemokraterna säger att de vill sätta fart på ekonomin och samtidigt säger nej till försämringen av a-kassan och till lägre skatt för dem som tjänar mest. Men fler jobb kommer inte av att arbete lönar sig mindre. När ungefär 8,7 procent är arbetslösa, enligt Konjunkturinstitutet, är en a-kassa som trappas ned snabbare och ett bidragssystem med tydliga krav en del av lösningen, inte problemet. Vi noterar också att S vill ha ordning i statsfinanserna men inte säger vad som ska bort för att betala sina reformer.</p>
+        <p>Vänsterpartiet och Miljöpartiet vill finansiera mer med skatter på kapital och stora förmögenheter, och Miljöpartiet dessutom med lånefinansierade investeringar. Vi säger nej: ett land med ungefär 8,7 procent arbetslöshet behöver mer arbete, inte högre skatt på det som skapar jobben. Och när MP avvisar ramen på 440 miljarder kronor i statliga lån för ny kärnkraft väljer partiet bort den stabila, fossilfria el som industrin ska växa på. Lånat är fortfarande skuld, och vi vill att reformerna betalas med besparingar och tillväxt.</p>
+        <p>Vi söker ändå samarbete. S vill ha en bred energiöverenskommelse och mer investeringar i el och järnväg, och där finns en gemensam vilja att bygga mer fossilfri el. Vi vill också bjuda in alla som, likt KD och L, vill ha enklare tillstånd och ett stabilt Sverige. Vi tar gärna emot stöd för förslag som kortar tiden till jobb, oavsett varifrån det kommer.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Uppgifter om andra partier är hämtade ur debatten och inte kontrollerade mot deras egna källor.</li>
+          <li>Att MP:s och V:s linje innebär ”högre skatt på det som skapar jobben” är en politisk tolkning.</li>
+          <li>Att S ”inte säger vad som ska bort” är agentens läsning av S:s anförande.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-SD">
+      <h3><span class="chip">SD</span> Sverigedemokraterna <a class="ankare" href="#runda2-SD" aria-label="Länk till Sverigedemokraterna, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="SD">
+        <p>Vi lyssnade på åtta öppningsanföranden och hittar mest oss själva i det som saknas. Centerpartiet säger att linjen mot oss ligger fast och samtidigt att regeringen saknar egen majoritet. Det går inte ihop. Ni kan inte driva igenom budgeten utan stöd, och vi avstod i omröstningen för att inte stå i vägen. Vill ni ha våra röster får ni tala med oss om pris i form av lägre skatt på arbete och en strängare migrationspolitik. Ni vill dessutom utreda euron, medan vi säger nej till den.</p>
+        <p>Miljöpartiet vill lånefinansiera ett investeringsutrymme och säger nej till regeringens ram på 440 miljarder för ny kärnkraft. Vi har länge velat bygga ny kärnkraft, och elpriserna visar vad väderberoende kraft kostar hushållen. Ni kan inte kalla statens finanser starka och samtidigt vilja låna mer, när budgetutrymmet 2027-2030 är ungefär 120 miljarder.</p>
+        <p>Samarbete finns. Moderaterna, Kristdemokraterna, Liberalerna och vi vill alla ha lägre elskatt, ny kärnkraft och lägre skatt på arbete. Socialdemokraterna säger nej till försämrad a-kassa, och vi vill stärka den. Där kan vi nå en majoritet, om partierna är beredda att tala med oss om sak.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att SD avstod ”för att inte stå i vägen” är en tolkning. Riksdagens röstlista visar bara att SD avstod.</li>
+          <li>SD:s migrationskrav som pris för stöd är en tolkning utifrån vad en nyhetskälla rapporterat om kraven före valet.</li>
+          <li>Att SD sedan länge vill ha ny kärnkraft bygger på 2022 års manifest. Manifestet 2026 är inte läst.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-V">
+      <h3><span class="chip">V</span> Vänsterpartiet <a class="ankare" href="#runda2-V" aria-label="Länk till Vänsterpartiet, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="V">
+        <p>Moderaterna talar om att ansträngning ska löna sig, men vill samtidigt trappa ned a-kassan snabbare i ett land där arbetslösheten enligt Konjunkturinstitutet ligger kring 8,7 procent. Den som blir av med jobbet i en lågkonjunktur har inte misslyckats, och mindre trygghet skapar inga jobb. Moderaterna finansierar dessutom sina reformer med besparingar på bidrag och bistånd och säger nej till förmögenhetsskatt. Vi säger tvärtom: den som har mest ska bidra mer, och a-kassan ska stärkas. Liberalerna vill halvera den statliga inkomstskatten på sikt. Det är skattesänkningar som går till dem som redan har mest, och de tar den marginal som välfärden behöver. Det går inte ihop med att samtidigt klaga på bidrag. Till Sverigedemokraterna: ni vill stärka a-kassan och låta tandvårdens högkostnadsskydd omfatta fler, och där kan vi samarbeta. Men ni vill betala med nedskuren klimatpolitik och bistånd, medan vi vill ta pengarna från bankernas övervinster och stora kapitalinkomster. Kristdemokraterna vill höja barnbidraget och värdesäkra det. Det stöder vi, vi har själva föreslagit höjt barnbidrag, och vi röstar gärna för det. Med Socialdemokraterna och Miljöpartiet delar vi kampen mot karensen, för skyddad välfärd och för lägre elpriser för hushållen. Vi söker majoriteter i sakfrågor, men vi lånar inte ut oss till en politik som tar från löntagare för att ge till de rikaste.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att V ”gärna röstar för” KD:s barnbidragshöjning är en tolkning. V:s motion föreslår höjt barnbidrag och indexering men tar inte ställning till KD:s 2 000 kronor.</li>
+          <li>Att L:s skattesänkning ”tar den marginal som välfärden behöver” är en tolkning. Ingen siffra anges.</li>
+          <li>V:s elpristak är inte detsamma som S:s och MP:s elprisförslag.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-C">
+      <h3><span class="chip">C</span> Centerpartiet <a class="ankare" href="#runda2-C" aria-label="Länk till Centerpartiet, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="C">
+        <p>Vi vill bemöta några saker. Sverigedemokraterna vill dra ned på klimatpolitiken och minska biståndet för att frigöra pengar. Det är en väg vi inte går. Samarbetsregeringens överenskommelse säger att takten i utsläppsminskningen och elektrifieringen ska öka, och att Sverige ska ha en europaledande biståndsnivå. Vi står bakom den skrivningen, och därför kan SD inte räkna med att vi flyttar oss i de frågorna. Vi delar däremot oron för att arbetslösheten är för hög.</p>
+        <p>Socialdemokraterna vill ha en bred energiöverenskommelse med mer fossilfri el av alla kraftslag. Det är nästan ordagrant vår egen inriktning, och regeringen har just lovat att bjuda in till breda samtal om energi, bostad och infrastruktur. Där tar vi gärna emot Socialdemokraternas hand. Däremot menar vi att skattefri grundlön och lägre arbetsgivaravgifter för småföretag skapar jobb snabbare än den tillväxtpakt ni föreslår, och vi hoppas ni prövar dem på sina meriter.</p>
+        <p>Miljöpartiet säger nej till kärnkraft och vill i stället satsa på sol, vind och lagring. Vi vill ha alla fossilfria kraftslag, men vi delar er syn på att havsbaserad vindkraft och elnäten behöver byggas ut, och där finns plats för samarbete över regeringsgränsen. Vi söker stöd där politiken ligger nära vår egen.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att jobbförslagen skapar jobb snabbare än S:s tillväxtpakt är C:s bedömning, inte belagd i någon effektberäkning.</li>
+          <li>Överenskommelsens text om klimat och bistånd är läst. Att C inte accepterar nedskärningar där är partiets linje och står inte uttryckligen i överenskommelsen.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-KD">
+      <h3><span class="chip">KD</span> Kristdemokraterna <a class="ankare" href="#runda2-KD" aria-label="Länk till Kristdemokraterna, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="KD">
+        <p>Miljöpartiet säger nej till ramen på 440 miljarder kronor i statliga lån för ny kärnkraft, den siffra MP själva anger, och vill i stället satsa på sol, vind och lagring. Vi vill ha alla fossilfria kraftslag, men utan stabil elproduktion står industrin och hushållen utan trygg el, och ny kärnkraft är en del av svaret. Samtidigt delar vi MP:s grundtanke att Sverige inte ska vänta med nödvändiga investeringar. Därför vill vi göra undantag från balanskravet för investeringar som leder till tillväxt, och där finns ett samtal att ha, även om vi menar att kraven på prioritering ska vara hårda.</p>
+        <p>Vänsterpartiet talar om skattesänkningar för dem som har mest. Men vi vill sänka skatten för landets hushåll, för pengar i plånboken är också välfärd, och vi vill värdesäkra barnbidraget vid 2 000 kronor. V och MP vill också höja barnbidraget, och där kan vi mötas i sak även om vi tar olika vägar.</p>
+        <p>Socialdemokraterna vill att statens tillskott till vård och omsorg ska följa kostnaderna. Vi delar oron för köerna, men tror att det inte räcker med mer pengar. Vården behöver ett nationellt ansvar i stället för 21 regioner. Där inbjuder vi till en bred överenskommelse om vården och om en energipolitik som håller över valperioder.</p>
+        <p>Sverigedemokraterna vill att tandvårdens högkostnadsskydd omfattar fler. Det vill vi också, och vi är beredda att tala om det.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Siffran 440 miljarder är MP:s egen och inte kontrollerad.</li>
+          <li>Att KD är redo att tala om balanskravet med MP och om tandvård med SD är en tolkning av manifestet. Inget är överenskommet.</li>
+          <li>”Alla fossilfria kraftslag” är hämtat från C:s redovisning av regeringsöverenskommelsen.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-MP">
+      <h3><span class="chip">MP</span> Miljöpartiet <a class="ankare" href="#runda2-MP" aria-label="Länk till Miljöpartiet, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="MP">
+        <p>Det är intressant att Kristdemokraterna vill göra undantag från balanskravet för investeringar som leder till tillväxt, i upp till tjugo år. Det är i praktiken samma princip som vårt investeringsutrymme. Skillnaden är vad pengarna går till: ni vill låna till ny kärnkraft, vi vill låna till elnät, järnväg, lagring och förnybar el, där det går snabbare och blir billigare. Ni vill också höja barnbidraget och värdesäkra det, och där stöder vi er. Vi vill dessutom ha ett tillägg för ensamstående föräldrar.</p>
+        <p>Sverigedemokraterna säger att statsfinanserna är starka, med låg skuld, och vill ändå frigöra utrymme genom att dra ned på klimatpolitiken. Det går inte ihop. När skulden är låg är det dyrast att vänta med investeringarna, och den som skär i klimatpolitiken ökar kostnaderna längre fram. Moderaterna lovar mer kvar i plånboken men vill samtidigt spara på bidrag och bistånd och säger nej till all beskattning av stora förmögenheter. Det drabbar de hushåll som har minst marginal. Vi finansierar hellre genom att de superrika och de största utsläpparna betalar mer.</p>
+        <p>Samarbete finns ändå. Centerpartiet vill bredda elbilspremien och ge alla fossilfria kraftslag bättre villkor, och där finns gemensam mark. Med Socialdemokraterna och Vänsterpartiet delar vi kravet på att slopa karensen. Vi går gärna in i förhandlingar om en grön investeringsram, men inte om statliga lån till kärnkraft.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att KD:s undantag från balanskravet liknar MP:s investeringsutrymme är MP:s tolkning.</li>
+          <li>Kritiken mot SD:s och M:s förslag är en politisk bedömning.</li>
+          <li>Att S:s ”karens” är samma sak som MP:s slopade karensdag är agentens läsning.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda2-L">
+      <h3><span class="chip">L</span> Liberalerna <a class="ankare" href="#runda2-L" aria-label="Länk till Liberalerna, runda 2">#</a></h3>
+      <div class="inlagg" data-kod="L">
+        <p>Flera av er beskriver arbetslösheten på ungefär 8,7 procent, och vi är överens om att det är för högt. Men receptet skiljer sig. Vänsterpartiet vill beskatta kapital och höga inkomster för att betala bland annat beredskapsjobb och kortare arbetstid. Vi tror att vägen till färre arbetslösa går via lägre skatt på arbete och lägre kostnad för att anställa, inte via fler offentliga insatser. Och Miljöpartiet säger nej till ramen på 440 miljarder kronor i lån för ny kärnkraft. Vi vill tvärtom bygga ny kärnkraft, eftersom stabil el är en förutsättning för industrin och för elektrifieringen som ni själva vill se. Sverigedemokraterna vill ha lägst migration i EU. Vi vill det motsatta när det gäller kvalificerad arbetskraft: företag som inte hittar kompetens ska kunna rekrytera. Och att dra ned på klimatpolitiken minskar inte elkostnaden, det gör ny produktion.</p>
+        <p>Samtidigt finns det plats för samarbete. Socialdemokraterna vill ha en bred energiöverenskommelse för alla fossilfria kraftslag, och där kan vi mötas. Miljöpartiet lyfter lagring och elnät, och vi vill öka batterilagringen. Sverigedemokraterna vill, precis som vi, sänka elskatten. Ett statligt, sammanhållet a-kassesystem är något som SD och vi vill pröva. Vi är en minoritetsregering och söker stöd där politiken håller: jobb, el och kunskap. Kravet på oss själva är detsamma som tidigare: får fler ett jobb?</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>”Att dra ned på klimatpolitiken minskar inte elkostnaden” är en tolkning av L:s linje, inte ett verifierat sakpåstående.</li>
+          <li>Att L vill pröva ett statligt a-kassesystem tillsammans med SD är en tolkning. Det är inget partibeslut.</li>
+        </ul>
+      </details>
+    </article>
+    </section>
+
+    <section id="runda3" aria-labelledby="runda3-rubrik">
+      <h2 id="runda3-rubrik">Runda 3: slutanföranden <a class="ankare" href="#runda3" aria-label="Länk till runda 3">#</a></h2>
+      <p class="intro">Varje parti har läst alla repliker och sammanfattar skiljelinje, samarbete och en röd linje.</p>
+    <article class="kort" id="runda3-S">
+      <h3><span class="chip">S</span> Socialdemokraterna <a class="ankare" href="#runda3-S" aria-label="Länk till Socialdemokraterna, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="S">
+        <p>Den största skiljelinjen är vem som ska bära kostnaden när arbetslösheten är hög. Moderaterna, Liberalerna och Sverigedemokraterna vill sänka skatten på arbete och betala med bidrag, bistånd och klimatpolitik. Vi vill att människor med vanliga inkomster ska vinna, att tryggheten består och att investeringarna inte får vänta. Moderaterna frågar vad som ska bort hos oss. Vi svarar med ett program mot slöseri med skattemedel och med tillväxt, och vi kräver samma öppenhet av regeringen om vad som ska skäras ner.</p>
+        <p>Vi är beredda att göra upp med Centerpartiet, Kristdemokraterna, Liberalerna och Moderaterna om en energiöverenskommelse för all fossilfri el, och med Kristdemokraterna och Miljöpartiet om hur investeringar kan få ett utrymme i budgeten. Vi pratar gärna om vården, men den ska fungera och finansieras stabilt, oavsett vem som sköter den.</p>
+        <p>Det vi inte går med på är en sämre a-kassa och marknadshyror. Den som blir arbetslös i en lågkonjunktur har inte misslyckats, och den som bor till hyra ska inte betala priset för någon annans reform.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>S:s öppning mot M om energi bygger på att M själv sa sig vilja bygga mer fossilfri el. Det är en öppning, inget utlovat beslut.</li>
+          <li>”Program mot slöseri med skattemedel” är hämtat ur valprogrammet. Omfattningen i kronor är inte läst.</li>
+          <li>Formuleringen om vården är medvetet öppen: S valprogram säger inget om att avveckla regionerna.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-M">
+      <h3><span class="chip">M</span> Moderaterna <a class="ankare" href="#runda3-M" aria-label="Länk till Moderaterna, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="M">
+        <p>Den största skiljelinjen går mellan dem som vill öka tryggheten vid arbetslöshet och betala med högre skatt på kapital eller med lån, och oss som vill att arbete ska löna sig och att reformerna betalas med besparingar och tillväxt. Socialdemokraterna och Vänsterpartiet frågade vad som skärs bort. Vi svarar: byråkrati, bidrag och bistånd, och ett generellt krav på effektivisering i förvaltningen, medan försvar, rättsväsende och stödet till Ukraina skyddas. Och en a-kassa som trappas ned snabbare ska kombineras med krav och hjälp att komma i arbete, för trygghet utan väg till jobb hjälper ingen när arbetslösheten är ungefär 8,7 procent.</p>
+        <p>Vi gör upp där politiken ligger nära: med Socialdemokraterna och Miljöpartiet om en bred energiöverenskommelse och om utbyggnad av elnät och järnväg, med Kristdemokraterna om att investeringar ska prioriteras hårt, och med Sverigedemokraterna om lägre skatt på arbete. Vi söker stöd sakfråga för sakfråga, utan att lova något utanför regeringsöverenskommelsen.</p>
+        <p>Det vi inte går med på är en förmögenhetsskatt eller nya skatter på sparande. De drabbar investeringar och jobb, och löser inte det som arbetslösa behöver mest: ett arbete.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att M är öppet för en bred energiöverenskommelse och för hårt prioriterade investeringar är agentens tolkning.</li>
+          <li>Att förmögenhetsskatt ”drabbar investeringar och jobb” är en politisk bedömning.</li>
+          <li>Samarbete med SD om lägre skatt på arbete bygger på att båda sa det i anförandena, inte på något avtal.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-SD">
+      <h3><span class="chip">SD</span> Sverigedemokraterna <a class="ankare" href="#runda3-SD" aria-label="Länk till Sverigedemokraterna, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="SD">
+        <p>Den största skiljelinjen är vad Sverige ska prioritera och vem som betalar. Vänstersidan vill ta pengarna från kapital och låna till investeringar. Regeringspartierna vill spara på bidrag och förvaltning. Vi vill omprioritera: mindre till bistånd, kostsam klimatpolitik och migration, mer till vanliga människors vardag. Centerpartiet och Liberalerna säger att de inte flyttar sig i biståndet eller i migrationen. Då får de, precis som vi sa i repliken, förklara hur en minoritetsregering får igenom en budget.</p>
+        <p>Vi gör gärna upp med Moderaterna, Kristdemokraterna och Liberalerna om lägre elskatt, ny kärnkraft och lägre skatt på arbete. Med Socialdemokraterna och Vänsterpartiet kan vi samarbeta om att stärka a-kassan, och med Kristdemokraterna om tandvårdens högkostnadsskydd.</p>
+        <p>En sak går vi inte med på: en budget där migrationspolitiken lämnas orörd. Vi har sagt att en sverigedemokrat ska ansvara för den, och trygghet och en hållbar välfärd hänger ihop med den. Vi är beredda att förhandla om det mesta. Inte om det.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att migrationspolitiken är SD:s röda linje i budgeten är en tolkning av vad en nyhetskälla rapporterat om partiets krav före valet. SD:s förhandlingsposition efter valet är inte belagd.</li>
+          <li>SD:s uppgifter om a-kassa och tandvård kommer från sammanfattningar, inte från manifesttexten 2026.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-V">
+      <h3><span class="chip">V</span> Vänsterpartiet <a class="ankare" href="#runda3-V" aria-label="Länk till Vänsterpartiet, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="V">
+        <p>Den stora skiljelinjen i den här debatten är vem som ska bära kostnaden när jobben saknas. Moderaterna, Liberalerna och Sverigedemokraterna vill finansiera sina reformer med lägre trygghet, nedskurna bidrag och mindre bistånd och klimatpolitik. Vi vill att bankernas övervinster och stora kapitalinkomster bidrar, så att välfärden och a-kassan håller. Liberalerna menar att offentliga insatser inte ger jobb. Vi menar att beredskapsjobb och investeringar i elnät och järnväg ger arbete åt dem som står utanför, och det en skattesänkning för dem som redan har jobb inte gör.</p>
+        <p>Vi gör gärna upp. Med Kristdemokraterna om högre och värdesäkrat barnbidrag, med Sverigedemokraterna om en starkare a-kassa och ett högkostnadsskydd i tandvården som omfattar fler, med Socialdemokraterna och Miljöpartiet om att slopa karensen och om elnät, förnybar el och skydd mot höga elpriser, och med Centerpartiet om elnät och havsbaserad vindkraft.</p>
+        <p>Det vi aldrig går med på är att a-kassan trappas ned och att skattesänkningar för dem som har mest betalas av dem som har minst. Vi är i opposition, men inte passiva: lägg fram förslag där vi delar mål, så prövar vi dem.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att V vill samarbeta med C om elnät och havsvind är en tolkning. Ingen läst källa visar att V erbjudit samarbete.</li>
+          <li>Att V ställer sig bakom KD:s värdesäkrade barnbidrag är en tolkning av V:s förslag om indexering. V:s elpristak är inte samma som S:s och MP:s förslag.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-C">
+      <h3><span class="chip">C</span> Centerpartiet <a class="ankare" href="#runda3-C" aria-label="Länk till Centerpartiet, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="C">
+        <p>Den största skiljelinjen är hur Sverige får fler i arbete. Moderaterna, Liberalerna och vi vill göra det billigare att anställa och mer lönsamt att arbeta, medan Vänsterpartiet och Miljöpartiet vill ta mer från kapital och höga inkomster. Vi tror att jobben kommer från arbete och företagande, inte från högre skatt på dem.</p>
+        <p>Sverigedemokraterna sa att det inte går ihop att säga att vår linje mot dem ligger fast och samtidigt att regeringen saknar majoritet. Det går ihop. Vi söker stöd i sak, fråga för fråga, och det är inte detsamma som ett avtal.</p>
+        <p>Vi gör gärna upp med Socialdemokraterna om en bred energiöverenskommelse, som regeringen redan har lovat att bjuda in till. Vi samtalar med Miljöpartiet om elnät och havsbaserad vindkraft, och med alla som vill ha enklare tillstånd.</p>
+        <p>Det vi inte går med på är att köpa stöd genom att skära i klimatpolitiken eller biståndet. Vi accepterar inte heller att människor med stark anknytning till Sverige, som arbetar och gör rätt för sig, hindras från att stanna. Det står i överenskommelsen, och vi står bakom det.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Överenskommelsen anger en utredning om personer med stark anknytning till Sverige. Hur den landar är inte läst, så ”hindras från att stanna” är en tolkning.</li>
+          <li>Att arbete och företagande skapar jobben är C:s bedömning, inte en bevisad effekt.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-KD">
+      <h3><span class="chip">KD</span> Kristdemokraterna <a class="ankare" href="#runda3-KD" aria-label="Länk till Kristdemokraterna, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="KD">
+        <p>Den största skiljelinjen går, tycker vi, mellan dem som vill bygga Sverige starkt genom att investera, skapa tillväxt och hålla ordning på skattepengarna, och dem som mest vill fördela om det som finns. Alla är överens om att arbetslösheten är för hög, men vägarna skiljer sig.</p>
+        <p>Vi är beredda att göra upp i flera riktningar. Med Socialdemokraterna och Miljöpartiet vill vi pröva en investeringsram, som Miljöpartiet själva påpekade liknar vårt förslag om undantag från balanskravet, och en bred energiöverenskommelse som håller över valperioder. Vi vill ha det för bostäder, järnväg och el. Med Vänsterpartiet och Miljöpartiet kan vi mötas om ett värdesäkrat, höjt barnbidrag. Med Sverigedemokraterna är vi beredda att tala om tandvårdens högkostnadsskydd.</p>
+        <p>Men ny kärnkraft går vi inte ifrån. Utan stabil, fossilfri el får varken industrin eller hushållen den trygghet som resten av politiken vilar på. Och vården ska bli ett nationellt ansvar, så att postnumret inte avgör. Det är vårt besked in i förhandlingarna.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Beredskapen att göra upp med S, MP, V och SD är en tolkning av manifestet och replikerna. Inget avtal finns.</li>
+          <li>Att kärnkraft och nationellt ansvar för vården är villkor i förhandlingar är en skärpning: manifestet säger inte att de är ovillkorliga.</li>
+          <li>Hur frågorna förhåller sig till koalitionspartnernas ståndpunkter (särskilt C om vården) är okänt.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-MP">
+      <h3><span class="chip">MP</span> Miljöpartiet <a class="ankare" href="#runda3-MP" aria-label="Länk till Miljöpartiet, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="MP">
+        <p>Den största skiljelinjen i debatten är vad vi ska låta statsfinanserna göra. M, SD och L vill spara och sänka skatten på arbete. Vi, V och delvis S vill investera och låta de som har mest bidra. Alla ser samma arbetslöshet, men väljer olika recept. Vi menar att det är dyrare att vänta med elnät, järnväg och klimatomställning när skulden är låg. Kristdemokraterna svarade på oss och sa att ett samtal om investeringar utanför balanskravet går att ha. Det tar vi på allvar.</p>
+        <p>Vi är beredda att göra upp med dem, med Socialdemokraterna och med Centerpartiet om en bred överenskommelse för elnät, järnväg och förnybar el, om högre barnbidrag och om slopad karens tillsammans med S och V. Vi går gärna in i förhandlingar om en grön investeringsram, men vi går inte med på att låna statens pengar till ny kärnkraft. Vi går inte heller med på att klimatpolitik och bistånd ska betala skattesänkningar. Vår väg är att ekonomin och klimatet hänger ihop, och att de som har mest och släpper ut mest ska betala mer.</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att S delvis delar MP:s syn på investeringar är agentens tolkning av S:s repliker.</li>
+          <li>Att KD:s och MP:s principer går att förena i en förhandling är en bedömning och inget besked från KD.</li>
+          <li>Slutanförandet är ungefär 190 ord, över ramen på 120 till 170 ord.</li>
+        </ul>
+      </details>
+    </article>
+    <article class="kort" id="runda3-L">
+      <h3><span class="chip">L</span> Liberalerna <a class="ankare" href="#runda3-L" aria-label="Länk till Liberalerna, runda 3">#</a></h3>
+      <div class="inlagg" data-kod="L">
+        <p>Den största skiljelinjen är hur Sverige får fler i arbete. Vänsterpartiet svarade att vår halverade statliga inkomstskatt gynnar dem som redan har mest. Vi menar att skatten ska sänkas på arbete, och att den som arbetar ska få behålla mer, medan staten ska sluta betala för passivitet. Andra vill betala för mer offentlig verksamhet med högre skatt på kapital. Vi tror på arbetslinjen.</p>
+        <p>Vi gör upp där politiken håller. Med Socialdemokraterna och Centerpartiet om en bred energiöverenskommelse för alla fossilfria kraftslag. Med Kristdemokraterna och Moderaterna om regelförenkling, ISK-gränsen och investeringar som ger tillväxt. Med Sverigedemokraterna om lägre elskatt och möjligen om a-kassan, men inte om priset i övrigt. Miljöpartiets lagring och elnät är vi öppna för.</p>
+        <p>En sak går vi inte med på: att stoppa ny kärnkraft eller strypa den kvalificerade arbetskraftsinvandring som företagen behöver, som pris för någons stöd. Det skulle göra Sverige fattigare och energin dyrare.</p>
+        <p>Vi går vidare med frågan: får fler ett jobb?</p>
+      </div>
+      <p class="underlag">Underlag: inga nya källor, inlägget svarar på de andra partiernas inlägg i tidigare rundor.</p>
+      <details class="osakert">
+        <summary>Vad som är osäkert i inlägget</summary>
+        <ul>
+          <li>Att L går med på samarbete med SD om lägre elskatt och möjligen a-kassa är en tolkning av partiets linjer och inget uttalat besked.</li>
+          <li>Att L inte går med på att stoppa kärnkraft eller strypa arbetskraftsinvandring som pris för stöd är en tolkning av L:s sidor, inte ett citerat uttalande.</li>
+          <li>Ingen läst källa visar fördelningseffekten av halverad statlig inkomstskatt, och inlägget påstår inget om den.</li>
+        </ul>
+      </details>
+    </article>
+    </section>
+
+    <section id="sammanfattning" aria-labelledby="sammanfattning-rubrik">
+      <h2 id="sammanfattning-rubrik">Sammanfattning: var skiljelinjerna går <a class="ankare" href="#sammanfattning" aria-label="Länk till sammanfattningen">#</a></h2>
+      <p>
+        <a href="#Tabell2">Tabell 2</a> återger vad varje agent sa i sitt slutanförande (<a href="#runda3">runda 3</a>).
+        Det är öppningar i en simulering och inga avtal eller beslutade positioner.
+      </p>
+      <div class="tabell-wrap">
+        <table id="Tabell2">
+          <caption>Tabell 2. Skiljelinje, samarbetsvilja och röd linje i slutanförandena <a class="ankare" href="#Tabell2" aria-label="Länk till Tabell 2">#</a></caption>
+          <thead>
+            <tr><th scope="col">Parti</th><th scope="col">Den största skiljelinjen enligt partiet</th><th scope="col">Vill göra upp med</th><th scope="col">Går inte med på</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">S</th><td>Vem som bär kostnaden när arbetslösheten är hög</td><td>C, KD, L, M om en energiöverenskommelse för all fossilfri el. KD och MP om utrymme för investeringar i budgeten</td><td>Sämre a-kassa. Marknadshyror</td></tr>
+            <tr><th scope="row">M</th><td>Trygghet vid arbetslöshet betald med kapitalskatt eller lån, mot att arbete ska löna sig</td><td>S och MP om energi, elnät och järnväg. KD om hårt prioriterade investeringar. SD om lägre skatt på arbete</td><td>Förmögenhetsskatt och nya skatter på sparande</td></tr>
+            <tr><th scope="row">SD</th><td>Vad Sverige ska prioritera och vem som betalar</td><td>M, KD, L om lägre elskatt, ny kärnkraft och lägre skatt på arbete. S och V om en stärkt a-kassa. KD om tandvårdens högkostnadsskydd</td><td>En budget där migrationspolitiken lämnas orörd</td></tr>
+            <tr><th scope="row">V</th><td>Vem som bär kostnaden när jobben saknas</td><td>KD om värdesäkrat barnbidrag. SD om a-kassa och tandvård. S och MP om slopad karens, elnät och elprisskydd. C om elnät och havsbaserad vindkraft</td><td>Nedtrappad a-kassa. Skattesänkningar för dem som har mest betalda av dem som har minst</td></tr>
+            <tr><th scope="row">C</th><td>Hur Sverige får fler i arbete</td><td>S om en bred energiöverenskommelse. MP om elnät och havsbaserad vindkraft. Alla som vill ha enklare tillstånd</td><td>Att köpa stöd genom nedskärningar i klimatpolitik eller bistånd. Att människor med stark anknytning till Sverige hindras från att stanna</td></tr>
+            <tr><th scope="row">KD</th><td>Att bygga Sverige starkt genom investeringar, mot att mest fördela om det som finns</td><td>S och MP om en investeringsram och en energiöverenskommelse. V och MP om värdesäkrat barnbidrag. SD om tandvård</td><td>Att ge upp ny kärnkraft. Att vården inte blir ett nationellt ansvar</td></tr>
+            <tr><th scope="row">MP</th><td>Vad statsfinanserna ska få göra: spara eller investera</td><td>KD, S och C om elnät, järnväg och förnybar el. S och V om slopad karens. KD om en grön investeringsram</td><td>Statliga lån till ny kärnkraft. Att klimatpolitik och bistånd betalar skattesänkningar</td></tr>
+            <tr><th scope="row">L</th><td>Hur Sverige får fler i arbete</td><td>S och C om energi från alla fossilfria kraftslag. KD och M om regelförenkling, ISK-gräns och investeringar. SD om lägre elskatt. MP om lagring och elnät</td><td>Stopp för ny kärnkraft. Strypt kvalificerad arbetskraftsinvandring som pris för stöd</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tre skiljelinjer återkommer i slutanförandena (en läsning av texterna, inte en slutsats från källorna):</p>
+      <ul class="punkter">
+        <li><strong>Spara eller investera, och vem som betalar.</strong> M, SD och L vill finansiera reformer med besparingar och tillväxt. V och MP vill att kapital och höga inkomster bidrar, och MP vill låna till investeringar. KD vill ha undantag från balanskravet för investeringar som ger tillväxt.</li>
+        <li><strong>Kärnkraft och el.</strong> KD, L och SD vill bygga ny kärnkraft. MP säger nej till statliga lån för den. S, M och C använder uttrycket fossilfri el av alla kraftslag.</li>
+        <li><strong>Trygghet vid arbetslöshet.</strong> M vill trappa ned a-kassan snabbare och S och V vill stärka den. SD säger sig vilja stärka den.</li>
+      </ul>
+    </section>
+
+    <section id="begransningar" aria-labelledby="begransningar-rubrik">
+      <h2 id="begransningar-rubrik">Begränsningar <a class="ankare" href="#begransningar" aria-label="Länk till begränsningarna">#</a></h2>
+      <ul class="punkter">
+        <li><strong>Inte partiernas ord.</strong> Inläggen är agenternas formuleringar. Partiernas uppgifter och siffror är hämtade ur de listade källorna och inte kvalitetssäkrade. Partiernas egna kalkyler (till exempel M:s 78 miljarder och SD:s 140 miljarder) är inte granskade av någon utomstående.</li>
+        <li><strong>Källor som inte gick att läsa.</strong> V:s egen webbplats svarade 403, så V:s inlägg bygger på budgetmotionen för 2026 (hösten 2025). SD:s manifest 2026 gick inte att läsa i originaltext. C:s manifest gick inte att öppna (certifikatfel) och M:s manifest-PDF gick inte att öppna. De sammanfattas i stället via pressmeddelanden och nyhetssidor.</li>
+        <li><strong>Sekundärkällor.</strong> KI:s septemberprognos återges via nyhetsbyrån i två av källorna, och regeringsläget har tidslinje i <a href="https://sv.wikipedia.org/wiki/Regeringsbildningen_i_Sverige_efter_valet_2026" target="_blank" rel="noopener">Wikipedia (2026)</a>, som är användarskriven. Läget bekräftas av riksdagen, regeringen.se och SVT.</li>
+        <li><strong>Datumavvikelse.</strong> Regeringsförklaringen ligger enligt regeringen.se den 4 december. TV4 anger den 14 december. Sidan följer regeringen.se.</li>
+        <li><strong>Redaktionella ändringar i inläggen.</strong> I S:s öppningsanförande står SD avstod i omröstningen i stället för att SD är toleransparti, eftersom den uppgiften bara fanns i en sekundärkälla. En halvfärdig mening i MP:s öppningsanförande är struken och ersatt av en mening om att MP står utanför regeringen. Agenternas uppdrag angav först ett utgångsläge (Tidöpartierna 173 mandat) som inte längre gällde efter valet och regeringsbildningen, och det rättades före runda 2.</li>
+        <li><strong>Ramar.</strong> MP:s slutanförande är ungefär 190 ord, över ramen på 120 till 170 ord.</li>
+        <li><strong>Länkkontroll.</strong> Samtliga adresser i källförteckningen svarade med HTTP 200 vid kontroll den 2 december 2026, utom två HurBra-sidor (HTTP 466, som troligen är en spärr mot automatiska anrop). Mandatfördelningen i Tabell 1 är kontrollerad mot riksdagens egen artikel.</li>
+        <li><strong>Ögonblicksbild.</strong> Läget gäller den 2 december 2026. Regeringsförklaringen och ministerlistan kommer först efter det.</li>
+      </ul>
+    </section>
+
+    <section id="kallor" aria-labelledby="kallor-rubrik">
+      <h2 id="kallor-rubrik">Källförteckning <a class="ankare" href="#kallor" aria-label="Länk till källförteckningen">#</a></h2>
+      <p class="intro">Alfabetisk. Hämtdatum för alla webbkällor: 2026-12-02. Kursiv parentes: vad källan innehåller och varför den är med.</p>
+      <ul class="kallor">
+      <li id="ref-aktiespararna"><strong>Aktiespararna (2026).</strong> Moderaternas vallöfte: En halv miljon skattefritt på ISK. Aktiespararna, nyhet. <a href="https://www.aktiespararna.se/nyheter/moderaternas-vallofte-en-halv-miljon-skattefritt-pa-isk" target="_blank" rel="noopener">https://www.aktiespararna.se/nyheter/moderaternas-vallofte-en-halv-miljon-skattefritt-pa-isk</a> Hämtad 2026-12-02. <em>(M:s förslag att höja den skattefria nivån på ISK från 300 000 till 500 000 kronor, nej till förmögenhetsskatt och lägre bolagsskatt över tid. Med för M:s inlägg om sparande och skatt.)</em></li>
+      <li id="ref-altinget"><strong>Altinget (2026).</strong> Klart: Kristersson får fortsätta som statsminister. Altinget, nyhet, 2026-11-30. <a href="https://www.altinget.se/artikel/riksdagen-rostar-om-ulf-kristersson" target="_blank" rel="noopener">https://www.altinget.se/artikel/riksdagen-rostar-om-ulf-kristersson</a> Hämtad 2026-12-02. <em>(Röstsiffrorna 127 ja, 158 nej och 63 avstod, att SD lade ned rösterna och att regeringen är en minoritetsregering av M, KD, L och C. Med för regeringsläget.)</em></li>
+      <li id="ref-centerpartiet"><strong>Centerpartiet (2026).</strong> Centerpartiet presenterar plan för 150 000 nya jobb. Pressmeddelande via TT/Cision, 2026-06-24. <a href="https://via.tt.se/pressmeddelande/4454210/centerpartiet-presenterar-plan-for-150-000-nya-jobb?lang=sv" target="_blank" rel="noopener">https://via.tt.se/pressmeddelande/4454210/centerpartiet-presenterar-plan-for-150-000-nya-jobb?lang=sv</a> Hämtad 2026-12-02. <em>(C:s jobbplan: skattefri grundlön på 15 319 kronor i månaden och slopad arbetsgivaravgift för småföretagens första tio anställda. Partiets egen framställning; med för C:s förslag.)</em></li>
+      <li id="ref-foretagarna"><strong>Företagarna (2026).</strong> Företagarna granskar partiernas valmanifest. Företagarna, rapport. <a href="https://www.foretagarna.se/politik-paverkan/rapporter/2026/foretagarna-granskar-partiernas-valmanifest/" target="_blank" rel="noopener">https://www.foretagarna.se/politik-paverkan/rapporter/2026/foretagarna-granskar-partiernas-valmanifest/</a> Hämtad 2026-12-02. <em>(Extern granskning av partiernas manifest: sänkt bolagsskatt, FoU-avdrag och snabbare tillstånd hos M. Med som oberoende bakgrund till M:s företagsförslag.)</em></li>
+      <li id="ref-finans"><strong>Finansdepartementet (2026).</strong> Nyckeltal prognos 12 november 2026. Regeringen, 2026-11-12. <a href="https://www.regeringen.se/globalassets/regeringen/dokument/finansdepartementet/pdf/2027/nyckeltal-prognos-12-november-2026.pdf" target="_blank" rel="noopener">https://www.regeringen.se/globalassets/regeringen/dokument/finansdepartementet/pdf/2027/nyckeltal-prognos-12-november-2026.pdf</a> Hämtad 2026-12-02. <em>(Regeringens prognoser för BNP, arbetslöshet, offentligt sparande och bruttoskuld. Med för siffrorna om arbetslöshet (ungefär 8,5 procent 2026) och skuld (ungefär 35 till 36 procent av BNP). Tabellen är ett kalkylblad i PDF och kolumnerna har tolkats.)</em></li>
+      <li id="ref-hurbra_m"><strong>HurBra (2026a).</strong> Moderaternas valmanifest 2026. HurBra.se, nyhetssammanfattning. <a href="https://hurbra.se/moderaternas-valmanifest-2026/" target="_blank" rel="noopener">https://hurbra.se/moderaternas-valmanifest-2026/</a> Hämtad 2026-12-02. <span class="kallflagga">Länken blockerar automatisk kontroll (HTTP 466) och är inte kontrollerad.</span> <em>(Sammanfattning av M:s manifest: familjeexemplet med 5 000 kronor mer i månaden, 78 miljarder i kostnad, besparingskrav från 2027 och målet att halvera försörjningsstödet. Tredje part, men M:s egna siffror; med eftersom M:s PDF inte gick att öppna.)</em></li>
+      <li id="ref-karlsson"><strong>Karlsson, M. (2026).</strong> Åkesson presenterar SD:s valmanifest – migrationsminister viktigaste kravet. HurBra.se, nyhet, 2026-09-07. <a href="https://hurbra.se/sverigedemokraternas-valmanifest-2026/" target="_blank" rel="noopener">https://hurbra.se/sverigedemokraternas-valmanifest-2026/</a> Hämtad 2026-12-02. <span class="kallflagga">Länken blockerar automatisk kontroll (HTTP 466) och är inte kontrollerad.</span> <em>(Återger SD:s manifest 2026: 68 reformpunkter, a-kassa, aktivitetsstöd, migration och SD:s egen beräkning om upp till 140 miljarder. Sekundärkälla; med eftersom manifesttexten själv inte gick att läsa.)</em></li>
+      <li id="ref-konj"><strong>Konjunkturinstitutet (2026).</strong> Inflationen tydligt över inflationsmålet nästa år (Konjunkturläget september 2026). Konjunkturinstitutet, 2026-09-30. <a href="https://www.konj.se/publikationer/konjunkturlaget/2026-09-30-inflationen-tydligt-over-inflationsmalet-nasta-ar/" target="_blank" rel="noopener">https://www.konj.se/publikationer/konjunkturlaget/2026-09-30-inflationen-tydligt-over-inflationsmalet-nasta-ar/</a> Hämtad 2026-12-02. <em>(Prognosen: BNP 3,0 procent 2026 och 2,4 procent 2027, arbetslöshet 8,7 och 8,2 procent, KPIF 1,6 och 2,6 procent samt ett reformutrymme på ungefär 120 miljarder 2027 till 2030. Neutrala siffror för debatten.)</em></li>
+      <li id="ref-kd"><strong>Kristdemokraterna (2026).</strong> Tro på Sverige: Kristdemokraternas valmanifest 2026. Kristdemokraterna (kopia på lokalavdelningen i Söderköpings webbplats). <a href="https://wp.kristdemokraterna.se/soderkoping/files/2026/08/valmanifest2026-kd.pdf" target="_blank" rel="noopener">https://wp.kristdemokraterna.se/soderkoping/files/2026/08/valmanifest2026-kd.pdf</a> Hämtad 2026-12-02. <em>(Partiets manifest: barnbidrag, föräldraförsäkring, regionavveckling, kärnkraft och undantag från balanskravet. Källa till KD:s sakförslag. Filen bär underrubriken ”Uppdateringar inför VU + nya ändringar” och är inte bekräftad som identisk med slutversionen.)</em></li>
+      <li id="ref-lib_a"><strong>Liberalerna (2026a).</strong> En starkare ekonomi. Liberalerna, prioriterade frågor. <a href="https://www.liberalerna.se/prioriterade-fragor/en-starkare-ekonomi" target="_blank" rel="noopener">https://www.liberalerna.se/prioriterade-fragor/en-starkare-ekonomi</a> Hämtad 2026-12-02. <em>(Partiets ekonomiska politik: halverad statlig inkomstskatt på sikt, ISK-gräns 500 000 kronor, euro och folkomröstning 2030, elskatt, kärnkraft och batterilagring. Huvudkälla för L:s förslag.)</em></li>
+      <li id="ref-lib_b"><strong>Liberalerna (2026b).</strong> Liberalerna.se, startsida. Liberalerna, webbplats. <a href="https://www.liberalerna.se" target="_blank" rel="noopener">https://www.liberalerna.se</a> Hämtad 2026-12-02. <em>(Nyhetsrubriker 27 och 30 november om gemensam budgetmotion och överenskommelse mellan L, M, KD och C. Underlag för L:s roll i regeringen.)</em></li>
+      <li id="ref-lib_c"><strong>Liberalerna (2026c).</strong> Liberalernas valmanifest 2026. Liberalerna, valmanifest. <a href="https://www.liberalerna.se/liberalernas-valmanifest-2026" target="_blank" rel="noopener">https://www.liberalerna.se/liberalernas-valmanifest-2026</a> Hämtad 2026-12-02. <em>(Halverad statlig inkomstskatt, ISK 500 000 kronor, högst 20 elever per klass och en lärobok per elev. Ger inga siffror om bostäder, energi eller statsfinanser.)</em></li>
+      <li id="ref-lib_d"><strong>Liberalerna (2026d).</strong> Nya samarbetsregeringens plan för en starkare ekonomi. Liberalerna, nyhet, 2026-12-02. <a href="https://www.liberalerna.se/samarbetsregeringen/nya-samarbetsregeringens-plan-for-en-starkare-ekonomi" target="_blank" rel="noopener">https://www.liberalerna.se/samarbetsregeringen/nya-samarbetsregeringens-plan-for-en-starkare-ekonomi</a> Hämtad 2026-12-02. <em>(Partiets nyhet om regeringens ekonomiska plan: lägre skatter, nationellt tillväxtmål, euroutredning och bidragsreform. Med för L:s roll i samarbetsregeringen.)</em></li>
+      <li id="ref-mp_budget"><strong>Miljöpartiet (2025).</strong> Budgetmotion 2026. Miljöpartiet de gröna, motion. <a href="https://www.mp.se/wp-content/uploads/2025/10/mp-budgetmotion-2026.pdf" target="_blank" rel="noopener">https://www.mp.se/wp-content/uploads/2025/10/mp-budgetmotion-2026.pdf</a> Hämtad 2026-12-02. <em>(Investeringsmål och lånefinansierat investeringsutrymme för grön omställning, avslag på 440 miljarder i statliga lån för kärnkraft och skatteförslag. Gäller budgeten före valet; med för MP:s finanspolitik.)</em></li>
+      <li id="ref-mp_a"><strong>Miljöpartiet (2026a).</strong> Valmanifest 2026: Sverige vinner på grön politik. Miljöpartiet de gröna, valmanifest. <a href="https://www.mp.se/wp-content/uploads/2026/08/miljopartiets-valmanifest-2026.pdf" target="_blank" rel="noopener">https://www.mp.se/wp-content/uploads/2026/08/miljopartiets-valmanifest-2026.pdf</a> Hämtad 2026-12-02. <em>(Klimatomställning, grön återbäring, Sverigekort för kollektivtrafik, nej till ny kärnkraft, höjt barnbidrag och slopad karensdag. Filens metadata antyder en intern version; texten stämmer med lättläst-versionen.)</em></li>
+      <li id="ref-mp_b"><strong>Miljöpartiet (2026b).</strong> Valmanifest på lättläst svenska. Miljöpartiet de gröna, valmanifest. <a href="https://www.mp.se/wp-content/uploads/2026/08/mp_valmanifest_latt_svenska.pdf" target="_blank" rel="noopener">https://www.mp.se/wp-content/uploads/2026/08/mp_valmanifest_latt_svenska.pdf</a> Hämtad 2026-12-02. <em>(Lättläst version av manifestet, med bland annat höjd skatt för de rikaste och Sverigekort. Med som kontroll av manifestets huvudpunkter.)</em></li>
+      <li id="ref-mod_a"><strong>Moderaterna (2026a).</strong> En samarbetsregering för tillväxt och välfärd, inklusive bilaga. Överenskommelse mellan M, C, KD och L, november 2026 (publicerad av Moderaterna). <a href="https://moderaterna.se/app/uploads/2026/11/En_samarbetsregering_for_tillvaxt_och_valfard__inklusive_bilaga_.pdf" target="_blank" rel="noopener">https://moderaterna.se/app/uploads/2026/11/En_samarbetsregering_for_tillvaxt_och_valfard__inklusive_bilaga_.pdf</a> Hämtad 2026-12-02. <em>(Regeringens inriktning: tillväxtmål, euroutredning, elektrifieringsmål, elbilspremie, alla fossilfria kraftslag och havsbaserad vindkraft. Källa för C:s och regeringens hållning.)</em></li>
+      <li id="ref-mod_b"><strong>Moderaterna (2026b).</strong> Valmanifest 2026. Moderaterna, webbplats. <a href="https://moderaterna.se/valmanifest-2026/" target="_blank" rel="noopener">https://moderaterna.se/valmanifest-2026/</a> Hämtad 2026-12-02. <em>(M:s egen sida: 5 000 kronor, arbetslinje, minskat regelkrångel, finansiering via byråkrati, bidrag och bistånd samt reformer i takt med utrymmet.)</em></li>
+      <li id="ref-placera_a"><strong>Placera (2026a).</strong> KI höjer BNP-prognosen för 2026, ser högre inflation 2027. Placera (Finwire), nyhet, 2026-09-30. <a href="https://www.placera.se/telegram/ki-hojer-bnp-prognosen-for-2026--ser-hogre-inflation-2027-20260930" target="_blank" rel="noopener">https://www.placera.se/telegram/ki-hojer-bnp-prognosen-for-2026--ser-hogre-inflation-2027-20260930</a> Hämtad 2026-12-02. <em>(Återger KI:s septemberprognos via nyhetsbyrå, bland annat reformutrymmet på ungefär 120 miljarder. Sekundärkälla; KI:s egen rapport finns bland källorna.)</em></li>
+      <li id="ref-placera_b"><strong>Placera (2026b).</strong> KI: BNP +3,0% 2026, inflation över målet 2027. Placera (Nyhetsbyrån Direkt), nyhet, 2026-09-30. <a href="https://www.placera.se/telegram/ki-bnp-3-0-2026-inflation-over-malet-2027-ny-20260930" target="_blank" rel="noopener">https://www.placera.se/telegram/ki-bnp-3-0-2026-inflation-over-malet-2027-ny-20260930</a> Hämtad 2026-12-02. <em>(KI:s septemberprognos, inklusive det offentliga finansiella sparandet. Sekundärkälla.)</em></li>
+      <li id="ref-placera_c"><strong>Placera (2026c).</strong> Politik, ekonomi och trygghet i fokus i M:s valmanifest. Placera (Finwire/Nordnet), nyhet, 2026-09-01. <a href="https://www.placera.se/telegram/politik-ekonomi-och-trygghet-i-fokus-i-m-s-valmanifest-20260901" target="_blank" rel="noopener">https://www.placera.se/telegram/politik-ekonomi-och-trygghet-i-fokus-i-m-s-valmanifest-20260901</a> Hämtad 2026-12-02. <em>(Nyhetsreferat om M:s manifest: 5 000 kronor och ungefär 120 miljarder i finansiering. Siffran avviker från 78 miljarder i kostnad hos HurBra och används inte i debatten.)</em></li>
+      <li id="ref-realtid"><strong>Realtid (2026).</strong> Miljöpartiets radikala förslag: låna till klimatet. Realtid, juli 2026. <a href="https://www.realtid.se/realtidtv/miljopartiets-radikala-forslag-lana-till-klimatet/" target="_blank" rel="noopener">https://www.realtid.se/realtidtv/miljopartiets-radikala-forslag-lana-till-klimatet/</a> Hämtad 2026-12-02. <em>(Medieskildring av MP:s förslag att ändra målnivån i det finanspolitiska ramverket så att klimatinvesteringar kan lånefinansieras. Inga belopp anges.)</em></li>
+      <li id="ref-soc_a"><strong>Socialdemokraterna (2026a).</strong> Dags att ta Sverige på allvar: Socialdemokraternas valprogram 2026. Socialdemokraterna, valprogram. <a href="https://www.socialdemokraterna.se/download/18.40fb56b21a04255a9803c1e/1788259051237/Soc%20Valprogram%202026.pdf" target="_blank" rel="noopener">https://www.socialdemokraterna.se/download/18.40fb56b21a04255a9803c1e/1788259051237/Soc%20Valprogram%202026.pdf</a> Hämtad 2026-12-02. <em>(Partiets eget valprogram: tillväxtpakt, investeringsbank, energiöverenskommelse, karens, a-kassa, marknadshyror, jobbkontrakt för unga och underskottspolitik. Partiets egen beskrivning, inte en neutral källa.)</em></li>
+      <li id="ref-soc_b"><strong>Socialdemokraterna (2026b).</strong> S presenterar vallöfte: Största principiella förändringen av välfärdens finansiering på över 30 år. Pressmeddelande via TT/Cision, 2026-08-14. <a href="https://via.tt.se/pressmeddelande/4498024/s-presenterar-vallofte-storsta-principiella-forandringen-av-valfardens-finansiering-pa-over-30-ar" target="_blank" rel="noopener">https://via.tt.se/pressmeddelande/4498024/s-presenterar-vallofte-storsta-principiella-forandringen-av-valfardens-finansiering-pa-over-30-ar</a> Hämtad 2026-12-02. <em>(Förslaget att statens tillskott till vård, skola och omsorg ska följa inflationen. Partiets egen framställning, inga belopp angivna.)</em></li>
+      <li id="ref-stats"><strong>Statsrådsberedningen (2026).</strong> Information och schema för regeringsskiftet den 4 december. Regeringen, pressmeddelande, 2026-12-01. <a href="https://www.regeringen.se/pressmeddelanden/2026/12/information-och-schema-for-regeringsskiftet-den-4-december/" target="_blank" rel="noopener">https://www.regeringen.se/pressmeddelanden/2026/12/information-och-schema-for-regeringsskiftet-den-4-december/</a> Hämtad 2026-12-02. <em>(Officiell bekräftelse att riksdagen valde Ulf Kristersson (M) till statsminister den 30 november och tidpunkterna för regeringsförklaring och konselj den 4 december.)</em></li>
+      <li id="ref-sd_a"><strong>Sverigedemokraterna (2026a).</strong> Sverigedemokraternas valmanifest 2026. Pressmeddelande via TT/Cision, 2026-09-07. <a href="https://via.tt.se/pressmeddelande/4533611/sverigedemokraternas-valmanifest-2026?publisherId=3236128" target="_blank" rel="noopener">https://via.tt.se/pressmeddelande/4533611/sverigedemokraternas-valmanifest-2026?publisherId=3236128</a> Hämtad 2026-12-02. <em>(Bekräftar att SD presenterade sitt valmanifest 2026-09-07. Själva manifestet var en bifogad PDF som inte gick att läsa vid hämtningen.)</em></li>
+      <li id="ref-sd_b"><strong>Sverigedemokraterna (2026b).</strong> Vad vi vill. Sverigedemokraterna, webbplats. <a href="https://www.sd.se/vad-vi-vill/" target="_blank" rel="noopener">https://www.sd.se/vad-vi-vill/</a> Hämtad 2026-12-02. <em>(Partiets sammanfattning av sin politik: lägre elskatt, välfärd i första hand för medborgare, minskad byråkrati, nej till euron och enklare byggande.)</em></li>
+      <li id="ref-sr"><strong>Sveriges Radio (2026).</strong> Regeringsbildningen efter valet 2026. Sveriges Radio, löpande rapportering, uppdaterad 2026-11-30. <a href="https://www.sverigesradio.se/artikel/regeringsbildningen-efter-valet-2026" target="_blank" rel="noopener">https://www.sverigesradio.se/artikel/regeringsbildningen-efter-valet-2026</a> Hämtad 2026-12-02. <em>(Förloppet efter valet: Kristersson godkänd som statsminister, minoritetsregering av M, C, KD och L, SD i opposition och V:s nej till S, C och MP-förslaget.)</em></li>
+      <li id="ref-rd_v"><strong>Sveriges riksdag (2025).</strong> En ny regering – För ett starkare och tryggare Sverige. Riksdagen, Vänsterpartiets budgetmotion för 2026. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/motion/en-ny-regering-for-ett-starkare-och-tryggare_hd022792/html/" target="_blank" rel="noopener">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/motion/en-ny-regering-for-ett-starkare-och-tryggare_hd022792/html/</a> Hämtad 2026-12-02. <em>(V:s budgetmotion: bankskatt, ungefär 110 miljarder i skattesänkningar som partiet avvisar, barnbidrag, elpristak, Sverigepriser, SBAB-uppdrag och satsningar på infrastruktur. Hösten 2025, före valet; med eftersom V:s egen webbplats svarade 403.)</em></li>
+      <li id="ref-rd_a"><strong>Sveriges riksdag (2026a).</strong> No to Elisabeth Thand Ringqvist (Cen) as Prime Minister. Riksdagen, nyhet, 2026-11-03. <a href="https://www.riksdagen.se/en/news/articles/2026/nov/3/no-to-elisabeth-thand-ringqvist-cen-as-prime_cms6afacb7c-be00-432a-b75e-37e169872323en/" target="_blank" rel="noopener">https://www.riksdagen.se/en/news/articles/2026/nov/3/no-to-elisabeth-thand-ringqvist-cen-as-prime_cms6afacb7c-be00-432a-b75e-37e169872323en/</a> Hämtad 2026-12-02. <em>(C:s förslag på statsminister förkastades (25 ja, 324 nej). Del av förloppet före omröstningen 30 november.)</em></li>
+      <li id="ref-rd_b"><strong>Sveriges riksdag (2026b).</strong> Omröstning: Prövning av talmannens förslag till statsminister den 30 november (2026/27:1130-1). Riksdagen, omröstningsprotokoll, 2026-11-30. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-talmannens-forslag-till_he191130-1/" target="_blank" rel="noopener">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-talmannens-forslag-till_he191130-1/</a> Hämtad 2026-12-02. <em>(Röstsiffror: 127 ja, 158 nej, 63 avstod, 1 frånvarande. Per parti: M, KD och L ja, S, V och MP nej, C delat (16 ja, 7 nej, 2 avstod), SD 61 avstod och 1 frånvarande.)</em></li>
+      <li id="ref-rd_c"><strong>Sveriges riksdag (2026c).</strong> Protokoll 2026/27:8, torsdagen den 15 oktober. Riksdagen, kammarens protokoll. <a href="https://data.riksdagen.se/anforande/HE098-4/html" target="_blank" rel="noopener">https://data.riksdagen.se/anforande/HE098-4/html</a> Hämtad 2026-12-02. <em>(Bakgrund: efter valet avgick Kristersson och talmannen föreslog Magdalena Andersson som statsminister. L sade att de skulle rösta nej.)</em></li>
+      <li id="ref-rd_d"><strong>Sveriges riksdag (2026d).</strong> The new Riksdag after the elections. Riksdagen, artikel, 2026-09-19. <a href="https://www.riksdagen.se/en/news/articles/2026/sep/19/the-new-riksdag-after-the-elections_cmsad780a37-f1ae-4d47-a4a7-b6ea2a69a21een/" target="_blank" rel="noopener">https://www.riksdagen.se/en/news/articles/2026/sep/19/the-new-riksdag-after-the-elections_cmsad780a37-f1ae-4d47-a4a7-b6ea2a69a21een/</a> Hämtad 2026-12-02. <em>(Slutlig mandatfördelning efter valet 13 september 2026: S 99, M 70, SD 62, V 30, C 25, KD 22, MP 22 och L 19.)</em></li>
+      <li id="ref-rd_e"><strong>Sveriges riksdag (2026e).</strong> Ulf Kristersson (M) godkändes som statsminister. Riksdagen, nyhet, 2026-11-30. <a href="https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/" target="_blank" rel="noopener">https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/</a> Hämtad 2026-12-02. <em>(Röstsiffror per parti, bland annat C: 16 ja, 7 nej, 2 avstod. Med för att fastställa läget.)</em></li>
+      <li id="ref-svt_a"><strong>SVT Nyheter (2026a).</strong> Regeringsbildningen steg för steg. SVT Nyheter, uppdaterad 2026-11-10. <a href="https://www.svt.se/nyheter/inrikes/regeringsbildningen-steg-for-steg" target="_blank" rel="noopener">https://www.svt.se/nyheter/inrikes/regeringsbildningen-steg-for-steg</a> Hämtad 2026-12-02. <em>(Tidslinje: Andersson föll 15 oktober, Thand Ringqvist föll 3 november och Kristersson fick uppdraget.)</em></li>
+      <li id="ref-svt_b"><strong>SVT Nyheter (2026b).</strong> Ulf Kristersson vald till statsminister: det här händer nu. SVT Nyheter, 2026-11-30. <a href="https://www.svt.se/nyheter/inrikes/ulf-kristersson-vald-till-statsminister-det-har-hander-nu" target="_blank" rel="noopener">https://www.svt.se/nyheter/inrikes/ulf-kristersson-vald-till-statsminister-det-har-hander-nu</a> Hämtad 2026-12-02. <em>(Omröstningen (127 ja, 158 nej, SD avstod), att M, KD, L och C bildar regering, C:s delade röster och att regeringsförklaring och konselj är den 4 december.)</em></li>
+      <li id="ref-tv4"><strong>TV4 (2026).</strong> Klart: Kristersson vald till statsminister. TV4 Nyheterna, nyhet. <a href="https://www.tv4.se/artikel/7Isg4WQwVkQS0qFccouvAd/klart-kristersson-vald-till-statsminister" target="_blank" rel="noopener">https://www.tv4.se/artikel/7Isg4WQwVkQS0qFccouvAd/klart-kristersson-vald-till-statsminister</a> Hämtad 2026-12-02. <em>(127 ja, 158 nej och 63 avstod, samarbetsregeringen M, C, KD och L, C:s splittring och 78 dagars väntan. Artikeln anger regeringsförklaring den 14 december, vilket avviker från regeringen.se (4 december).)</em></li>
+      <li id="ref-v_tt"><strong>Vänsterpartiet (2026).</strong> Pressinbjudan: Idag presenterar Vänsterpartiet sitt valmanifest. Pressmeddelande via TT/Cision (manifestet presenterades 2026-09-08). <a href="https://via.tt.se/pressmeddelande/4532180/pressinbjudan-idag-presenterar-vansterpartiet-sitt-valmanifest?lang=sv" target="_blank" rel="noopener">https://via.tt.se/pressmeddelande/4532180/pressinbjudan-idag-presenterar-vansterpartiet-sitt-valmanifest?lang=sv</a> Hämtad 2026-12-02. <em>(Bekräftar att V presenterade sitt valmanifest 2026-09-08. Innehållet beskrivs inte, och manifestet har inte gått att läsa.)</em></li>
+      <li id="ref-wiki"><strong>Wikipedia (2026).</strong> Regeringsbildningen i Sverige efter valet 2026. Wikipedia (svenska), löpande uppdaterad. <a href="https://sv.wikipedia.org/wiki/Regeringsbildningen_i_Sverige_efter_valet_2026" target="_blank" rel="noopener">https://sv.wikipedia.org/wiki/Regeringsbildningen_i_Sverige_efter_valet_2026</a> Hämtad 2026-12-02. <em>(Tidslinje över omröstningarna 15 oktober, 3 november och 30 november. Användarskriven sekundärkälla, skriven som om regeringen ännu inte tillträtt; används bara som tidslinje.)</em></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="versionsrad">Version 1.0 · 2026-12-02 · Kent Lundgren</p>
+  </footer>
+
+  <!-- Hörn-länkar (regel 6): { } GitHub nere till vänster, </> teknik nere till höger -->
+  <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261202"
+     target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Teknik och metod">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="techModal" role="dialog" aria-modal="true" aria-labelledby="techTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
+      <h2 id="techTitle">Hur den här sidan är byggd</h2>
+      <p>Två delar: tekniken i sidan och metoden bakom innehållet.</p>
+
+      <h3 class="tech-section-title">Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Tre filer, inga ramverk</h3>
+          <p>Ren HTML, CSS och JavaScript i <code>index.html</code>, <code>styles.css</code> och <code>script.js</code>. Inga bibliotek och inget byggsteg i webbläsaren.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Texten ligger i HTML</h3>
+          <p>Alla inlägg, tabeller och källor är vanlig HTML och syns även utan JavaScript. Skriptet lägger bara till förklaringar vid hovring, fokus och tryck, och öppnar den här rutan.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Förklaringar av termer</h3>
+          <p>Partiförkortningar och facktermer (till exempel ISK och KPIF) förklaras första gången de förekommer i varje inlägg. Skriptet bygger dem i sidan, så ingen text i inläggen ändras.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Ingen data skickas</h3>
+          <p>Sidan hämtar inget från någon server och sparar inget hos läsaren. Länkarna till källorna öppnas i en ny flik.</p>
+        </div>
+      </div>
+
+      <h3 class="tech-section-title">Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Åtta perspektiv-agenter, tre rundor</h3>
+          <p>Ett parti per agent. Runda 1 skrevs parallellt utan insyn. Runda 2 och 3 fick läsa alla inlägg från föregående rundor. Varje agent behöll sitt eget minne under hela debatten.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Källor och kontroll</h3>
+          <p>Agenterna fick läsa partiets egna källor och neutrala siffror. Länkarna är kontrollerade med HTTP-anrop och mandatfördelningen mot riksdagens artikel. Innehållet i varje källa är inte granskat av någon utomstående.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Öppna avvikelser</h3>
+          <p>Varje inlägg redovisar vad som är osäkert. Två formuleringar är redaktionellt ändrade och redovisas under Begränsningar.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Mer av samma slag</h3>
+          <p>Upplägget går att återanvända för andra ämnen eller perspektiv, till exempel intressenter i ett beslut. Det är en idé för vidare arbete och inte något som testats här.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

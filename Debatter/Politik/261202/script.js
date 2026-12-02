@@ -1,9 +1,10 @@
 /*
   script.js
   Interaktivitet för partidebatten (Debatter/Politik/261202).
-  VERSION 1.0 · VERSIONSDATUM 2026-12-02
-  UPPDATERING 2026-12-02: ny sida. Förklarar facktermer och partiförkortningar vid hovring,
-  fokus och tryck, och öppnar och stänger rutan "</> teknik". Version 1.0.
+  VERSION 2.0 · VERSIONSDATUM 2026-12-02
+  UPPDATERING 2026-12-02: version 2.0. Nytt: filter per agent i den ledda debatten (visar bara valda turer) och fler
+  förklarade termer (reformutrymme, differenskontrakt, riskreserv, prissäkring, arbetsgivaravgift, megawattimme).
+  Förklarar facktermer och partiförkortningar vid hovring, fokus och tryck, och öppnar och stänger rutan "</> teknik".
   Texten i sidan ligger i HTML och syns även utan JavaScript.
 */
 document.addEventListener("DOMContentLoaded", function () {
@@ -39,6 +40,12 @@ document.addEventListener("DOMContentLoaded", function () {
     { re: /\bberedskapsjobb\b/i, tip: "Anställningar med offentligt stöd för personer som står utanför arbetsmarknaden." },
     { re: /\bjobbskatteavdrag\b/i, tip: "Skattereduktion för den som har inkomst av arbete." },
     { re: /\bförsörjningsstöd\b/i, tip: "Ekonomiskt bistånd från kommunen, tidigare kallat socialbidrag." },
+    { re: /\breformutrymm\w*/i, tip: "Det belopp som enligt Konjunkturinstitutet finns kvar för nya reformer utan att statens finanser försämras." },
+    { re: /\bdifferenskontrakt\w*/i, tip: "Avtal där staten och en producent delar skillnaden mellan ett överenskommet elpris och marknadspriset, åt båda hållen." },
+    { re: /\briskreserv\w*/i, tip: "Ett belopp som reserveras för att täcka fördyringar om ett projekt blir dyrare än beräknat." },
+    { re: /\bprissäkring\w*/i, tip: "Statens åtagande att garantera en producent ett visst elpris i ett avtal som löper länge." },
+    { re: /\barbetsgivaravgift\w*/i, tip: "Avgift som arbetsgivaren betalar utöver lönen, bland annat till pensioner och socialförsäkringar." },
+    { re: /\bMWh\b|\bmegawattimme\w*/i, tip: "Megawattimme: enhet för energi, tusen kilowattimmar." },
     { re: /\binvesteringsutrymme\w*/i, tip: "MP:s förslag om utrymme i budgeten för statliga investeringar som finansieras med lån." }
   ];
 
@@ -103,6 +110,25 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest(".term") : null;
     if (t) { t.focus(); }
+  });
+
+  // ---- Filter per agent i den ledda debatten ----
+  var filterKnappar = document.querySelectorAll(".filter button");
+  var filterStatus = document.getElementById("filterStatus");
+  filterKnappar.forEach(function (knapp) {
+    knapp.addEventListener("click", function () {
+      var kod = knapp.getAttribute("data-kod");
+      var antal = 0;
+      filterKnappar.forEach(function (k) { k.setAttribute("aria-pressed", k === knapp ? "true" : "false"); });
+      document.querySelectorAll(".tur").forEach(function (tur) {
+        var visa = kod === "alla" || tur.getAttribute("data-kod") === kod;
+        tur.hidden = !visa;
+        if (visa) { antal++; }
+      });
+      if (filterStatus) {
+        filterStatus.textContent = kod === "alla" ? "" : "Visar " + antal + " turer från " + (kod === "DL" ? "debattledaren" : kod) + ".";
+      }
+    });
   });
 
   // ---- Teknik-rutan ----
