@@ -24,7 +24,7 @@ Dela den adress som har rätt bild. Besökaren hamnar på rätt ställe i alla f
 | Agentfiler | `https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/` | agentfiler markerad | Agents, Del C |
 | Skills | `https://kentlundgren.github.io/AI-teknik/Skills/` | skill markerad | Skills |
 
-Dela inte `Agents/#delA` eller `Agents/#delC` när bilden ska följa med: delen efter `#` skickas inte till servern, så den adressen visar bilden för hela Agents-sidan (agentfiler). Länkarna med `#` fungerar fortfarande för den som klickar.
+Dela inte `Agents/#delA` när styrfil-bilden ska följa med: delen efter `#` skickas inte till servern, så den adressen visar bilden för hela Agents-sidan (agentfiler). `Agents/#delC` visar däremot rätt bild (agentfiler) och öppnar Del C. Länkarna med `#` fungerar fortfarande för den som klickar.
 
 ## Om en bild redan är delad
 

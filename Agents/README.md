@@ -24,9 +24,17 @@ Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 | [styles.css](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/styles.css) | Utseende (importerar Skills-tema) |
 | [script.js](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/script.js) | Tre flikar, teknikmodal, omdirigering av gamla `#b-` och `#c-`-ankare till Skills |
 
-Delningsbilden (Open Graph) för sidan ligger i [`../delning/`](https://github.com/kentlundgren/AI-teknik/tree/main/delning).
+## Länkar att dela (med rätt delningsbild)
 
-Delningsadresser med egen bild: [styrfiler/](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/) (Del A) och [agentfiler/](https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/) (Del C).
+Delningsbilden hör till en hel sida. Delen efter `#` skickas inte till servern, så `Agents/#delA` och `Agents/#delC` visar samma bild som `Agents/`, nämligen agentfiler. Därför finns två små delningssidor som skickar vidare till rätt del.
+
+| Du vill visa | Dela den här adressen | Bild | Besökaren hamnar på |
+| --- | --- | --- | --- |
+| Styrfiler | [Agents/styrfiler/](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/) | [styrfil](https://kentlundgren.github.io/AI-teknik/delning/og-styrfiler.jpg) | Del A |
+| Agentfiler | [Agents/agentfiler/](https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/) eller [Agents/#delC](https://kentlundgren.github.io/AI-teknik/Agents/#delC) | [agentfiler](https://kentlundgren.github.io/AI-teknik/delning/og-agentfiler.jpg) | Del C |
+| Hela sidan | [Agents/](https://kentlundgren.github.io/AI-teknik/Agents/) | [agentfiler](https://kentlundgren.github.io/AI-teknik/delning/og-agentfiler.jpg) | Del A |
+
+Skills har egen adress och bild: [Skills/](https://kentlundgren.github.io/AI-teknik/Skills/) med [skill-bilden](https://kentlundgren.github.io/AI-teknik/delning/og-skills-filtyper.jpg). Alla fyra bilderna och hur de byggs finns i [delning/](https://github.com/kentlundgren/AI-teknik/tree/main/delning).
 
 ## Repo
 
