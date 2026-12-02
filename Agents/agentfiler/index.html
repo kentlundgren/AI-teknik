@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  agentfiler/index.html – delningsadress för Agents, Del C (agentfiler).
+  Sidan finns för att länken ska få en egen delningsbild: delen efter # i en adress
+  (Agents/#delC) skickas inte till servern, så en sida kan bara ha en bild.
+  Sidan har bara delningstaggar och skickar besökaren vidare till ../#delC med JavaScript
+  (delningsrobotar kör inget JavaScript och läser därför taggarna här).
+
+  Version 1.0 · 2026-12-02
+-->
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentfiler: flera roller i samma uppdrag</title>
+  <meta name="description" content="Skillnaden mellan styrfil, skill och agentfil, och hur flera agenter placeras i samma projekt i Claude Code, Cursor, Codex och Gemini CLI." />
+  <link rel="canonical" href="https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta property="og:site_name" content="Kent Lundgren" />
+  <meta property="og:title" content="Agentfiler: flera roller i samma uppdrag" />
+  <meta property="og:description" content="Skillnaden mellan styrfil, skill och agentfil, och hur flera agenter placeras i samma projekt." />
+  <meta property="og:url" content="https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/" />
+  <meta property="og:image" content="https://kentlundgren.github.io/AI-teknik/delning/og-agentfiler.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tabell med tre kolumner: styrfil, agentfiler och skill. Agentfiler är markerad: debatt-m.md, debatt-s.md och fler, roller med eget minne." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agentfiler: flera roller i samma uppdrag" />
+  <meta name="twitter:description" content="Skillnaden mellan styrfil, skill och agentfil, och hur flera agenter placeras i samma projekt." />
+  <meta name="twitter:image" content="https://kentlundgren.github.io/AI-teknik/delning/og-agentfiler.jpg" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <nav class="brodsmulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="../../index.html">AI-teknik: start</a></li>
+      <li><a href="../">Agents</a></li>
+      <li aria-current="page">Agentfiler</li>
+    </ol>
+  </nav>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Projekt: AI-teknik · Agentfiler</p>
+      <h1>Agentfiler: flera roller i samma uppdrag</h1>
+      <p class="lead">Du skickas vidare till <a href="../#delC">Agents, Del C</a>. Händer inget, använd länken.</p>
+    </div>
+  </header>
+
+  <footer class="site-footer">
+    <p class="versionsrad">Version 1.0 · 2026-12-02 · Kent Lundgren</p>
+  </footer>
+
+  <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents/agentfiler" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Teknik och metod">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="techModal" role="dialog" aria-modal="true" aria-labelledby="techTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
+      <h2 id="techTitle">Hur den här sidan är byggd</h2>
+      <h3 class="tech-section-title">Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Delningssida</h3>
+          <p>En sida utan eget innehåll. Den har delningstaggar med en egen bild och skickar besökaren till <code>Agents/#delC</code> med JavaScript.</p>
+        </div>
+      </div>
+      <h3 class="tech-section-title">Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Varför en egen sida</h3>
+          <p>Delen efter <code>#</code> i en adress skickas inte till servern, så Del C kan inte få egen delningsbild utan en egen adress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var m = document.getElementById("techModal"), b = document.getElementById("techBtn"), c = document.getElementById("techClose");
+      b.addEventListener("click", function () { m.classList.add("show"); c.focus(); });
+      function stang() { m.classList.remove("show"); b.focus(); }
+      c.addEventListener("click", stang);
+      m.addEventListener("click", function (e) { if (e.target === m) stang(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.classList.contains("show")) stang(); });
+      // Vidarebefordran: delningsrobotar kör inget JavaScript och stannar därför här.
+      setTimeout(function () { location.replace("../#delC"); }, 400);
+    })();
+  </script>
+</body>
+</html>

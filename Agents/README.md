@@ -26,7 +26,7 @@ Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
 Delningsbilden (Open Graph) för sidan ligger i [`../delning/`](https://github.com/kentlundgren/AI-teknik/tree/main/delning).
 
-Delningsadress för Del A (egen delningsbild): [styrfiler/](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/).
+Delningsadresser med egen bild: [styrfiler/](https://kentlundgren.github.io/AI-teknik/Agents/styrfiler/) (Del A) och [agentfiler/](https://kentlundgren.github.io/AI-teknik/Agents/agentfiler/) (Del C).
 
 ## Repo
 
