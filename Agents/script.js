@@ -1,8 +1,10 @@
 /*
   script.js – Agents-sidan (index.html).
   UPPDATERING 2026-12-02: två delar (A–B), fokus på styrfiler.
-  UPPDATERING 2026-12-02 (version 1.18): tre delar (A–C). Del C handlar om agentfiler och flera roller i samma uppdrag, med källor, tabell över filformat och förklaringar vid hovring, delningsbild (og-agentfiler.jpg, rubriken agentfiler i gemener), Tabell 1 med agentfil före skill, bildtext i samma ordning, ?v=2 på delningsbildens adress, raden Tre sorters filer i Del A och Del C, länkar till delningsbilderna i Tabell 1, delningsbild för hela sidan (og-agents.jpg: styrfil och agentfiler), länk till LinkedIn-artikeln, ordningen styrfil, agentfil, skill överallt, debatten som tydligt exempel och källa i Del C.
-  UPPDATERING 2026-12-03 (version 1.18): debattens agentfiler ligger i debattmappen; tio agenter, varav nio med fil; rubriken Hur syns det om en agent leder andra.
+  UPPDATERING 2026-12-02 (version 1.20): tre delar (A–C). Del C handlar om agentfiler och flera roller i samma uppdrag, med källor, tabell över filformat och förklaringar vid hovring, delningsbild (og-agentfiler.jpg, rubriken agentfiler i gemener), Tabell 1 med agentfil före skill, bildtext i samma ordning, ?v=2 på delningsbildens adress, raden Tre sorters filer i Del A och Del C, länkar till delningsbilderna i Tabell 1, delningsbild för hela sidan (og-agents.jpg: styrfil och agentfiler), länk till LinkedIn-artikeln, ordningen styrfil, agentfil, skill överallt, debatten som tydligt exempel och källa i Del C.
+  UPPDATERING 2026-12-03 (version 1.19): debattens agentfiler ligger i debattmappen; tio agenter, varav nio med fil; rubriken Hur syns det om en agent leder andra.
+  UPPDATERING 2026-12-03 (version 1.19): Diagram 1 visar regissören den 2 december och en tydligare regissör; rubriken Tre sätt att utse regissören.
+  UPPDATERING 2026-12-03 (version 1.20): rubriken heter Så utses den som leder (orkestrerar) och utgår från Anthropics källor; ny källa Anthropic 2024.
 */
 
 document.addEventListener("DOMContentLoaded", function () {

@@ -12,7 +12,7 @@ Skill-diagram, fyra vägar till master och pekar-tabell finns på
 
 - **Del A** – styrfiler vs skills; en tumregel är att styrfiler känns ”alltid inlästa”, med nyans om workspace och närmaste `CLAUDE.md`.
 - **Del B** – var i repot styrfiler och skills placeras; länkar till Skills för pekare och diagram.
-- **Del C** – agentfiler: tre sorters filer (styrfil, agentfil, skill, Tabell 1), vad en agentfil i `.claude/agents/` innehåller, hur flera agenter placeras i ett projekt och var de ligger i Claude Code, Cursor, Codex och Gemini CLI (Tabell 2), frontmatter kontra TOML (Tabell 3, med förklaringar vid hovring), perspektiv-agenter med [partidebatten 2 december 2026](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) som prövat exempel (en huvudagent och nio subagenter, filerna i debattmappen), hur man ser om en agent får leda andra, Diagram 1, vad debatten visade och sex källor.
+- **Del C** – agentfiler: tre sorters filer (styrfil, agentfil, skill, Tabell 1), vad en agentfil i `.claude/agents/` innehåller, hur flera agenter placeras i ett projekt och var de ligger i Claude Code, Cursor, Codex och Gemini CLI (Tabell 2), frontmatter kontra TOML (Tabell 3, med förklaringar vid hovring), perspektiv-agenter med [partidebatten 2 december 2026](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) som prövat exempel (en huvudagent och nio subagenter, filerna i debattmappen), hur man ser om en agent får leda andra, Diagram 1 med hur den ledande agenten utses, vad debatten visade och sju källor.
 
 Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
@@ -20,7 +20,7 @@ Kanonisk kort text för Cursor i AI-teknik: [`../AGENTS.md`](../AGENTS.md).
 
 | Fil | Roll |
 | --- | --- |
-| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/) | Innehåll Del A–C, sidram (version 1.18) |
+| [index.html](https://kentlundgren.github.io/AI-teknik/Agents/) | Innehåll Del A–C, sidram (version 1.20) |
 | [styles.css](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/styles.css) | Utseende (importerar Skills-tema) |
 | [script.js](https://github.com/kentlundgren/AI-teknik/blob/main/Agents/script.js) | Tre flikar, teknikmodal, omdirigering av gamla `#b-` och `#c-`-ankare till Skills |
 
