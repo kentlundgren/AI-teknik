@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/)
 
-Version 2.2. En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare är var sin agent. Debattledaren ställer tre sakfrågor (jobb och arbetslöshet, statsfinanserna, el och kärnkraft), partierna svarar och följer upp varandra, och debattledaren kontrollerar siffror, ställer motfrågor och sammanfattar. Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden. Siffrorna är hämtade ur källförteckningen på sidan, är inte kvalitetssäkrade och bör kontrolleras mot källan.
+Version 2.3. Uppföljare: [debatten 3 december](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/). En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare är var sin agent. Debattledaren ställer tre sakfrågor (jobb och arbetslöshet, statsfinanserna, el och kärnkraft), partierna svarar och följer upp varandra, och debattledaren kontrollerar siffror, ställer motfrågor och sammanfattar. Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden. Siffrorna är hämtade ur källförteckningen på sidan, är inte kvalitetssäkrade och bör kontrolleras mot källan.
 
 ## Filer
 

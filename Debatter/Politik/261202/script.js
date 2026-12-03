@@ -1,7 +1,7 @@
 /*
   script.js
   Interaktivitet för partidebatten (Debatter/Politik/261202).
-  VERSION 2.2 · VERSIONSDATUM 2026-12-03
+  VERSION 2.3 · VERSIONSDATUM 2026-12-03
   UPPDATERING 2026-12-03: version 2.2. Agentfilerna i debattmappen och förtydligat antal i index.html; ingen ändring i skriptet.
   UPPDATERING 2026-12-03: version 2.1. Delningsbild och delningstaggar i index.html; ingen ändring i skriptet.
   UPPDATERING 2026-12-02: version 2.0. Nytt: filter per agent i den ledda debatten (visar bara valda turer) och fler
