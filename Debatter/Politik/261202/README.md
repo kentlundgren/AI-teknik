@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/)
 
-Version 2.1. En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare är var sin agent. Debattledaren ställer tre sakfrågor (jobb och arbetslöshet, statsfinanserna, el och kärnkraft), partierna svarar och följer upp varandra, och debattledaren kontrollerar siffror, ställer motfrågor och sammanfattar. Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden. Siffrorna är hämtade ur källförteckningen på sidan, är inte kvalitetssäkrade och bör kontrolleras mot källan.
+Version 2.2. En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare är var sin agent. Debattledaren ställer tre sakfrågor (jobb och arbetslöshet, statsfinanserna, el och kärnkraft), partierna svarar och följer upp varandra, och debattledaren kontrollerar siffror, ställer motfrågor och sammanfattar. Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden. Siffrorna är hämtade ur källförteckningen på sidan, är inte kvalitetssäkrade och bör kontrolleras mot källan.
 
 ## Filer
 
@@ -14,16 +14,16 @@ Version 2.1. En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, M
 | [old/](https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261202/old) | Version 1.0 av sidan (tre rundor utan debattledare), kvar som arkiv |
 | [README.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/README.md) | Den här filen |
 
-Agenternas instruktionsfiler ligger i `.claude/agents/` i projektets rot (nio filer: `debatt-journalist.md` och `debatt-s.md`, `debatt-m.md`, `debatt-sd.md`, `debatt-v.md`, `debatt-c.md`, `debatt-kd.md`, `debatt-mp.md`, `debatt-l.md`).
+Agenternas instruktionsfiler ligger i debattens egen mapp, [`.claude/agents/`](https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261202/.claude/agents) (nio filer: [debatt-journalist.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-journalist.md), [debatt-s.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-s.md), [debatt-m.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-m.md), [debatt-sd.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-sd.md), [debatt-v.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-v.md), [debatt-c.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-c.md), [debatt-kd.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-kd.md), [debatt-mp.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-mp.md), [debatt-l.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-l.md)). Claude Code hittar dem som agenttyper när det startas i debattmappen eller får mappen tillagd (`--add-dir`), inte när det startas i repots rot.
 
 ## Så gjordes debatten
 
-1. Nio agenter fick var sin roll och instruktionsfil: åtta partier (partiets röst, inga påhittade citat, bara siffror med källa) och en debattledare (neutral, en fråga i taget, faktakontroll).
+1. Nio subagenter fick var sin roll och instruktionsfil: åtta partier (partiets röst, inga påhittade citat, bara siffror med källa) och en debattledare (neutral, en fråga i taget, faktakontroll).
 2. Partierna skrev öppningsanföranden samtidigt och utan insyn.
 3. Per sakfråga: fyra partier svarade utan att se varandra (våg 1), fyra efter att ha sett de första (våg 2). Debattledaren fick alla svar, kontrollerade en siffra, ställde en motfråga till två partier och lät två andra kommentera i en mening.
 4. Debattledaren sammanfattade efter varje fråga och gjorde en slutsammanfattning.
 
-Huvudagenten fungerade som regissör och skickade frågor och svar mellan agenterna. Vid vidarebefordran användes sammandrag av tidigare svar.
+Huvudagenten fungerade som regissör och skickade frågor och svar mellan agenterna. Den är sessionen själv och har ingen agentfil: tio agenter, varav nio med fil. Vid vidarebefordran användes sammandrag av tidigare svar.
 
 ## Begränsningar
 
@@ -33,7 +33,7 @@ Huvudagenten fungerade som regissör och skickade frågor och svar mellan agente
 - Antalet inlägg är inte helt lika: S och V fick fem inlägg efter öppningen, övriga fyra.
 - Läget är den 2 december 2026, två dagar före regeringsskiftet.
 
-Delningsbild: [og-debatt.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg), byggd av [bygg_og_debatt.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_debatt.py). Debatten är exemplet på agentfiler på [Agents, Del C](https://kentlundgren.github.io/AI-teknik/Agents/#delC).
+Delningsbild: [og-debatt.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg?v=2), byggd av [bygg_og_debatt.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_debatt.py). Debatten är exemplet på agentfiler på [Agents, Del C](https://kentlundgren.github.io/AI-teknik/Agents/#delC).
 
 ## Repo
 

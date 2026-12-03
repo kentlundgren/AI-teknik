@@ -11,12 +11,13 @@
   Nytt: agentkort, Diagram 1, filter per agent, Tabell 2 (siffror och kontroll) och Tabell 3 (antal inlägg). Öppningsanförandena från version 1.0 ligger kvar.
   Replikerna och slutanförandena från version 1.0 ligger i old/.
   UPPDATERING 2026-12-03: version 2.1. Delningsbild (../../../delning/og-debatt.jpg) och delningstaggar; rubriken anger nio agenter, varav en debattledare.
+  UPPDATERING 2026-12-03: version 2.2. Agentfilerna ligger i debattmappen (.claude/agents/) och länkas; tio agenter, en huvudagent utan fil och nio subagenter; delningsbild ?v=2.
 -->
 <html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Partidebatt om ekonomi och politik: nio agenter, varav en debattledare</title>
+  <title>Partidebatt om ekonomi och politik: nio subagenter, varav en debattledare</title>
   <meta name="description" content="Simulerad debatt där åtta riksdagspartier och en debattledare är egna agenter. Debatten leds av en journalist, partierna svarar på varandra och alla siffror redovisas med källa och osäkerhet.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
@@ -24,14 +25,14 @@
   <meta property="og:title" content="Nio agentfiler, en debatt (simulering)">
   <meta property="og:description" content="En huvudagent och nio subagenter, en debattledare och åtta partier, för en ledd debatt om ekonomi och politik. Simulering, inte partiernas uttalanden.">
   <meta property="og:url" content="https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/">
-  <meta property="og:image" content="https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg">
+  <meta property="og:image" content="https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nio agentfiler: debatt-journalist.md överst, en huvudagent som för frågor och svar vidare, och åtta partifiler i partifärger. Simulering, inte partiernas uttalanden.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nio agentfiler, en debatt (simulering)">
   <meta name="twitter:description" content="En debattledare och åtta partiagenter debatterar. Simulering, inte partiernas uttalanden.">
-  <meta name="twitter:image" content="https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg">
+  <meta name="twitter:image" content="https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg?v=2">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,7 +48,7 @@
   <header class="site-header">
     <div class="container">
       <p class="eyebrow">Projekt: AI-teknik · Debatter · Politik</p>
-      <h1>Partidebatt om ekonomi och politik: nio agenter, varav en debattledare</h1>
+      <h1>Partidebatt om ekonomi och politik: nio subagenter, varav en debattledare</h1>
       <p class="lead">
         Åtta riksdagspartier och en journalist är var och en en egen <strong>agent</strong>. Journalisten leder debatten,
         ställer tre sakfrågor och följer upp med motfrågor. Partierna svarar på frågorna och på varandra.
@@ -112,23 +113,24 @@
     </section>
 
     <section id="agenter" aria-labelledby="agenter-rubrik">
-      <h2 id="agenter-rubrik">Agenterna: nio aktörer med varsin roll <a class="ankare" href="#agenter" aria-label="Länk till avsnittet Agenterna">#</a></h2>
+      <h2 id="agenter-rubrik">Agenterna: nio subagenter med varsin roll <a class="ankare" href="#agenter" aria-label="Länk till avsnittet Agenterna">#</a></h2>
       <p>
         Varje aktör i debatten är en <strong>subagent</strong>: en egen instans med en egen instruktionsfil, egna verktyg
         och ett eget minne under debatten. Huvudagenten (den som styr arbetet) fungerar som regissör och
-        skickar frågor och svar mellan dem. Agenterna talar alltså inte direkt med varandra.
+        skickar frågor och svar mellan dem. Agenterna talar alltså inte direkt med varandra. Räknar man med huvudagenten
+        var det tio agenter. Den har ingen egen agentfil, eftersom den är sessionen som startade de nio.
       </p>
       <p class="intro">
         En styrfil som <code>AGENTS.md</code> eller <code>CLAUDE.md</code> bestämmer vad som gäller för en hel session. Agentfilerna
-        nedan är något annat: nio roller som var och en agerar, söker källor och svarar. Instruktionsfilerna ligger i mappen
-        <code>.claude/agents/</code> i projektet.
+        nedan är något annat: nio roller som var och en agerar, söker källor och svarar. Instruktionsfilerna ligger i debattens egen mapp,
+        <a href="https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261202/.claude/agents" target="_blank" rel="noopener"><code>Debatter/Politik/261202/.claude/agents/</code></a>.
       </p>
       <div class="agentgrid">
     <article class="agentkort agentkort-dl" id="agent-DL">
       <h3><span class="chip chip-dl">DL</span> Debattledaren <a class="ankare" href="#agent-DL" aria-label="Länk till agentkortet för debattledaren">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Journalist som leder debatten. Neutral och granskande, tar aldrig ställning i sak.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-journalist.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-journalist.md" target="_blank" rel="noopener"><code>debatt-journalist.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Regler</dt><dd>En fråga i taget, högst 50 ord. Motfråga till högst två partier. Faktakontroll på webben. Begär källa. Neutral sammanfattning efter varje sakfråga.</dd>
         <dt>Inlägg i debatten</dt><dd>9 (öppning, tre frågor, tre uppföljningar, tre sammanfattningar och en slutsammanfattning)</dd>
@@ -138,7 +140,7 @@
       <h3><span class="chip">S</span> Socialdemokraterna <a class="ankare" href="#agent-S" aria-label="Länk till agentkortet för Socialdemokraterna">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Socialdemokraterna, utanför regeringen. 99 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-s.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-s.md" target="_blank" rel="noopener"><code>debatt-s.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>11 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Underlaget var nästan bara partiets egna källor.</dd>
@@ -149,7 +151,7 @@
       <h3><span class="chip">M</span> Moderaterna <a class="ankare" href="#agent-M" aria-label="Länk till agentkortet för Moderaterna">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Moderaterna, regeringsparti. 70 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-m.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>16 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Manifestets PDF gick inte att öppna. Siffrorna 78 miljarder och 5 000 kronor kommer via HurBra.</dd>
@@ -160,7 +162,7 @@
       <h3><span class="chip">SD</span> Sverigedemokraterna <a class="ankare" href="#agent-SD" aria-label="Länk till agentkortet för Sverigedemokraterna">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Sverigedemokraterna, utanför regeringen. 62 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-sd.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-sd.md" target="_blank" rel="noopener"><code>debatt-sd.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>21 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Manifestet 2026 gick inte att läsa i originaltext.</dd>
@@ -171,7 +173,7 @@
       <h3><span class="chip">V</span> Vänsterpartiet <a class="ankare" href="#agent-V" aria-label="Länk till agentkortet för Vänsterpartiet">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Vänsterpartiet, utanför regeringen. 30 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-v.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-v.md" target="_blank" rel="noopener"><code>debatt-v.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>16 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Partiets webbplats svarade 403. Underlaget är budgetmotionen från hösten 2025.</dd>
@@ -182,7 +184,7 @@
       <h3><span class="chip">C</span> Centerpartiet <a class="ankare" href="#agent-C" aria-label="Länk till agentkortet för Centerpartiet">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Centerpartiet, regeringsparti. 25 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-c.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-c.md" target="_blank" rel="noopener"><code>debatt-c.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>16 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Valmanifestet gick inte att öppna.</dd>
@@ -193,7 +195,7 @@
       <h3><span class="chip">KD</span> Kristdemokraterna <a class="ankare" href="#agent-KD" aria-label="Länk till agentkortet för Kristdemokraterna">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Kristdemokraterna, regeringsparti. 22 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-kd.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-kd.md" target="_blank" rel="noopener"><code>debatt-kd.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>10 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Manifestet är en kopia med underrubriken ”Uppdateringar inför VU”.</dd>
@@ -204,7 +206,7 @@
       <h3><span class="chip">MP</span> Miljöpartiet <a class="ankare" href="#agent-MP" aria-label="Länk till agentkortet för Miljöpartiet">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Miljöpartiet, utanför regeringen. 22 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-mp.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-mp.md" target="_blank" rel="noopener"><code>debatt-mp.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>15 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Belopp för grön återbäring saknas i källorna. Budgetmotionen är från hösten 2025.</dd>
@@ -215,7 +217,7 @@
       <h3><span class="chip">L</span> Liberalerna <a class="ankare" href="#agent-L" aria-label="Länk till agentkortet för Liberalerna">#</a></h3>
       <dl>
         <dt>Roll</dt><dd>Liberalerna, regeringsparti. 19 mandat.</dd>
-        <dt>Instruktionsfil</dt><dd><code>.claude/agents/debatt-l.md</code></dd>
+        <dt>Instruktionsfil</dt><dd><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-l.md" target="_blank" rel="noopener"><code>debatt-l.md</code></a></dd>
         <dt>Verktyg</dt><dd>WebSearch, WebFetch, Read</dd>
         <dt>Inläsning</dt><dd>12 verktygsanrop när agenten läste in sig inför öppningsanförandet.</dd>
         <dt>Begränsning enligt agenten</dt><dd>Partiets sidor lästes som sammanfattningar.</dd>
@@ -1328,7 +1330,7 @@
       <ul class="punkter">
         <li><strong>Inte partiernas ord.</strong> Inläggen är agenternas formuleringar. Partiernas uppgifter och siffror är hämtade ur de listade källorna och inte kvalitetssäkrade. Partiernas egna kalkyler är inte granskade av någon utomstående.</li>
         <li><strong>Regissören förmedlar och förkortar.</strong> Agenterna ser bara det regissören skickar. I våg 2 och i uppföljningarna fick de ett <em>sammandrag</em> av tidigare svar, inte hela texterna. Debattledaren fick också sammandrag av partisvaren. Ett parti kan därför ha svarat på en något förenklad bild av ett annat partis inlägg.</li>
-        <li><strong>Hur agenterna startades.</strong> Agenterna var allmänna agenter som fick i uppgift att läsa sin instruktionsfil i <code>.claude/agents/</code>. Filerna registrerades som egna agenttyper först efter att debatten hade startat.</li>
+        <li><strong>Hur agenterna startades.</strong> Agenterna var allmänna agenter som fick i uppgift att läsa sin instruktionsfil i <code>.claude/agents/</code>, då i projektets rot. Filerna registrerades som egna agenttyper först efter att debatten hade startat.</li>
         <li><strong>Källor som inte gick att läsa.</strong> V:s webbplats svarade 403, och V:s budgetmotion lästes bara delvis (ungefär 100 000 av 245 000 tecken). SD:s manifest 2026 och C:s och M:s manifest gick inte att läsa i originaltext. KD:s manifest lästes som textutdrag och MP:s valmanifest gick inte att läsa om. L:s sidor lästes som sammanfattningar. S:s valprogram lästes i sin helhet och innehåller inga belopp.</li>
         <li><strong>Sekundärkällor.</strong> KI:s siffror och regeringens underlag för kärnkraftsmodellen återges via nyhetssidor och söksammandrag. Debattledarens kontroller bygger på sökutdrag och inte på hela dokument. Regeringsläget har tidslinje i <a href="https://sv.wikipedia.org/wiki/Regeringsbildningen_i_Sverige_efter_valet_2026" target="_blank" rel="noopener">Wikipedia (2026)</a>, som är användarskriven; läget bekräftas av riksdagen, regeringen.se och SVT.</li>
         <li><strong>Rättelser under debatten.</strong> Tre uppgifter rättades av agenterna själva: V:s 110 miljarder (regeringens skattesänkningar, inte V:s höjningar, vilket också debattledaren hade fel om), 440 miljarder för kärnkraften (återtogs som regeringens siffra av MP och V) och KD:s ”goda skäl” (agentens egen formulering och inget kriterium i manifestet). De ursprungliga formuleringarna står kvar i öppningsanförandena och i turerna.</li>
@@ -1404,7 +1406,7 @@
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.1 · 2026-12-03 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.2 · 2026-12-03 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn-länkar (regel 6): { } GitHub nere till vänster, </> teknik nere till höger -->
@@ -1441,8 +1443,8 @@
       <h3 class="tech-section-title">Metoden</h3>
       <div class="tech-grid">
         <div class="tech-card">
-          <h3>Nio agenter med instruktionsfiler</h3>
-          <p>Åtta partiagenter och en debattledare, var och en med en egen fil i <code>.claude/agents/</code> med roll, regler och verktyg (sökning, hämtning av webbsidor och läsning). Varje agent behöll sitt eget minne under debatten.</p>
+          <h3>Nio subagenter med instruktionsfiler</h3>
+          <p>Åtta partiagenter och en debattledare, var och en med en egen fil i debattmappens <code>.claude/agents/</code> med roll, regler och verktyg (sökning, hämtning av webbsidor och läsning). Varje agent behöll sitt eget minne under debatten.</p>
         </div>
         <div class="tech-card">
           <h3>Regissör och två vågor</h3>

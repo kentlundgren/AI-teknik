@@ -260,7 +260,7 @@
               <tr>
                 <td>Exempel</td>
                 <td><code>AGENTS.md</code>, <code>CLAUDE.md</code></td>
-                <td><code>.claude/agents/debatt-m.md</code></td>
+                <td><code>.claude/agents/debatt-m.md</code> (här i debattmappen)</td>
                 <td><code>SKILL.md</code></td>
               </tr>
               <tr>
@@ -316,9 +316,18 @@ tools: WebSearch, WebFetch, Read
 # Du är Moderaterna (M)
 Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.</pre>
         <p class="note">
-          Utdrag ur <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a>.
+          Utdrag ur <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a>.
           En agentfil som läggs till under en pågående session kan registreras först senare, så en ny
           agent kan behöva en ny session innan den hittas under sitt namn.
+        </p>
+        <h3 id="c-ledare-rubrik">Hur syns det om en agent leder andra?</h3>
+        <p>
+          På raden <code>tools</code>. En agent kan bara starta andra om den har verktyget <code>Agent</code>.
+          Körs en agentfil som huvudagent (<code>claude --agent namn</code>) kan raden dessutom begränsa vilka
+          den får starta, till exempel <code>tools: Agent(debatt-s, debatt-m), Read</code>
+          (<a href="#ref-anthropic-subagents">Anthropic, u.å.</a>). <code>AGENTS.md</code> pekar inte ut någon
+          ledare, trots namnet. Huvudagenten är normalt den session man själv skriver till, och den behöver
+          ingen egen fil.
         </p>
       </section>
 
@@ -425,13 +434,14 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
         <h2 id="c-perspektiv-rubrik">Konkret exempel: nio agentfiler skapar en debatt</h2>
         <p>
           <a href="../Debatter/Politik/261202/">Partidebatten den 2 december 2026</a> (<a href="#ref-lundgren">Lundgren, 2026</a>)
-          är gjord med nio agentfiler i samma session. Varje fil ger en <strong>perspektiv-agent</strong>, en roll
-          som betyder ”se på frågan härifrån”. En <strong>regissör</strong> (huvudagenten, som startar de nio
+          hade tio agenter: en huvudagent, själva sessionen utan egen fil, och nio subagenter med var sin agentfil. Varje fil ger en <strong>perspektiv-agent</strong>, en roll
+          som betyder ”se på frågan härifrån”. En <strong>regissör</strong> (huvudagenten, som startade de nio
           subagenterna och för vidare det som sägs) lät dem debattera tre sakfrågor om jobb, statsfinanser och el.
         </p>
         <ul class="phases">
-          <li><strong>Debattledaren:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-journalist.md" target="_blank" rel="noopener"><code>debatt-journalist.md</code></a> ställer frågorna, kontrollerar siffror och sammanfattar.</li>
-          <li><strong>Partierna:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-s.md" target="_blank" rel="noopener"><code>debatt-s.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-sd.md" target="_blank" rel="noopener"><code>debatt-sd.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-v.md" target="_blank" rel="noopener"><code>debatt-v.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-c.md" target="_blank" rel="noopener"><code>debatt-c.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-kd.md" target="_blank" rel="noopener"><code>debatt-kd.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-mp.md" target="_blank" rel="noopener"><code>debatt-mp.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/agents/debatt-l.md" target="_blank" rel="noopener"><code>debatt-l.md</code></a> svarar var för sig och i sitt partis roll.</li>
+          <li><strong>Debattledaren:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-journalist.md" target="_blank" rel="noopener"><code>debatt-journalist.md</code></a> ställer frågorna, kontrollerar siffror och sammanfattar.</li>
+          <li><strong>Partierna:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-s.md" target="_blank" rel="noopener"><code>debatt-s.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-sd.md" target="_blank" rel="noopener"><code>debatt-sd.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-v.md" target="_blank" rel="noopener"><code>debatt-v.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-c.md" target="_blank" rel="noopener"><code>debatt-c.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-kd.md" target="_blank" rel="noopener"><code>debatt-kd.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-mp.md" target="_blank" rel="noopener"><code>debatt-mp.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261202/.claude/agents/debatt-l.md" target="_blank" rel="noopener"><code>debatt-l.md</code></a> svarar var för sig och i sitt partis roll.</li>
+          <li><strong>Var filerna ligger:</strong> i debattens egen mapp, <a href="https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261202/.claude/agents" target="_blank" rel="noopener"><code>Debatter/Politik/261202/.claude/agents/</code></a>. Debattledarens fil har inte verktyget <code>Agent</code>: den ledde samtalet men kunde inte starta någon.</li>
         </ul>
         <p>
           Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden.
@@ -515,7 +525,7 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
           <li id="ref-google">Google (u.å.) <em>Subagents</em>, Gemini CLI.
             <a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md" target="_blank" rel="noopener">https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md</a>
             (<em>Gemini CLI:s mappar och format för agentfiler.</em>)</li>
-          <li id="ref-lundgren">Lundgren, K. (2026) <em>Partidebatt om ekonomi och politik: nio agenter, varav en debattledare</em>.
+          <li id="ref-lundgren">Lundgren, K. (2026) <em>Partidebatt om ekonomi och politik: nio subagenter, varav en debattledare</em>.
             <a href="https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/" target="_blank" rel="noopener">https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/</a>
             (<em>Konkret exempel på en debatt mellan flera agentfiler: simulering med en debattledare och åtta partiagenter.</em>)</li>
           <li id="ref-openai">OpenAI (u.å.) <em>Subagents</em>, Codex.
@@ -528,7 +538,7 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.17 · 2026-12-03 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.18 · 2026-12-03 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
@@ -545,7 +555,7 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
           <p><code>index.html</code>, <code>styles.css</code> (importerar Skills-tema), <code>script.js</code>.</p>
         </div>
         <div class="tech-card">
-          <h3>Version 1.17</h3>
+          <h3>Version 1.18</h3>
           <p>Del C lades till: agentfiler och flera roller i samma uppdrag, med Tabell 1–3, Diagram 1, förklaringar av frontmatter och TOML vid hovring och källor. Skill-diagram och pekare ligger på Skills Del A.</p>
         </div>
       </div>

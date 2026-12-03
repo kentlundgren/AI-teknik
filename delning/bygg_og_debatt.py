@@ -44,7 +44,7 @@ mitt(600, 202, "debatt-journalist.md", font("consolab.ttf", 26), TEXT)
 pil(600, 244, 270)
 # huvudagenten
 d.rounded_rectangle((60, 272, 1140, 322), radius=12, fill=YTA, outline=LINJE, width=2)
-mitt(600, 282, "Huvudagenten (regissör) för frågor och svar vidare", font("segoeui.ttf", 25), TEXT)
+mitt(600, 282, "Huvudagenten (chatten, ingen egen fil) för frågor och svar vidare", font("segoeui.ttf", 25), TEXT)
 # partierna, två rader om fyra
 bredd, lucka = 255, 20
 for i, (namn, farg) in enumerate(PARTIER):

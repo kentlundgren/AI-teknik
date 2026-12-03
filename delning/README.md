@@ -36,7 +36,7 @@ Bilderna används i LinkedIn-artikeln [AGENT:er som styrfil, agentfiler och SKIL
 
 ## Debattbilden
 
-[og-debatt.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg) hör till [partidebatten](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) och byggs av [bygg_og_debatt.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_debatt.py). Den visar de nio agentfilerna och huvudagenten, med ungefärliga partifärger och utan logotyper.
+[og-debatt.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg) hör till [partidebatten](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) och byggs av [bygg_og_debatt.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_debatt.py). Den visar de nio agentfilerna och huvudagenten (sessionen, utan egen fil), med ungefärliga partifärger och utan logotyper.
 
 ## Repo
 
