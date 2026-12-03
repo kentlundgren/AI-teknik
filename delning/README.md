@@ -34,6 +34,10 @@ X, LinkedIn och andra sparar bilden under dess adress. Ändras en bild efter att
 
 Bilderna används i LinkedIn-artikeln [AGENT:er som styrfil, agentfiler och SKILL](https://www.linkedin.com/pulse/agenter-som-styrfil-agentfiler-och-skill-kent-lundgren-0z2te/), där de tre delningsadresserna länkas.
 
+## Debattbilden
+
+[og-debatt.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg) hör till [partidebatten](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/) och byggs av [bygg_og_debatt.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_debatt.py). Den visar de nio agentfilerna och huvudagenten, med ungefärliga partifärger och utan logotyper.
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/AI-teknik/tree/main/delning

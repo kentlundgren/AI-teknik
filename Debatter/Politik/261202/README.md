@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261202/)
 
-Version 2.0. En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare är var sin agent. Debattledaren ställer tre sakfrågor (jobb och arbetslöshet, statsfinanserna, el och kärnkraft), partierna svarar och följer upp varandra, och debattledaren kontrollerar siffror, ställer motfrågor och sammanfattar. Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden. Siffrorna är hämtade ur källförteckningen på sidan, är inte kvalitetssäkrade och bör kontrolleras mot källan.
+Version 2.1. En simulerad debatt där varje riksdagsparti (S, M, SD, V, C, KD, MP, L) och en journalist som debattledare är var sin agent. Debattledaren ställer tre sakfrågor (jobb och arbetslöshet, statsfinanserna, el och kärnkraft), partierna svarar och följer upp varandra, och debattledaren kontrollerar siffror, ställer motfrågor och sammanfattar. Inläggen är skrivna utifrån partiernas egna källor men är inte partiernas uttalanden. Siffrorna är hämtade ur källförteckningen på sidan, är inte kvalitetssäkrade och bör kontrolleras mot källan.
 
 ## Filer
 
@@ -32,6 +32,8 @@ Huvudagenten fungerade som regissör och skickade frågor och svar mellan agente
 - Tre uppgifter rättades av agenterna själva under debatten (V:s 110 miljarder, 440 miljarder för kärnkraften, KD:s "goda skäl"). De redovisas på sidan.
 - Antalet inlägg är inte helt lika: S och V fick fem inlägg efter öppningen, övriga fyra.
 - Läget är den 2 december 2026, två dagar före regeringsskiftet.
+
+Delningsbild: [og-debatt.jpg](https://kentlundgren.github.io/AI-teknik/delning/og-debatt.jpg), byggd av [bygg_og_debatt.py](https://github.com/kentlundgren/AI-teknik/blob/main/delning/bygg_og_debatt.py). Debatten är exemplet på agentfiler på [Agents, Del C](https://kentlundgren.github.io/AI-teknik/Agents/#delC).
 
 ## Repo
 
