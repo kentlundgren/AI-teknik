@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  Debatter/Politik/261203 – energidebatt med regissör i egen agentfil.
+  UPPDATERING 2026-12-03: version 1.0. Förberedelsesida före körningen.
+-->
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energidebatt 3 december 2026: förberedd, inte körd</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="brodsmulor" aria-label="Brödsmulor"><ol>
+    <li><a href="https://kentlundgren.github.io/AI-teknik/Agents/">AI-teknik: Agents</a></li>
+    <li aria-current="page">Energidebatt 3 december 2026</li>
+  </ol></nav>
+  <header class="site-header"><div class="container">
+    <p class="eyebrow">Projekt: AI-teknik · Debatter · Politik</p>
+    <h1>Energidebatt: agenter som debatterar och samarbetar</h1>
+    <p class="lead">En regissör i egen agentfil leder en debattledare, åtta partier i tre block och en domare.</p>
+    <p class="notering"><strong>Förberedd, inte körd.</strong> Här visas upplägget. Debattens inlägg finns inte än. Det blir en simulering och inte partiernas uttalanden.</p>
+  </div></header>
+  <main class="container">
+    <section><h2 id="mal">Målet <a class="ankare" href="#mal" aria-label="Länk till Målet">#</a></h2>
+      <p>Inget block har egen majoritet: regeringen har 136 mandat, S, V och MP har 151 och SD har 62. För majoritet krävs 175. Mandaten kommer från <a href="../261202/#Tabell1">tabellen i debatten den 2 december</a>.</p>
+      <ol>
+        <li><strong>Huvudmål:</strong> en energiöverenskommelse till 2045 med minst 175 mandat bakom sig.</li>
+        <li><strong>Sidomål:</strong> en domare bedömer vilket block som argumenterade bäst, tre gånger med blocken i olika ordning.</li>
+      </ol>
+    </section>
+    <section><h2 id="agenter">Elva agentfiler <a class="ankare" href="#agenter" aria-label="Länk till Elva agentfiler">#</a></h2>
+      <ul class="punkter">
+        <li><strong>Regissören (huvudagenten):</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-regissor.md" target="_blank" rel="noopener"><code>debatt-regissor.md</code></a>. Den enda med verktyget <code>Agent</code>, alltså den enda som kan starta andra.</li>
+        <li><strong>Debattledaren:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-journalist.md" target="_blank" rel="noopener"><code>debatt-journalist.md</code></a></li>
+        <li><strong>Regeringsblocket:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-m.md" target="_blank" rel="noopener"><code>debatt-m.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-c.md" target="_blank" rel="noopener"><code>debatt-c.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-kd.md" target="_blank" rel="noopener"><code>debatt-kd.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-l.md" target="_blank" rel="noopener"><code>debatt-l.md</code></a></li>
+        <li><strong>De rödgröna:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-s.md" target="_blank" rel="noopener"><code>debatt-s.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-v.md" target="_blank" rel="noopener"><code>debatt-v.md</code></a>, <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-mp.md" target="_blank" rel="noopener"><code>debatt-mp.md</code></a></li>
+        <li><strong>SD:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-sd.md" target="_blank" rel="noopener"><code>debatt-sd.md</code></a></li>
+        <li><strong>Domaren:</strong> <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-domare.md" target="_blank" rel="noopener"><code>debatt-domare.md</code></a></li>
+      </ul>
+    </section>
+    <section><h2 id="gang">Så ska det gå till <a class="ankare" href="#gang" aria-label="Länk till Så ska det gå till">#</a></h2>
+      <ol>
+        <li>Öppningsanföranden utan insyn.</li>
+        <li>Tre omgångar: elbehov och kraftslag, betalning och risk, försörjningstrygghet. Före varje omgång förhandlar varje block i ett eget <em>blockrum</em> (ett samtal som de andra blocken inte ser).</li>
+        <li>Förhandling mellan blocken och röstning om ett utkast.</li>
+        <li>Domaren bedömer.</li>
+      </ol>
+      <p>Agenterna talar inte direkt med varandra. Allt går via regissören, som skriver upp sina styrande val.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p class="versionsrad">Version 1.0 · 2026-12-03 · Kent Lundgren</p></footer>
+  <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261203" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Teknik och metod">&lt;/&gt; teknik</button>
+  <div class="modal-overlay" id="techModal" role="dialog" aria-modal="true" aria-labelledby="techTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
+      <h2 id="techTitle">Så startas ett samarbete mellan agenter</h2>
+      <h3 class="tech-section-title">Startprompten</h3>
+      <p>En förtydligad version av det jag beställde, inte ordagrann. Den finns också i <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/PROMPT.md" target="_blank" rel="noopener">PROMPT.md</a>.</p>
+      <pre class="prompt">Jag vill sätta upp en simulerad politisk debatt där flera AI-agenter både argumenterar och samarbetar.
+
+ÄMNE
+Sveriges energianvändning och energiförsörjning. Internationella jämförelser får användas.
+
+DELTAGARE (en agentfil per roll, i debattmappens .claude/agents/)
+- En regissör: huvudagenten som leder (orkestrerar) de andra. Den ska ha en egen fil.
+- En neutral debattledare som ställer frågor och kontrollerar siffror.
+- Åtta riksdagspartier. De företräder partier, inte namngivna personer.
+- En oberoende domare som bara bedömer efteråt.
+
+BLOCK
+- Regeringen: M, C, KD, L.
+- De rödgröna: S, V, MP.
+- SD: eget block.
+
+UPPLÄGG
+- Tre debattomgångar.
+- Före varje omgång förhandlar partierna inom sitt block om en gemensam linje.
+  Dokumentera vad varje parti ville från början och vad det gav upp.
+- Debatten ska vara levande: repliker, medgivanden och motfrågor.
+
+MÅL
+1. En energiöverenskommelse till 2045 som får majoritet i riksdagen (minst 175 av 349 mandat).
+2. Domaren avgör vilket block som argumenterade bäst, efter kriterier som bestäms före debatten.
+
+REGLER
+- Inga påhittade citat eller siffror. Varje påstående om fakta behöver en läst källa.
+- Säg vad som är osäkert. Det är tillåtet att inte komma överens.
+- Regissören tar inte ställning och loggar hur den styr.
+
+LÄRANDE
+Jag vill också förstå hur agenterna samarbetar: spara blockrum, förhandling och
+regissörens val så att det går att läsa efteråt.
+
+INNAN DU BYGGER
+Fråga mig om det som är oklart, och föreslå ett svar på varje fråga.
+</pre>
+      <h3 class="tech-section-title">Starten av debatten</h3>
+      <p>I debattens mapp: <code>claude --agent debatt-regissor</code>, och därefter ”Kör debatten enligt ditt uppdrag.”</p>
+      <h3 class="tech-section-title">Tekniken</h3>
+      <p>Ren HTML, CSS och JavaScript utan bibliotek. Sidan skickar och sparar inget.</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
