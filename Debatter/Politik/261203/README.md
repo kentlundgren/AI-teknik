@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/)
 
-Version 2.3 · 2026-12-04. Debatten är klar. Det är en simulering: inläggen är inte partiernas uttalanden, och siffrorna är inte kvalitetssäkrade.
+Version 2.4 · 2026-12-04. Debatten är klar. Det är en simulering: inläggen är inte partiernas uttalanden, och siffrorna är inte kvalitetssäkrade.
 
 ## Resultat
 
@@ -26,7 +26,8 @@ Efter debatten: [förslagen](https://github.com/kentlundgren/AI-teknik/blob/main
 | Fil | Innehåll |
 | --- | --- |
 | [index.html](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/) | Hela debatten, och startprompten i rutan `</> teknik` |
-| [og-bild.jpg](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/og-bild.jpg) | Delningsbild med mandatstapeln |
+| [og-bild.jpg](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/og-bild.jpg) | Tidigare delningsbild, mandatstapeln |
+| [og-bild-debatt.jpg](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/og-bild-debatt.jpg) | Delningsbilden: blocken och replikerna i omgång 1 |
 | [PROMPT.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/PROMPT.md) | Startprompten och startkommandot |
 | [.claude/agents/](https://github.com/kentlundgren/AI-teknik/tree/main/Debatter/Politik/261203/.claude/agents) | Elva agentfiler: regissör, debattledare, åtta partier, domare |
 | [SAMMANFATTNING.md](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/SAMMANFATTNING.md) | Start, paus, resultat, samarbetet, bilder och förbrukning |

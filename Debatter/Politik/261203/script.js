@@ -1,6 +1,7 @@
 /*
   script.js – Debatter/Politik/261203
-  VERSION 2.3 · VERSIONSDATUM 2026-12-04
+  VERSION 2.4 · VERSIONSDATUM 2026-12-04
+  UPPDATERING 2026-12-04: version 2.4. Ny delningsbild i index.html; ingen ändring i skriptet.
   UPPDATERING 2026-12-04: version 2.3. Debattscenen för hela samtalet.
   UPPDATERING 2026-12-04: version 2.2. Replikscen för omgång 1.
   UPPDATERING 2026-12-04: version 2.1. Delningstaggar i index.html; ingen ändring i skriptet.
