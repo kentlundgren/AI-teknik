@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/)
 
-Version 2.1 · 2026-12-04. Debatten är klar. Det är en simulering: inläggen är inte partiernas uttalanden, och siffrorna är inte kvalitetssäkrade.
+Version 2.2 · 2026-12-04. Debatten är klar. Det är en simulering: inläggen är inte partiernas uttalanden, och siffrorna är inte kvalitetssäkrade.
 
 ## Resultat
 

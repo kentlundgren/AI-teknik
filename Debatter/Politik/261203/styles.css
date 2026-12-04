@@ -238,3 +238,20 @@ dt { font-weight: 600; margin-top: 0.5rem; }
 .kallista { list-style: none; padding: 0; }
 .kallista li { margin-bottom: 0.6rem; }
 a, .url { overflow-wrap: anywhere; }
+
+/* 2026-12-04: replikscenen */
+.scen { border: 2px solid #3b6ea8; border-radius: 12px; padding: 0.2rem 1rem 1rem; margin: 1rem 0; }
+.scen[hidden] { display: none; }
+.bord { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding-bottom: 50px; }
+.bord svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.block { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; border: 1px dashed #9aa7b5; border-radius: 10px; padding: 0.4rem; }
+.blocknamn { flex-basis: 100%; text-align: center; font-size: 0.75rem; opacity: 0.8; }
+.plats { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid #9aa7b5; font-weight: 700; }
+.plats.talar { background: #e8743b; border-color: #e8743b; color: #111; transform: scale(1.12); }
+.plats.tillfragad { border-color: #e8743b; border-width: 4px; }
+.scenknappar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0.5rem 0; }
+.scenknappar button { padding: 0.35rem 0.8rem; border: 1px solid #3b6ea8; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.bubbla { border: 1px solid #cfd6df; border-radius: 14px; padding: 0.7rem 1rem; min-height: 9rem; }
+.bubbla .mer { cursor: pointer; background: transparent; color: inherit; border: 1px solid #3b6ea8; border-radius: 999px; padding: 0.3rem 0.8rem; }
+@media (prefers-reduced-motion: no-preference) { .plats { transition: transform 0.25s, background 0.25s; } }
+@media print { .scen { display: none; } }
