@@ -134,4 +134,3 @@ Kvoten 3 december vid pausen: 55 % av femtimmarsgränsen använd (45 % kvar) och
 
 - Lägga ett utdrag av underlaget från 2 december i den här mappen, så att läsfrågorna försvinner.
 - Ge domarna underlag i olika ordning och utan projektinstruktioner nästa gång.
-- Göra en delningsbild.

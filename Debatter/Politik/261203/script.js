@@ -1,6 +1,7 @@
 /*
   script.js – Debatter/Politik/261203
-  VERSION 2.0 · VERSIONSDATUM 2026-12-04
+  VERSION 2.1 · VERSIONSDATUM 2026-12-04
+  UPPDATERING 2026-12-04: version 2.1. Delningstaggar i index.html; ingen ändring i skriptet.
   UPPDATERING 2026-12-04: version 2.0. Filter per parti.
   UPPDATERING 2026-12-03: version 1.1. Ingen ändring i skriptet.
   UPPDATERING 2026-12-03: version 1.0. Rutan "</> teknik".
