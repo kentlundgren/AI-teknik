@@ -239,7 +239,7 @@ dt { font-weight: 600; margin-top: 0.5rem; }
 .kallista li { margin-bottom: 0.6rem; }
 a, .url { overflow-wrap: anywhere; }
 
-/* 2026-12-04: replikscenen */
+/* 2026-12-04: debattscenen */
 .scen { border: 2px solid #3b6ea8; border-radius: 12px; padding: 0.2rem 1rem 1rem; margin: 1rem 0; }
 .scen[hidden] { display: none; }
 .bord { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding-bottom: 50px; }
@@ -255,3 +255,5 @@ a, .url { overflow-wrap: anywhere; }
 .bubbla .mer { cursor: pointer; background: transparent; color: inherit; border: 1px solid #3b6ea8; border-radius: 999px; padding: 0.3rem 0.8rem; }
 @media (prefers-reduced-motion: no-preference) { .plats { transition: transform 0.25s, background 0.25s; } }
 @media print { .scen { display: none; } }
+.scenknappar button[aria-pressed="true"] { background: #3b6ea8; color: #fff; }
+.scenlage { display: block; font-size: 0.8rem; opacity: 0.8; }
