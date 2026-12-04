@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- UPPDATERING 2026-12-04: version 1.22. Kortet om agenter som samarbetar beskriver den genomförda energidebatten. -->
 <html lang="sv">
 <head>
   <meta charset="UTF-8" />
@@ -512,14 +513,23 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
       <section class="card" aria-labelledby="c-samarbete-rubrik">
         <h2 id="c-samarbete-rubrik">Nästa steg: agenter som också samarbetar</h2>
         <p>
-          I <a href="../Debatter/Politik/261203/">energidebatten den 3 december</a> har regissören en egen
+          I <a href="../Debatter/Politik/261203/">energidebatten den 3–4 december</a> har regissören en egen
           <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/.claude/agents/debatt-regissor.md" target="_blank" rel="noopener">agentfil</a>. Partierna
-          förhandlar i tre block innan de debatterar, och målet är en överenskommelse med minst 175 mandat.
-          Körningen är pausad mitt i omgång 3, så något resultat finns inte än.
+          förhandlade i tre block och sedan mellan blocken. Det är en simulering. En överenskommelse fick 297 av 349
+          mandat, och tre domare sa oavgjort om vem som argumenterade bäst.
         </p>
+        <p>Det här syntes av samarbetet:</p>
         <ul class="phases">
-          <li><a href="../Debatter/Politik/261203/#debatten">Protokollen i läsordning</a>, med blockrum och regissörens logg.</li>
-          <li><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/SAMMANFATTNING.md" target="_blank" rel="noopener">Så startades och pausades körningen</a>, med skärmbilder.</li>
+          <li><strong>Samordning i blocken:</strong> egen ståndpunkt, utkast, godkännande eller invändning. Alla invändningar jämkades inte.</li>
+          <li><strong>Gemensam linje utåt:</strong> i sista omgången använde S, V och MP till stora delar samma formuleringar.</li>
+          <li><strong>Villkor före ja:</strong> i första röstningen svarade alla åtta ”ja på villkor”, i den andra sa sex ja och två nej.</li>
+          <li><strong>Regissören påverkade utfallet:</strong> den valde lydelser när ändringar krockade.</li>
+          <li><strong>Agenter kan ge efter för lätt:</strong> flera godtog sådant de själva uppgav sakna stöd i lästa partidokument.</li>
+          <li><strong>Isoleringen var svag:</strong> blocken hölls isär bara genom instruktion.</li>
+        </ul>
+        <ul class="phases">
+          <li><a href="../Debatter/Politik/261203/#debatten">Hela samtalet</a>, <a href="../Debatter/Politik/261203/#forhandling">förhandlingen</a> och <a href="../Debatter/Politik/261203/#logg">regissörens logg</a>.</li>
+          <li><a href="https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/SAMMANFATTNING.md" target="_blank" rel="noopener">Så gick körningen till</a>, med skärmbilder.</li>
         </ul>
       </section>
 
@@ -572,7 +582,7 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
   </main>
 
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.21 · 2026-12-03 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.22 · 2026-12-04 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Agents" target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
@@ -589,8 +599,8 @@ Roll: perspektiv-agent … Du representerar partiets perspektiv och ingen annan.
           <p><code>index.html</code>, <code>styles.css</code> (importerar Skills-tema), <code>script.js</code>.</p>
         </div>
         <div class="tech-card">
-          <h3>Version 1.21</h3>
-          <p>Del C lades till: agentfiler och flera roller i samma uppdrag, med Tabell 1–3, Diagram 1, förklaringar av frontmatter och TOML vid hovring och källor. Skill-diagram och pekare ligger på Skills Del A.</p>
+          <h3>Version 1.22</h3>
+          <p>Del C: agentfiler och flera roller i samma uppdrag, med Tabell 1–3, Diagram 1, förklaringar vid hovring och källor. Kortet om samarbete beskriver resultatet av energidebatten. Skill-diagram och pekare ligger på Skills Del A.</p>
         </div>
       </div>
       <h3 class="tech-section-title">Metoden</h3>

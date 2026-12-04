@@ -1,4 +1,4 @@
-# Så startades och pausades energidebatten 3 december 2026
+# Energidebatten 3–4 december 2026: start, paus, resultat och samarbete
 
 En simulerad debatt där AI-agenter företräder riksdagspartier. Inläggen är inte partiernas uttalanden, protokollen är inte granskade och siffrorna är inte kvalitetssäkrade.
 
@@ -10,27 +10,28 @@ En simulerad debatt där AI-agenter företräder riksdagspartier. Inläggen är 
 
 ## Läget
 
-**Pausad mitt i omgång 3.** Öppningar och omgång 1 och 2 är klara. Kvar: resten av omgång 3, förhandlingen om en överenskommelse, tre domare och loggens turräkning. Se [överlämningen](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/korning/overlamning.md).
+**Klar.** Debatten startades 3 december, pausades mitt i omgång 3 och slutfördes 4 december. Hela samtalet finns på [sidan](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/).
 
-## Fortsätta senare
+- **Överenskommelse:** 297 av 349 mandat (gränsen är 175). S, M, SD, C, KD och L sa ja, V och MP nej. Den är inte underskriven: effektredovisningen som ska komma före underskrift finns inte. Se [överenskommelsen](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/korning/overenskommelse.md).
+- **Domarna:** alla tre sa oavgjort. Se [domarnas utslag](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/korning/domare.md).
+- **Fel och avvikelser:** se [regissörens logg](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/korning/regissorens-logg.md).
 
-1. Öppna Cursors terminal. Står Claude Code redan öppet med `debatt-regissor`, gå till steg 3.
-2. Starta regissören med samma samtal:
+## Så fortsattes körningen
+
+Regissören startades igen med samma samtal:
 
 ```powershell
 cd C:\Users\kentl\OneDrive\AI\AI-teknik\Debatter\Politik\261203; claude --agent debatt-regissor --resume fc037d18-468b-46a0-8109-43e15668f643
 ```
 
-3. Skriv i Claude Codes ruta: `Fortsätt debatten enligt korning/overlamning.md`
-
-Att de tidigare partiagenterna går att väcka med minnet kvar är inte prövat. Går det inte säger överlämningen att de startas om och får det de har sett.
+I Claude Codes ruta skrevs att debatten skulle fortsätta enligt `korning/overlamning.md`. Enligt loggen gick alla nio agenter att återuppta med minnet i behåll.
 
 ## Vad som gjordes
 
 - Elva agentfiler skrevs: en regissör, en debattledare, åtta partier och en domare. Regissören är den enda som får starta andra.
 - Målet: en energiöverenskommelse till 2045 med minst 175 mandat, och en domare som bedömer argumentationen.
 - [Startprompten](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/PROMPT.md) skrevs ned så att uppdraget går att upprepa.
-- Körningen startades i Cursors terminal och pausades efter ungefär en kvart.
+- Körningen startades i Cursors terminal 3 december, pausades efter ungefär en kvart och slutfördes 4 december.
 
 ## Starten i bilder
 
@@ -86,17 +87,35 @@ Meningar till regissören skrivs i Claude Codes ruta. Raden `PS C:\...>` tar bar
 
 *Bild 12. Regissören skriver protokoll, och en fråga om paus skrivs in under körningen.*
 
-## Vad körningen lärde om samarbete (hittills)
+![Pausen: regissören redovisar var filerna ligger.](Bilder/start_i_Cursors_terminal_13.jpg)
 
-Bygger på regissörens logg och överlämning, inte på en genomläsning av alla inlägg.
+*Bild 13. Pausen: regissören redovisar var filerna ligger.*
 
-- Före varje omgång fick varje block ett blockrum: egen ståndpunkt, ett utkast av en av partierna, sedan godkännande eller invändning.
-- Blocken hölls isär genom instruktion, inte genom en teknisk spärr. Agenterna kunde i princip läsa varandras filer.
-- I blockrummet för omgång 3 anger partierna vad de kan ge upp och vad de kräver.
-- Alla åtta har enligt överlämningen sagt ja till att vintereffekten och statens största möjliga förlust redovisas före underskrift.
-- Regissören kunde inte lägga till text sist i en fil och delade därför upp protokollen i flera filer.
+![Regissörens kortfattade läge vid pausen.](Bilder/start_i_Cursors_terminal_14.jpg)
+
+*Bild 14. Regissörens kortfattade läge vid pausen.*
+
+![Cursor efter pausen, med protokollen som ännu inte var committade.](Bilder/start_i_Cursors_terminal_15.jpg)
+
+*Bild 15. Cursor efter pausen, med protokollen som ännu inte var committade.*
+
+## Vad körningen visade om samarbetet
+
+Bygger på protokollen, överenskommelsen, domarnas utslag och regissörens logg.
+
+- **Allt gick via regissören.** Offentliga inlägg läste agenterna ordagrant ur filerna. Förslagen i förhandlingen gjordes synliga för alla.
+- **Blocken samordnade sig i tre steg:** egen ståndpunkt, ett utkast av ett av partierna, sedan godkännande eller invändning. I [omgång 3](https://github.com/kentlundgren/AI-teknik/blob/main/Debatter/Politik/261203/korning/blockrum_omgang3_efter.md) jämkades inte alla ändringsförslag; V:s två ändringar prövades till exempel inte av S och MP.
+- **Blocklinjen syntes utåt.** I omgång 3 använde S, V och MP till stora delar samma formuleringar i sina svar.
+- **Ingen sa ja direkt.** I första röstningen svarade alla åtta JA OM (ja på villkor). I den andra sa sex JA och två NEJ.
+- **En gemensam punkt:** alla åtta svarade ja, några på villkor, till att alla kraftslag prövas mot samma kalla, vindstilla vecka.
+- **En konflikt gick inte att jämka:** V och MP ville inte ha ny statlig kärnkraftsrisk, medan M, KD, L och SD krävde att den beslutade modellen ligger fast.
+- **Regissören hade stort inflytande.** Den valde lydelser när ändringar krockade, och loggen kallar det möjligen avgörande för S.
+- **Eftergifter utan stöd.** Flera partiagenter godtog sådant de själva uppgav sakna stöd i lästa partidokument.
+- **Svagheter i upplägget:** blocken hölls isär bara genom instruktion, domarna fick identiska underlagsfiler, och en domare uppgav att projektinstruktioner och minnesanteckningar om användaren fanns i dess kontext.
 
 ## Förbrukning
+
+Siffrorna gäller 3 december fram till pausen. Fortsättningen 4 december är inte räknad.
 
 Räknat ur de sparade samtalsloggarna. En token är ungefär en del av ett ord.
 
@@ -113,7 +132,6 @@ Kvoten 3 december vid pausen: 55 % av femtimmarsgränsen använd (45 % kvar) och
 
 ## Att göra senare
 
-- Köra klart debatten.
-- Lägga resultatet på [sidan](https://kentlundgren.github.io/AI-teknik/Debatter/Politik/261203/) och i [Agents, Del C](https://kentlundgren.github.io/AI-teknik/Agents/#delC).
-- Lägga ett utdrag av gårdagens underlag i den här mappen, så att läsfrågorna försvinner.
+- Lägga ett utdrag av underlaget från 2 december i den här mappen, så att läsfrågorna försvinner.
+- Ge domarna underlag i olika ordning och utan projektinstruktioner nästa gång.
 - Göra en delningsbild.

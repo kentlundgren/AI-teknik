@@ -6,6 +6,7 @@
   UPPDATERING 2026-12-03 (version 1.19): Diagram 1 visar regissören den 2 december och en tydligare regissör; rubriken Tre sätt att utse regissören.
   UPPDATERING 2026-12-03 (version 1.20): rubriken heter Så utses den som leder (orkestrerar) och utgår från Anthropics källor; ny källa Anthropic 2024.
   UPPDATERING 2026-12-03 (version 1.21): kortet Nästa steg: agenter som också samarbetar, med länkar till debatten 3 december.
+  UPPDATERING 2026-12-04 (version 1.22): kortet om samarbete uppdaterat i index.html; ingen ändring i skriptet.
 */
 
 document.addEventListener("DOMContentLoaded", function () {
