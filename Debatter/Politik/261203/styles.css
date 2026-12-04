@@ -218,3 +218,23 @@ ul.kallor li {
 }
 
 .prompt { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; font-size: 0.82rem; }
+
+/* 2026-12-04: samtalet */
+.kort[hidden] { display: none; }
+article.kort { border: 1px solid #cfd6df; border-radius: 10px; padding: 0.2rem 1rem; margin: 0.8rem 0; }
+article.kort h4 { margin: 0.7rem 0 0.2rem; }
+.debattledare, .fraga { border-left: 4px solid #3b6ea8; padding: 0.2rem 1rem; }
+details.fall { margin: 1rem 0; border: 1px dashed #9aa7b5; border-radius: 8px; padding: 0.5rem 1rem; }
+details > summary { cursor: pointer; font-weight: 600; }
+details.osakert { font-size: 0.9rem; margin-bottom: 0.7rem; }
+.filter { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.filter button { padding: 0.35rem 0.8rem; border: 1px solid #3b6ea8; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: #3b6ea8; color: #fff; }
+.tabellrulle { overflow-x: auto; }
+.tabellrulle table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.tabellrulle caption { text-align: left; font-weight: 600; padding: 0.4rem 0; }
+.tabellrulle th, .tabellrulle td { border: 1px solid #cfd6df; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+dt { font-weight: 600; margin-top: 0.5rem; }
+.kallista { list-style: none; padding: 0; }
+.kallista li { margin-bottom: 0.6rem; }
+a, .url { overflow-wrap: anywhere; }
