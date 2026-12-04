@@ -113,6 +113,14 @@ Bygger på protokollen, överenskommelsen, domarnas utslag och regissörens logg
 - **Eftergifter utan stöd.** Flera partiagenter godtog sådant de själva uppgav sakna stöd i lästa partidokument.
 - **Svagheter i upplägget:** blocken hölls isär bara genom instruktion, domarna fick identiska underlagsfiler, och en domare uppgav att projektinstruktioner och minnesanteckningar om användaren fanns i dess kontext.
 
+## Efter körningen
+
+Ett samtal som får stå stilla kan komprimeras: Claude Code sammanfattar då det tidigare samtalet ("Compacted while idle" i bilden). Fortsätter man efter det har regissören en sammanfattning att gå på, inte hela samtalet. Det är värt att veta när ett samarbete mellan agenter pausas. Det som ska finnas kvar bör stå i filer.
+
+![Regissörens terminal: samtalet har komprimerats medan det stod stilla.](Bilder/start_i_Cursors_terminal_16.jpg)
+
+*Bild 16. Regissörens terminal: samtalet har komprimerats medan det stod stilla.*
+
 ## Förbrukning
 
 Siffrorna gäller 3 december fram till pausen. Fortsättningen 4 december är inte räknad.
