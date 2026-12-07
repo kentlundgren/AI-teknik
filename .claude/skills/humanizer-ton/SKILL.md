@@ -11,7 +11,7 @@ description: >
   "AI-ton", "låter som AI", "/humanizer-ton".
 ---
 
-# humanizer-ton – procedur och röstguide (version 2, 2026-12-02)
+# humanizer-ton – procedur och röstguide (version 3, 2026-12-07)
 
 Versionsnumret står i rubriken och höjs vid varje ändring. claude.ai:s egen räknare ("v3" osv.) räknar bara sparningar och ska inte användas för att jämföra kopior. Ändringsloggen finns sist i filen.
 
@@ -127,6 +127,10 @@ När det är hans egna erfarenheter: "jag". Aldrig "man" som distanseringstrick.
 
 Inte "Sammanfattningsvis är detta ett viktigt ämne." Utan en öppen fråga,
 ett nästa steg, eller bara det sista faktum som sitter kvar.
+
+### Jag-form, inte vi-form
+
+Texter i Kents namn skrivs i **jag-form**, även när arbetet gjorts tillsammans med en AI-modell. Skriv "jag kontrollräknade med hjälp av Claude" eller "Claude föreslog och jag valde", inte "vi räknade". "Vi" används bara om flera människor som verkligen avses, till exempel familjen. Varje jag-påstående ska stämma: det AI:n gjorde skrivs som AI:ns.
 
 ### Kortformel: Kents röst i tre meningar
 
@@ -263,7 +267,7 @@ Checklistan bygger på de 26 mönstren i [blader/humanizer](https://github.com/b
 2. **Enradare och dramatiska fragment.** Korta rader som upprepar en poäng, gör en kunstpaus eller sätter namn på det ett exempel redan visat ("Det är skillnaden."). Stryk eller bygg in i föregående mening.
 3. **Djupsinniga talesätt.** En vanlig poäng klädd som dold sanning eller aforism ("Data är inte svaret – det är frågan."). Skriv poängen rakt.
 4. **Uppladdning före poängen.** Texten aviserar poängen eller iscensätter ärlighet innan den kommer ("Låt mig vara ärlig:", "Här är grejen:"). Börja med poängen.
-5. **Att argumentera mot ingen.** Texten bemöter invändningar eller avfärdar alternativ som aldrig tagits upp. Stryk om ingen faktiskt har framfört dem.
+5. **Att argumentera mot ingen.** Texten bemöter invändningar eller avfärdar alternativ som aldrig tagits upp. Stryk om ingen faktiskt har framfört dem. Skriv aldrig "inget facit", "inte ett facit" eller "inte hela sanningen" som reservation. Ska texten visa att något är Kents nuvarande sätt räcker det positiva: "Så här gör jag just nu."
 
 ### B. Rytm efter regel
 
@@ -326,6 +330,7 @@ Checklistan bygger på de 26 mönstren i [blader/humanizer](https://github.com/b
 | banbrytande           | (stryk – beskriv konkret vad som är nytt)|
 | robust                | (stryk – vad håller det för?)            |
 | sömlös                | (stryk – beskriv hur det faktiskt fungerar)|
+| inget facit           | (stryk – "så här gör jag just nu")       |
 
 ---
 
@@ -418,3 +423,4 @@ Tillgänglig: [https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing](http
 
 - **v1, 2026-06-21:** Första versionen i kentlundgren/Ekonomi: röstprofil (Del 0), 7-stegs-procedur, snabbreferens och teoretisk bakgrund. Saknade versionsnummer i rubriken.
 - **v2, 2026-12-02:** Versionsnummer i rubriken (regel 19). Ny Del 1 med svensk anpassning av blader/humanizers 26 mönster. Nytt steg 0 (markera mönstren) och steg 8 (kontrollpass mot originalet). Leveransformat för granskning, fil och ren text. Avsnitt om användning i mobilen, Cowork och Claude Code. Huvudkopian flyttad till AI-teknik/.claude/skills/humanizer-ton/. Källorna omformaterade i Harvardstil med notion; blader-posten uppdaterad. Snabbreferensen utökad med *belyser* och *utgör / fungerar som*.
+- **v3, 2026-12-07:** Mönster 5 och snabbreferensen säger att reservationen "inget facit" aldrig skrivs. Ny punkt i Del 0 om jag-form.
