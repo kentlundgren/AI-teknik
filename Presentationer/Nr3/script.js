@@ -10,6 +10,7 @@
  * UPPDATERING 2026-12-14: bild 11 sammanfattar, källorna på en egen bild 12. Version 1.23.
  * UPPDATERING 2026-12-14: projektlista på bild 12. Version 1.24.
  * UPPDATERING 2026-12-14: raden "Om samma ämne" på bild 12. Version 1.26.
+ * UPPDATERING 2026-12-14: förbehållet sist på bild 12 borttaget. Version 1.27.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -264,7 +265,6 @@ const BYGGARE = {
     el('ul', { class: 'kallista' }, b.kallor.map((k) => el('li', {}, [
       k.fore, lank(k.text, k.href), k.efter + ' ', el('i', { text: '(' + k.varfor + ')' })
     ]))),
-    el('p', { class: 'not', text: 'Uppgifterna är inte kvalitetssäkrade. Kontrollera mot källan.' }),
     el('p', { class: 'vidare' }, [
       el('b', { text: 'Om samma ämne: ' }),
       lank(b.vidare[0].text, b.vidare[0].href),
