@@ -1,5 +1,7 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: allmännare exempel i lärdomen på bild 5. Version 1.12.
+ * UPPDATERING 2026-12-14: lärdom om beslutsstöd på bild 5; vattenverket på bild 4. Version 1.11.
  * UPPDATERING 2026-12-14: tydligare bakgrund på bild 4. Version 1.10.
  * UPPDATERING 2026-12-14: exempel på bild 2 som leder till bilderna. Version 1.9.
  * UPPDATERING 2026-12-14: bild 9 visar vald form med talen från bild 8. Version 1.8.
@@ -139,7 +141,7 @@ const BILDER = [
     ai: 'På senare tid tar jag också hjälp av AI-agenter i omvandlingen.',
     huvudlank: { text: 'Se hur: AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
     bilank: { text: 'Mer i Provbänken (Nr2)', href: BAS + 'AI-teknik/Presentationer/Nr2/' },
-    kalla: { fore: 'Modellen: ', text: 'Wikipedia (u.å.)', href: 'https://en.wikipedia.org/wiki/IPO_model', efter: ', IPO model.' }
+    kalla: { fore: 'Modellen: ', text: 'Wikipedia (u.å.b)', href: 'https://en.wikipedia.org/wiki/IPO_model', efter: ', IPO model.' }
   },
   {
     id: 'nychef',
@@ -158,7 +160,7 @@ const BILDER = [
     typ: 'berattelse',
     rubrik: 'Ett utomhusbad med läckage',
     lead: 'Under några månader hade vi märkt ökade driftskostnader vid ett utomhusbad, främst för vatten. ' +
-      'Jag tittade först på underlaget från Österlen VA: hade vi kanske blivit dubbelfakturerade? ' +
+      'Jag tittade först på underlaget från vattenverket: hade vi kanske blivit dubbelfakturerade? ' +
       'Eller visade någon av de flera vattenmätarna fel?',
     steg: [
       'Jag kontaktade vattenverket och fick vattenåtgången under ungefär två år, för att se vad som var normalt.',
@@ -172,7 +174,15 @@ const BILDER = [
     id: 'kedjan',
     typ: 'kedjor',
     rubrik: 'Hela kedjan, i fyra organisationer',
-    lead: 'Samma tre steg har sett olika ut, med olika IT-system.'
+    lead: 'Samma tre steg har sett olika ut, med olika IT-system, bland annat BI-system (beslutsstödsystem).',
+    lardom: {
+      fore: 'En lärdom: IT-system som ska underlätta beslut, till exempel BI-system och annat ',
+      text: 'beslutsstöd',
+      href: 'https://sv.wikipedia.org/wiki/Beslutsst%C3%B6d',
+      efter: ', används sällan fullt ut. Jag har varit med om att beslutsstödsystem har köpts in men knappt använts, ' +
+        'att Excel används fast det går att arbeta i andra IT-system, och att rapporter skrivs för hand i ' +
+        'ordbehandlare, fast underlaget redan finns i ett verksamhetssystem.'
+    }
   },
   {
     id: 'ansvaret',
@@ -252,7 +262,14 @@ const BILDER = [
         varfor: 'Berättelserna och kedjorna kommer härifrån.'
       },
       {
-        fore: 'Wikipedia (u.å.) ',
+        fore: 'Wikipedia (u.å.a) ',
+        text: 'Beslutsstöd',
+        href: 'https://sv.wikipedia.org/wiki/Beslutsst%C3%B6d',
+        efter: ' (hämtad 2026-12-14).',
+        varfor: 'Förklarar begreppet beslutsstöd och släktskapet med BI. Artikeln saknar egna källor.'
+      },
+      {
+        fore: 'Wikipedia (u.å.b) ',
         text: 'IPO model',
         href: 'https://en.wikipedia.org/wiki/IPO_model',
         efter: ' (hämtad 2026-12-14).',

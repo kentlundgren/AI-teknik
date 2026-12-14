@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.10, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.12, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -399,6 +399,10 @@ a {
   font-size: 1.8em;
   line-height: 1;
   text-align: center;
+}
+
+.typ-kedjor .lardom {
+  font-size: clamp(1rem, 2.4vh, 1.4rem);
 }
 
 /* Bild 7: pro bono */
