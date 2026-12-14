@@ -4,6 +4,7 @@
  * UPPDATERING 2026-12-14: rött bara för sämre än budget, efterfrågan och tolkning per månad. Version 1.17.
  * UPPDATERING 2026-12-14: samlad analys, månadstolkning vid hovring, Minus rött bara för sämre. Version 1.18.
  * UPPDATERING 2026-12-14: större diagram och förklaringen direkt under tabellen på bild 8. Version 1.19.
+ * UPPDATERING 2026-12-14: AI-band på bild 2, tre steg på bild 10 med blå omvandling. Version 1.20.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -121,14 +122,24 @@ const BYGGARE = {
       knapp.setAttribute('aria-expanded', String(oppen));
       knapp.textContent = oppen ? 'Dölj exemplen' : 'Visa exemplen';
     });
+    /* AI-bandet ligger under omvandling och utdata, i samma kolumner som rutorna. */
+    const band = el('div', { class: 'aiband' }, [
+      el('p', { class: 'aitext', text: b.ai }),
+      el('span', { class: 'pil', 'aria-hidden': 'true' }),
+      el('div', { class: 'aistracka' }, [
+        el('p', { text: b.aiband }),
+        el('div', { class: 'ailankar' }, [
+          lank(b.huvudlank.text, b.huvudlank.href, 'knapp'),
+          lank(b.bilank.text, b.bilank.href, 'knapp')
+        ])
+      ]),
+      /* Håller andra pilkolumnens bredd, så att bandet linjerar med rutorna. */
+      el('span', { class: 'pil fyll', 'aria-hidden': 'true' })
+    ]);
     return [
       rad,
+      band,
       knapp,
-      el('div', { class: 'airad' }, [
-        el('p', { text: b.ai }),
-        lank(b.huvudlank.text, b.huvudlank.href, 'knapp'),
-        lank(b.bilank.text, b.bilank.href, 'liten')
-      ]),
       el('p', { class: 'kalla' }, [b.kalla.fore, lank(b.kalla.text, b.kalla.href), b.kalla.efter])
     ];
   },
@@ -642,6 +653,13 @@ function byggNat(namn) {
 
   return el('figure', { class: 'natfigur' }, [
     el('figcaption', { id: 'Diagram2', text: namn }),
+    el('div', { class: 'natsteg', 'aria-hidden': 'true' }, [
+      el('span', { class: 'in', text: '1 Indata' }),
+      el('span'),
+      el('span', { class: 'mitten', text: '2 Omvandling' }),
+      el('span'),
+      el('span', { class: 'ut', text: '3 Utdata' })
+    ]),
     el('div', { class: 'nat' }, [
       el('div', { class: 'natkol ensam' }, [el('span', { class: 'natnod data', text: 'Data' })]),
       vanster,

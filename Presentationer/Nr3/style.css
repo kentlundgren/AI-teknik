@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.19, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.20, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -267,17 +267,50 @@ a {
   cursor: pointer;
 }
 
-.airad {
-  display: flex;
-  flex-wrap: wrap;
+.aiband {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 8px;
   align-items: center;
-  gap: 8px 18px;
-  margin: 2vh 0 1vh;
-  font-size: clamp(1rem, 2.6vh, 1.4rem);
+  margin-top: 1.5vh;
+  font-size: clamp(1rem, 2.4vh, 1.3rem);
 }
 
-.airad p {
+.aiband p {
   margin: 0;
+}
+
+.aiband .pil {
+  visibility: hidden;
+}
+
+.aiband .pil.fyll {
+  grid-column: 4;
+  grid-row: 2;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Sträckan går från omvandlingens vänsterkant till utdatans högerkant, blå halva och grön halva. */
+.aistracka {
+  grid-column: 3 / -1;
+  padding: 1vh 16px;
+  border: 2px solid var(--bla);
+  border-radius: 14px;
+  background: linear-gradient(to right, var(--bla-ljus) 0 50%, var(--gron) 50% 100%);
+  text-align: center;
+}
+
+.ailankar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 8px;
+  margin-top: 0.8vh;
+}
+
+.ailankar .knapp {
+  background: #fff;
 }
 
 .knapp {
@@ -290,6 +323,8 @@ a {
   text-decoration: none;
 }
 
+.ailankar .knapp:hover,
+.ailankar .knapp:focus-visible,
 .knapp:hover,
 .knapp:focus-visible {
   background: var(--bla);
@@ -864,8 +899,47 @@ button.natnod {
   background: var(--in);
 }
 
+/* Formerna är omvandlingen (blå), mottagarna utdatan (grön). */
+.natnod.form {
+  border-color: var(--bla);
+  background: var(--bla-ljus);
+}
+
+.natsteg {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(30px, 0.9fr) minmax(0, 1fr) minmax(60px, 1.8fr) minmax(0, 1fr);
+  margin-top: 1vh;
+  color: var(--bla);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.natsteg span:not(:empty) {
+  padding: 3px 2px;
+  border-radius: 8px;
+}
+
+.natsteg .in {
+  background: var(--in);
+}
+
+.natsteg .mitten {
+  background: var(--bla-ljus);
+}
+
+.natsteg .ut {
+  background: var(--gron);
+}
+
 .natnod.vald {
   box-shadow: 0 0 0 4px var(--gron-kant);
+}
+
+.natnod.form.vald {
+  box-shadow: 0 0 0 4px var(--bla);
 }
 
 .natnod.dampad {
@@ -1309,9 +1383,28 @@ button.natnod {
     font-size: 1.35rem;
   }
 
+  .aiband {
+    grid-template-columns: 1fr;
+  }
+
+  .aiband .pil {
+    display: none;
+  }
+
+  .aistracka {
+    grid-column: 1;
+    background: linear-gradient(to bottom, var(--bla-ljus) 0 50%, var(--gron) 50% 100%);
+  }
+
+  .natsteg {
+    grid-template-columns: minmax(0, 0.6fr) 20px minmax(0, 1fr) minmax(50px, 0.9fr) minmax(0, 1.15fr);
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
+
   .lead,
   .lardom,
-  .airad {
+  .aiband {
     margin-bottom: 10px;
     font-size: 1rem;
   }
@@ -1664,5 +1757,13 @@ html:not(.js) .ver {
     padding-top: 0.4vh;
     padding-bottom: 0.4vh;
     font-size: clamp(0.85rem, 1.9vh, 1.2rem);
+  }
+}
+
+/* Bild 10: stegraden tar plats, så nätet blir något lägre. */
+@media (min-width: 900px) {
+  .nat {
+    height: 28vh;
+    margin: 0.5vh 0;
   }
 }

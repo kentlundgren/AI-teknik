@@ -4,6 +4,7 @@
  * UPPDATERING 2026-12-14: rött bara för sämre än budget, tolkning av månaderna, lärdom om BI-system. Version 1.17.
  * UPPDATERING 2026-12-14: samlad analys på bild 8, efterfrågan visas vid hovring över månaden. Version 1.18.
  * UPPDATERING 2026-12-14: utvecklad lärdom om gemensam standard på bild 9. Version 1.19.
+ * UPPDATERING 2026-12-14: AI-band över omvandling och utdata på bild 2. Version 1.20.
  * UPPDATERING 2026-12-14: intäkter och kostnader på bild 8; ny bild om minustecknet. Version 1.15.
  * UPPDATERING 2026-12-14: IPO-modellen nämns på bild 2. Version 1.14.
  * UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
@@ -177,9 +178,10 @@ const BILDER = [
           { text: 'Coacha och undervisa', till: 'ansvaret' }
         ] }
     ],
-    ai: 'På senare tid tar jag också hjälp av AI-agenter i omvandlingen.',
-    huvudlank: { text: 'Se hur: AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
-    bilank: { text: 'Mer i Provbänken (Nr2)', href: BAS + 'AI-teknik/Presentationer/Nr2/' },
+    ai: 'Sedan 2023 tar jag också hjälp av AI-agenter i omvandling och presentation:',
+    aiband: 'Generativ AI hjälper mig att sammanställa, tolka och presentera data.',
+    huvudlank: { text: 'AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
+    bilank: { text: 'Provbänken (Nr2)', href: BAS + 'AI-teknik/Presentationer/Nr2/' },
     kalla: { fore: 'Modellen, ofta kallad IPO-modellen: ', text: 'Wikipedia (u.å.b)', href: 'https://en.wikipedia.org/wiki/IPO_model', efter: ', IPO model.' }
   },
   {

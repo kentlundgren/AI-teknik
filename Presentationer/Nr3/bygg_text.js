@@ -56,7 +56,7 @@ const TEXT = {
         p.href ? lank(p) : '<a href="#' + p.till + '">' + rent(p.text) + '</a>'
       )))
     ]),
-    stycke(b.ai),
+    stycke(b.ai + ' ' + b.aiband),
     '<p>' + lank(b.huvudlank) + ' · ' + lank(b.bilank) + '</p>',
     '<p>' + rent(b.kalla.fore) + lank(b.kalla) + rent(b.kalla.efter) + '</p>'
   ],
@@ -116,6 +116,7 @@ const TEXT = {
   ],
 
   nat: () => [
+    stycke('Tre steg: 1 Indata (data), 2 Omvandling (tabeller, diagram, text), 3 Utdata (mottagarna).'),
     rubrik3('Former'),
     ...lista(FORMER.map((f) => rent(f.namn + ': ' + f.ger))),
     rubrik3('Mottagare'),
