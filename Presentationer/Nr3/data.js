@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet. Kör node bygg_text.js efter en ändring.
+ * UPPDATERING 2026-12-14: bild 12 listar alla projekt i bild 1–10 och källorna. Version 1.24.
  * UPPDATERING 2026-12-14: bild 11 sammanfattar, källorna på en egen bild 12. Version 1.23.
  * UPPDATERING 2026-12-14: teckenval på bild 8, alla minusvärden i rött. Version 1.16.
  * UPPDATERING 2026-12-14: rött bara för sämre än budget, tolkning av månaderna, lärdom om BI-system. Version 1.17.
@@ -332,14 +333,47 @@ const BILDER = [
   {
     id: 'kallor',
     typ: 'kallor',
-    rubrik: 'Källor',
+    rubrik: 'Projekt och källor',
+    /* Mina projekt som tas upp i bild 1–10, i bokstavsordning. bilder: [nummer, ankare]. */
+    projekt: [
+      { text: 'AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/',
+        vad: 'AI- och webbprojekt jag byggt sedan 2023, som självspelande visning.', bilder: [[2, 'modellen']] },
+      { text: 'Bjerreds saltsjöbad: elförbrukningen', href: BAS + 'Bjerred-el/index.html',
+        vad: 'Elförbrukning och elkostnad månad för månad.', bilder: [[7, 'probono']] },
+      { text: 'Bjerreds saltsjöbad: statistiken', href: BAS + 'foreningar/BjerredsSaltsjobad/',
+        vad: 'Inpassering, medlemmar och elförbrukning för kallbadhuset och bastun.', bilder: [[7, 'probono']] },
+      { text: 'Bjerreds saltsjöbad: temperaturen och elen', href: BAS + 'Bjerred-el/temperatur/',
+        vad: 'Hur utetemperaturen hänger ihop med elförbrukningen och effekten 2026.', bilder: [[7, 'probono']] },
+      { text: 'Bjerreds saltsjöbad: öppettiderna och elkostnaden', href: BAS + 'Bjerred-el/oppettider/',
+        vad: 'Scenarioanalys av vad ändrade öppettider skulle betyda för elkostnaden.', bilder: [[7, 'probono']] },
+      { text: 'Kalmar Nation: revision', href: BAS + 'foreningar/KalmarNation/revision/',
+        vad: 'Min ingång till lekmannarevisionen av nationens bokslut.', bilder: [[7, 'probono']] },
+      { text: 'Provbänken (Nr2)', href: BAS + 'AI-teknik/Presentationer/Nr2/',
+        vad: 'Hur jag arbetar med generativ AI, med exempel att öppna och kontrollera.', bilder: [[2, 'modellen']] },
+      { text: 'Så hanterar jag data: in, omvandla, ut', href: MODELL,
+        vad: 'Klickbar modell med berättelserna, kedjorna och översättningstabellen för hyresobjekt.',
+        bilder: [[2, 'modellen']] },
+      { text: 'Så hanterar jag data: bildspelet', href: MODELL + 'bildspel/',
+        vad: 'Samma data visad på olika sätt, med val av tecken för avvikelsen.', bilder: [[9, 'minus']] },
+      { text: 'Vindkraft: en tidig kalkyl', href: 'https://kentlundgren.se/kalkyler/vindkraftskalkyl.html',
+        vad: 'En tidig version av vindkraftskalkylen, på min webbplats.', bilder: [[7, 'probono']] },
+      { text: 'Vindkraftens ekonomi: vem får vad?', href: BAS + 'Vindkraft/vindkraftskalkyl/',
+        vad: 'Öppna kalkyler för hur fem parter påverkas av en vindkraftspark.', bilder: [[7, 'probono']] }
+    ],
     kallor: [
       {
-        fore: 'Lundgren, K. (2026) ',
-        text: 'Så hanterar jag data: in, omvandla, ut',
-        href: MODELL,
+        fore: 'Bjerreds saltsjöbad (u.å.) ',
+        text: 'Bjerreds saltsjöbad',
+        href: 'https://bjerredskallbadhus.se/',
         efter: ' (hämtad 2026-12-14).',
-        varfor: 'Berättelserna och kedjorna kommer härifrån.'
+        varfor: 'Föreningens egen webbplats. Länkas på bild 7.'
+      },
+      {
+        fore: 'Kalmar Nation (u.å.) ',
+        text: 'Kalmar Nation',
+        href: 'https://kalmarnation.nu/',
+        efter: ' (hämtad 2026-12-14).',
+        varfor: 'Nationens egen webbplats. Länkas på bild 7.'
       },
       {
         fore: 'Wikipedia (u.å.a) ',

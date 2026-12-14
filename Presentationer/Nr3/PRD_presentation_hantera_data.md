@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.23 · 2026-12-14
+Version 1.24 · 2026-12-14
 
 ## Vad och för vem
 
@@ -29,7 +29,7 @@ Bildspel med tolv bilder, bläddras för hand (pilar, tangenter, svep). Ingen au
 | 9 | `#minus` | Vad minustecknet betyder: två sätt att räkna, klickbara, med samma månad | C |
 | 10 | `#mottagarna` | Klickbart nät: data, form (tabeller, diagram, text) och mottagare (politisk nämnd, ledning, enhetschefer), med förhandsvisning av vald form | C |
 | 11 | `#avslutning` | Sammanfattning i tre steg, AI-raden och slutfrågan | Avslutning |
-| 12 | `#kallor` | Källförteckningen | Bilaga |
+| 12 | `#kallor` | Mina projekt i bild 1–10, med bildnummer, och övriga källor | Bilaga |
 
 "Roll" är bildens uppgift i berättelsen: budskapet säger vad det handlar om, kartan visar hur bilderna hänger ihop, A, B och C är de tre delarna av budskapet och avslutningen knyter ihop.
 

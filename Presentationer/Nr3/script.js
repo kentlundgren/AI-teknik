@@ -8,6 +8,7 @@
  * UPPDATERING 2026-12-14: bild 10 visar samma tabell, diagram och analys som bild 8. Version 1.21.
  * UPPDATERING 2026-12-14: bild 10 har alltid Minus = sämre än budget och skriver ut det. Version 1.22.
  * UPPDATERING 2026-12-14: bild 11 sammanfattar, källorna på en egen bild 12. Version 1.23.
+ * UPPDATERING 2026-12-14: projektlista på bild 12. Version 1.24.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -252,6 +253,13 @@ const BYGGARE = {
   },
 
   kallor: (b) => [
+    el('h3', { class: 'kallrubrik', text: 'Mina projekt i bildspelet' }),
+    el('ul', { class: 'projektlista' }, b.projekt.map((p) => el('li', {}, [
+      lank(p.text, p.href),
+      el('span', { text: ' ' + p.vad + ' ' }),
+      ...p.bilder.map(([nr, id]) => el('a', { class: 'bildref', href: '#' + id, text: 'bild ' + nr }))
+    ]))),
+    el('h3', { class: 'kallrubrik', text: 'Övriga källor' }),
     el('ul', { class: 'kallista' }, b.kallor.map((k) => el('li', {}, [
       k.fore, lank(k.text, k.href), k.efter + ' ', el('i', { text: '(' + k.varfor + ')' })
     ]))),
