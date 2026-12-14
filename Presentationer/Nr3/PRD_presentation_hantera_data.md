@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.2 · 2026-12-14
+Version 1.3 · 2026-12-14
 
 ## Vad och för vem
 
@@ -37,11 +37,11 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 - Talen på bild 8 är påhittade och märkta så.
 - AI får en rad på bild 2, med Nr1 som huvudlänk och Nr2 som mindre länk.
 - Nr2 har en annan målgrupp än Nr3. Jag har ändå valt att länka dit.
+- Delningsbilden visar modellen: input, omvandling, output.
 
 ## Öppet
 
 - Texterna på bild 9 (vad varje mottagare behöver) är ett förslag som jag ska läsa igenom.
-- Delningsbild (Open Graph) innan länken delas.
 
 ## SPEC.md?
 
