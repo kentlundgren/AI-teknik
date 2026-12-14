@@ -2,6 +2,8 @@
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
  * UPPDATERING 2026-12-14: summakolumn, gemensamt teckenval, röda minusvärden. Version 1.16.
  * UPPDATERING 2026-12-14: rött bara för sämre än budget, efterfrågan och tolkning per månad. Version 1.17.
+ * UPPDATERING 2026-12-14: samlad analys, månadstolkning vid hovring, Minus rött bara för sämre. Version 1.18.
+ * UPPDATERING 2026-12-14: större diagram och förklaringen direkt under tabellen på bild 8. Version 1.19.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -185,31 +187,17 @@ const BYGGARE = {
   ],
 
   former: (b) => {
-    const text = el('p', { class: 'textform' });
     const not = el('p', { class: 'not' });
     const bada = el('div', { class: 'bada' });
-    const ruta = el('p', { class: 'manadsruta', role: 'status' });
-    let tabell;
-    const valjManad = (i) => {
-      valdManad = i;
-      ruta.replaceChildren(...manadsText(i));
-      tabell.querySelectorAll('button[data-manad]').forEach((k) => {
-        k.setAttribute('aria-pressed', String(Number(k.dataset.manad) === i));
-      });
-    };
     narTeckenBytsGor(() => {
-      text.replaceChildren(el('b', { text: 'Som text: ' }), ...resultatMening(vand()));
-      tabell = samladTabell(valjManad);
-      bada.replaceChildren(tabell, samlatDiagram());
-      valjManad(valdManad);
+      bada.replaceChildren(el('div', { class: 'tabelldel' }, [samladTabell(), not]), samlatDiagram());
       not.replaceChildren(...rodaMinus(valtTecken().formel + ' ' + valtTecken().text + '. ' + b.not));
     });
     return [
       el('p', { class: 'lead', text: b.lead }),
-      el('div', { class: 'valrad' }, [teckenknappar(), text]),
+      teckenknappar(),
       bada,
-      ruta,
-      not,
+      analysruta(),
       el('p', { class: 'lardom', text: b.lardom })
     ];
   },
@@ -258,9 +246,9 @@ function narTeckenBytsGor(funktion) {
   funktion();
 }
 
-/* Ordet Minus skrivs i rött. */
+/* Ordet Minus skrivs i rött bara där det betyder sämre än budget. */
 function rodaMinus(text) {
-  return text.split(/(Minus)/).map((del) => (
+  return text.split(/(Minus(?= = sämre))/).map((del) => (
     del === 'Minus' ? el('span', { class: 'minus', text: del }) : del
   ));
 }
@@ -309,8 +297,6 @@ function matten() {
 }
 
 /* Tolkningen av en månad, med avvikelserna skrivna på det valda sättet. */
-let valdManad = 3;
-
 function manadsText(i) {
   const tal = matten().flatMap((m) => {
     const diff = skillnad(m.tal)[i];
@@ -320,18 +306,39 @@ function manadsText(i) {
   return [MANADSANALYS[i] + ' Avvikelse mot budget:', ...tal];
 }
 
-function samladTabell(valjManad) {
+/* Analysen i ord (bättre, sämre), så att den gäller vilket tecken man än har valt. */
+function analysruta() {
+  const jamfor = (diff) => [
+    Math.abs(diff) + ' tkr ',
+    el('span', { class: rott(diff), text: diff < 0 ? 'sämre' : 'bättre' })
+  ];
+  return el('div', { class: 'analys' }, [
+    el('h3', { text: 'Analys av halvåret' }),
+    el('p', {}, [
+      'Resultatet blev ' + summa(RESULTAT.utfall) + ' tkr, ',
+      ...jamfor(summa(skillnad(RESULTAT))),
+      ' än budget. Intäkterna blev ',
+      ...jamfor(summa(skillnad(INTAKTER))),
+      ', kostnaderna ',
+      ...jamfor(summa(skillnad(KOSTNADER))),
+      '.'
+    ]),
+    el('p', { text: ANALYS })
+  ]);
+}
+
+function samladTabell() {
+  /* Månadens namn visar tolkningen vid hovring, fokus och tryck. */
   const manader = RESULTAT.manader.map((m, i) => {
-    const knapp = el('button', { type: 'button', 'data-manad': String(i), title: MANADSANALYS[i], text: m });
-    ['click', 'focus', 'mouseenter'].forEach((h) => knapp.addEventListener(h, () => valjManad(i)));
-    return el('th', {}, [knapp]);
+    const tips = 'tips' + (i + 1);
+    const knapp = el('button', { type: 'button', 'aria-describedby': tips, text: m });
+    knapp.addEventListener('click', () => knapp.focus());
+    return el('th', { class: i < 3 ? 'manad' : 'manad hoger' }, [
+      knapp,
+      el('span', { class: 'manadstips', role: 'tooltip', id: tips }, manadsText(i))
+    ]);
   });
   const huvud = el('tr', {}, [el('th', { text: 'Månad' }), ...manader, el('th', { text: 'Summa' })]);
-  const efterfragan = el('tbody', {}, [el('tr', { class: 'efterfragan' }, [
-    el('th', { scope: 'row', text: 'Efterfrågan' }),
-    ...EFTERFRAGAN.map((e) => el('td', { text: e })),
-    el('td', { class: 'summa' })
-  ])]);
   const rad = (namn, celler) => el('tr', {}, [el('th', { scope: 'row', text: namn }), ...celler]);
   const talrad = (namn, lista) => rad(namn, [...lista.map((v) => talcell(v)), talcell(summa(lista), 'summa')]);
   const grupper = matten().map((m) => {
@@ -349,7 +356,6 @@ function samladTabell(valjManad) {
   return el('table', { class: 'samlad' }, [
     el('caption', { id: 'Tabell1', text: 'Tabell 1. Intäkter, kostnader och resultat (tkr)' }),
     el('thead', {}, [huvud]),
-    efterfragan,
     ...grupper
   ]);
 }
@@ -428,9 +434,7 @@ function samlatDiagram() {
   return el('figure', {}, [
     el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Intäkter och kostnader, med resultatet under' }),
     bild,
-    el('p', { class: 'forkl', text: 'Streckad linje och ofylld stapel: budget. Grön linje och fylld stapel: utfall. ' +
-      'Blå yta: resultatet är bättre än budget, rosa: sämre. Kostnaderna visas som positiva belopp. ' +
-      'Talen i diagrammet är avvikelsen mot budget.' })
+    el('p', { class: 'forkl', text: 'Streckat = budget, heldraget = utfall. Blått = bättre, rosa = sämre. Kostnader som positiva belopp.' })
   ]);
 }
 

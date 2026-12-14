@@ -2,6 +2,8 @@
  * Allt innehåll i bildspelet. Kör node bygg_text.js efter en ändring.
  * UPPDATERING 2026-12-14: teckenval på bild 8, alla minusvärden i rött. Version 1.16.
  * UPPDATERING 2026-12-14: rött bara för sämre än budget, tolkning av månaderna, lärdom om BI-system. Version 1.17.
+ * UPPDATERING 2026-12-14: samlad analys på bild 8, efterfrågan visas vid hovring över månaden. Version 1.18.
+ * UPPDATERING 2026-12-14: utvecklad lärdom om gemensam standard på bild 9. Version 1.19.
  * UPPDATERING 2026-12-14: intäkter och kostnader på bild 8; ny bild om minustecknet. Version 1.15.
  * UPPDATERING 2026-12-14: IPO-modellen nämns på bild 2. Version 1.14.
  * UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
@@ -107,7 +109,6 @@ const RESULTAT = {
 };
 
 /* Bild 8: tolkningen av varje månad, samma som i bildspelet på modellsidan. */
-const EFTERFRAGAN = ['–', '–', 'Låg', 'Hög', 'Låg', 'Hög'];
 const MANADSANALYS = [
   'Januari: både intäkter och kostnader blev bättre än budget.',
   'Februari: både intäkter och kostnader blev sämre än budget.',
@@ -116,6 +117,11 @@ const MANADSANALYS = [
   'Maj, låg efterfrågan igen: lägre intäkter, men personalen anpassades i tid. Kostnaderna sjönk mer än intäkterna, så resultatet blev bättre än budget.',
   'Juni, hög efterfrågan: högre intäkter, men extra personal och övertid gjorde kostnaderna betydligt högre. Resultatet blev sämre trots högre intäkter.'
 ];
+
+/* Bild 8: analysen under tabellen och diagrammet. Första stycket räknas fram i script.js. */
+const ANALYS = 'Skillnaden ligger i hur bemanningen följde efterfrågan. Hög efterfrågan gav mer intäkter i både april och juni, ' +
+  'men i juni åt extrapersonal och övertid upp ökningen. Vid låg efterfrågan i mars räckte inte besparingen, ' +
+  'medan personalen i maj anpassades i tid.';
 
 /* Bild 8 och 9: två sätt att skriva avvikelsen. Valet är gemensamt för båda bilderna. */
 const TECKENVAL = [
@@ -275,7 +281,7 @@ const BILDER = [
     rubrik: 'Samma data, tabell och diagram',
     lead: 'Tabellen passar den som vill läsa av exakta värden, diagrammet den som vill se utvecklingen. ' +
       'Olika människor föredrar olika. Talen är påhittade.',
-    not: 'Kostnader har minustecken i tabellen. Rött betyder sämre än budget.',
+    not: 'Kostnader har minustecken i tabellen. Rött betyder sämre än budget. Håll över en månad för att läsa vad som hände.',
     lardom: 'Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är ' +
       'svårare att få fram diagram och grafer som passar mottagaren.'
   },
@@ -287,9 +293,10 @@ const BILDER = [
     manad: 3,
     not: 'Rött betyder sämre än budget, oavsett om tecknet är plus eller minus. En vanlig kostnad har minustecken men är svart. Talen är påhittade.',
     lank: { text: 'Fler mått och samma val, i bildspelet på modellsidan', href: MODELL + 'bildspel/#Ut' },
-    lardom: 'Lärdom: olika BI-system (beslutsstödsystem) hanterar minustecken och röda siffror olika. Ibland kan användaren själv byta logik. ' +
-      'Det är bra att alla kan anpassa visningen, men dåligt om organisationen då saknar en gemensam standard för hur resultatet visas. ' +
-      'Ta reda på vad minus betyder innan du läser rapporten.'
+    lardom: 'Lärdom: det blir svårt om organisationen inte har kommit överens om hur data ska omvandlas. Ska kostnader skrivas med ' +
+      'minustecken eller inte? Ska det som är sämre än budget rödmarkeras? Praxisen styr hur siffrorna visas och tolkas, och utan en fast ' +
+      'standard kan olika personer läsa samma rapport på olika sätt. Även BI-system (beslutsstödsystem) gör olika, och ibland kan ' +
+      'användaren själv byta logik. Det är bra att kunna anpassa visningen, men inte om den gemensamma standarden saknas.'
   },
   {
     id: 'mottagarna',
