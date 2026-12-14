@@ -5,6 +5,7 @@
  * Kör efter varje ändring i data.js eller versionsraden:  node bygg_text.js
  * Kontrollera utan att skriva:                             node bygg_text.js --kontroll
  *
+ * UPPDATERING 2026-12-14: raden "Om samma ämne". Version 1.26.
  * UPPDATERING 2026-12-14: projektlista. Version 1.24.
  * UPPDATERING 2026-12-14: sammanfattning och källbild. Version 1.23.
  * UPPDATERING 2026-12-14: analystexten, ingen efterfrågerad. Version 1.18.
@@ -137,7 +138,8 @@ const TEXT = {
     ...lista(b.projekt.map((p) => lank(p) + ' ' + rent(p.vad) + ' ' +
       p.bilder.map(([nr, id]) => '<a href="#' + id + '">bild ' + nr + '</a>').join(' '))),
     rubrik3('Övriga källor'),
-    ...lista(b.kallor.map((k) => rent(k.fore) + lank(k) + rent(k.efter) + ' <i>(' + rent(k.varfor) + ')</i>'))
+    ...lista(b.kallor.map((k) => rent(k.fore) + lank(k) + rent(k.efter) + ' <i>(' + rent(k.varfor) + ')</i>')),
+    '<p><b>Om samma ämne:</b> ' + b.vidare.map((v) => lank(v)).join(' · ') + '</p>'
   ]
 };
 

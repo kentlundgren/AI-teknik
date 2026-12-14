@@ -1,5 +1,7 @@
 /*
  * Allt innehåll i bildspelet. Kör node bygg_text.js efter en ändring.
+ * UPPDATERING 2026-12-14: bild 12 länkar sist till blogginlägget och LinkedIn-inlägget. Version 1.26.
+ * UPPDATERING 2026-12-14: bild 11 säger att ändarna blir viktigare när AI gör mer i mitten. Version 1.25.
  * UPPDATERING 2026-12-14: bild 12 listar alla projekt i bild 1–10 och källorna. Version 1.24.
  * UPPDATERING 2026-12-14: bild 11 sammanfattar, källorna på en egen bild 12. Version 1.23.
  * UPPDATERING 2026-12-14: teckenval på bild 8, alla minusvärden i rött. Version 1.16.
@@ -328,7 +330,8 @@ const BILDER = [
         'Olika mottagare föredrar olika former.'
       ] }
     ],
-    ai: 'Sedan 2023 hjälper generativ AI mig att sammanställa, tolka och presentera.'
+    ai: 'Sedan 2023 hjälper generativ AI mig att sammanställa, tolka och presentera. ' +
+      'Ju mer AI gör i mitten, desto viktigare blir ändarna: vad som går in, och om mottagaren förstår.'
   },
   {
     id: 'kallor',
@@ -359,6 +362,13 @@ const BILDER = [
         vad: 'En tidig version av vindkraftskalkylen, på min webbplats.', bilder: [[7, 'probono']] },
       { text: 'Vindkraftens ekonomi: vem får vad?', href: BAS + 'Vindkraft/vindkraftskalkyl/',
         vad: 'Öppna kalkyler för hur fem parter påverkas av en vindkraftspark.', bilder: [[7, 'probono']] }
+    ],
+    /* Mina egna texter om bildspelet. De är varken källor eller projekt i bilderna. */
+    vidare: [
+      { text: 'blogginlägget',
+        href: 'https://controllerutangranser.wordpress.com/2026/12/14/forsta-forst-rakna-sedan/' },
+      { text: 'inlägget på LinkedIn',
+        href: 'https://se.linkedin.com/posts/kentlundgren_indata-omvandling-utdata-activity-7538351390406938624-DCXc' }
     ],
     kallor: [
       {

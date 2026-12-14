@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.24, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.26, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -1896,4 +1896,8 @@ html:not(.js) .ver {
   margin-right: 8px;
   font-size: 0.85em;
   white-space: nowrap;
+}
+
+.vidare {
+  margin: 0.6rem 0 0;
 }

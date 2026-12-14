@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="IPO-maskinen: indata, omvandling och utdata">
+  <!-- Bakgrund: gul indata, blå omvandling, grön utdata -->
+  <rect width="1200" height="627" fill="#ffffff"/>
+  <rect x="20" y="96" width="370" height="440" rx="24" fill="#fff9c4"/>
+  <rect x="405" y="96" width="390" height="440" rx="24" fill="#e8f1fd"/>
+  <rect x="810" y="96" width="370" height="440" rx="24" fill="#e3f4e8"/>
+
+  <text x="600" y="62" font-size="42" font-weight="700" fill="#18395c" text-anchor="middle">Den stora IPO-maskinen</text>
+  <g font-size="22" font-weight="700" fill="#18395c" letter-spacing="1">
+    <text x="42" y="132">1 INDATA (input)</text>
+    <text x="427" y="132">2 OMVANDLING (process)</text>
+    <text x="832" y="132">3 UTDATA (output)</text>
+  </g>
+
+  <!-- Saker som ska in i tratten -->
+  <!-- vattendroppe -->
+  <path d="M95 165 C80 190 72 202 72 214 a23 23 0 0 0 46 0 C118 202 110 190 95 165 Z" fill="#5aa9e6" stroke="#18395c" stroke-width="3"/>
+  <!-- blixt, el -->
+  <path d="M188 158 L160 207 L180 207 L170 246 L207 190 L186 190 L201 158 Z" fill="#ffd23f" stroke="#18395c" stroke-width="3" stroke-linejoin="round"/>
+  <!-- kvitto -->
+  <g transform="rotate(12 275 195)">
+    <path d="M250 160 h52 v72 l-9 -7 -9 7 -8 -7 -9 7 -9 -7 -8 7 Z" fill="#ffffff" stroke="#18395c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M260 176 h32 M260 189 h32 M260 202 h20" stroke="#18395c" stroke-width="3"/>
+  </g>
+  <!-- en strumpa som inte hör dit -->
+  <g transform="rotate(-18 335 260)">
+    <path d="M322 232 h28 v34 c0 8 6 10 14 14 c14 8 6 26 -10 22 c-20 -5 -32 -16 -32 -30 Z" fill="#e5617a" stroke="#18395c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M323 242 h26 M323 252 h26" stroke="#ffffff" stroke-width="4"/>
+  </g>
+  <text x="388" y="312" font-size="19" fill="#18395c" text-anchor="end" font-style="italic">strumpan?!</text>
+  <text x="246" y="290" font-size="54" font-weight="700" fill="#18395c">?</text>
+
+  <!-- Person med förstoringsglas -->
+  <g stroke="#18395c" stroke-width="5" fill="none" stroke-linecap="round">
+    <circle cx="110" cy="350" r="34" fill="#f6c9a0"/>
+    <path d="M78 338 q10 -34 46 -22 q18 6 20 24" fill="#7a4b2a"/>
+    <path d="M110 385 v72 M110 457 l-28 55 M110 457 l28 55 M110 405 l-34 34 M110 405 l52 6"/>
+  </g>
+  <circle cx="124" cy="350" r="4" fill="#18395c"/>
+  <path d="M112 366 q11 7 22 0" stroke="#18395c" stroke-width="3" fill="none"/>
+  <circle cx="196" cy="394" r="34" fill="#ffffff" fill-opacity="0.75" stroke="#18395c" stroke-width="7"/>
+  <line x1="171" y1="418" x2="158" y2="413" stroke="#18395c" stroke-width="9" stroke-linecap="round"/>
+  <text x="196" y="402" font-size="23" font-weight="700" fill="#18395c" text-anchor="middle">42?</text>
+  <text x="180" y="490" font-size="19" fill="#18395c">"Vad betyder</text>
+  <text x="180" y="515" font-size="19" fill="#18395c">den här siffran?"</text>
+
+  <!-- Tratt och rör -->
+  <path d="M250 320 H430 L392 385 V430 H360 V385 Z" fill="#c8a24a" stroke="#18395c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M376 430 V455 H450" stroke="#18395c" stroke-width="24" fill="none"/>
+  <path d="M376 430 V455 H450" stroke="#c8a24a" stroke-width="14" fill="none"/>
+
+  <!-- Maskinen -->
+  <rect x="440" y="250" width="320" height="240" rx="28" fill="#4a7fb5" stroke="#18395c" stroke-width="6"/>
+  <!-- ånga -->
+  <rect x="690" y="208" width="34" height="44" fill="#18395c"/>
+  <g fill="#ffffff" stroke="#18395c" stroke-width="3">
+    <circle cx="712" cy="188" r="17"/>
+    <circle cx="738" cy="166" r="22"/>
+    <circle cx="772" cy="150" r="14"/>
+  </g>
+  <!-- AI-roboten som tittar upp -->
+  <line x1="545" y1="178" x2="545" y2="158" stroke="#18395c" stroke-width="5"/>
+  <circle cx="545" cy="153" r="9" fill="#e5617a" stroke="#18395c" stroke-width="3"/>
+  <rect x="492" y="178" width="106" height="76" rx="22" fill="#d9e2ec" stroke="#18395c" stroke-width="5"/>
+  <circle cx="524" cy="208" r="12" fill="#ffffff" stroke="#18395c" stroke-width="4"/>
+  <circle cx="566" cy="208" r="12" fill="#ffffff" stroke="#18395c" stroke-width="4"/>
+  <circle cx="527" cy="210" r="5" fill="#18395c"/>
+  <circle cx="569" cy="210" r="5" fill="#18395c"/>
+  <path d="M524 232 q21 14 42 0" stroke="#18395c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g fill="#d9e2ec" stroke="#18395c" stroke-width="4">
+    <circle cx="486" cy="252" r="13"/>
+    <circle cx="604" cy="252" r="13"/>
+  </g>
+  <!-- kugghjul -->
+  <g fill="none" stroke="#ffd23f">
+    <circle cx="512" cy="345" r="36" stroke-width="14" stroke-dasharray="14 14.3"/>
+    <circle cx="512" cy="345" r="26" stroke-width="10"/>
+  </g>
+  <g fill="none" stroke="#ffffff">
+    <circle cx="580" cy="394" r="26" stroke-width="12" stroke-dasharray="10 10.4"/>
+    <circle cx="580" cy="394" r="17" stroke-width="8"/>
+  </g>
+  <!-- spaken för tecknet -->
+  <rect x="628" y="290" width="112" height="120" rx="14" fill="#ffffff" stroke="#18395c" stroke-width="4"/>
+  <text x="684" y="314" font-size="17" font-weight="700" fill="#18395c" text-anchor="middle">minus =</text>
+  <text x="684" y="398" font-size="15" fill="#18395c" text-anchor="middle">sämre? bättre?</text>
+  <line x1="684" y1="372" x2="708" y2="330" stroke="#18395c" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="710" cy="327" r="11" fill="#e5617a" stroke="#18395c" stroke-width="3"/>
+  <circle cx="684" cy="372" r="9" fill="#18395c"/>
+  <text x="600" y="466" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">bzzz · klonk · pling!</text>
+
+  <!-- Utgång -->
+  <path d="M760 455 H1000" stroke="#18395c" stroke-width="24" fill="none"/>
+  <path d="M760 455 H1000" stroke="#6fbf85" stroke-width="14" fill="none"/>
+
+  <!-- tabell -->
+  <g transform="rotate(-6 882 205)">
+    <rect x="835" y="162" width="100" height="84" rx="8" fill="#ffffff" stroke="#18395c" stroke-width="4"/>
+    <path d="M835 186 h100 M835 206 h100 M835 226 h100 M869 162 v84 M902 162 v84" stroke="#18395c" stroke-width="2"/>
+  </g>
+  <!-- diagram -->
+  <g transform="rotate(5 1000 220)">
+    <rect x="950" y="175" width="106" height="90" rx="8" fill="#ffffff" stroke="#18395c" stroke-width="4"/>
+    <g fill="#4a7fb5">
+      <rect x="964" y="224" width="16" height="30"/>
+      <rect x="987" y="208" width="16" height="46"/>
+      <rect x="1010" y="236" width="16" height="18"/>
+    </g>
+    <rect x="1033" y="194" width="14" height="60" fill="#6fbf85"/>
+  </g>
+  <!-- text i klartext -->
+  <path d="M846 280 h132 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-70 l-24 22 4 -22 h-42 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14 Z" fill="#ffffff" stroke="#18395c" stroke-width="4" stroke-linejoin="round"/>
+  <text x="912" y="311" font-size="18" fill="#18395c" text-anchor="middle">"April gick</text>
+  <text x="912" y="336" font-size="18" fill="#18395c" text-anchor="middle">bättre!"</text>
+
+  <!-- Mottagaren som förstår -->
+  <g stroke="#18395c" stroke-width="5" fill="none" stroke-linecap="round">
+    <circle cx="1085" cy="358" r="34" fill="#c98e62"/>
+    <path d="M1051 354 q2 -40 38 -38 q34 2 32 40" fill="#2f2a2a"/>
+    <path d="M1085 393 v68 M1085 461 l-24 51 M1085 461 l24 51 M1085 412 l-44 -14 M1085 412 l38 -34"/>
+  </g>
+  <circle cx="1072" cy="358" r="4" fill="#18395c"/>
+  <circle cx="1096" cy="358" r="4" fill="#18395c"/>
+  <path d="M1070 372 q14 14 28 0" stroke="#18395c" stroke-width="3" fill="none"/>
+  <!-- glödlampa -->
+  <circle cx="1124" cy="265" r="26" fill="#ffd23f" stroke="#18395c" stroke-width="4"/>
+  <rect x="1113" y="290" width="22" height="16" fill="#18395c"/>
+  <path d="M1124 225 v-18 M1158 243 l15 -12 M1090 243 l-15 -12" stroke="#18395c" stroke-width="4" stroke-linecap="round"/>
+  <text x="920" y="515" font-size="30" font-weight="700" fill="#18395c" text-anchor="middle">Aha!</text>
+
+  <text x="600" y="580" font-size="27" font-weight="600" fill="#18395c" text-anchor="middle">Ju mer AI gör i mitten, desto viktigare blir ändarna.</text>
+  <text x="1180" y="614" font-size="15" fill="#5b6b7b" text-anchor="end">Kent Lundgren</text>
+</svg>

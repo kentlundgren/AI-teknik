@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.24 · 2026-12-14
+Version 1.26 · 2026-12-14
 
 ## Vad och för vem
 
@@ -45,6 +45,8 @@ Bildspel med tolv bilder, bläddras för hand (pilar, tangenter, svep). Ingen au
 - Bild 10 visar samma data som bild 8 (tabellen, diagrammet och analysen), så att skillnaden mellan mottagarna handlar om form och inte om innehåll. Tabellen heter Tabell 2 och diagrammet Diagram 3, med samma ankare som förut.
 - Bild 10 har alltid "Minus = sämre än budget", oavsett vad som valts på bild 8 och 9, och skriver ut det. Det är den logik jag finner mest naturlig.
 - Bild 11 är en sammanfattning i samma tre steg och färger som bild 2, med slutfrågan. Den hänvisar inte vidare till andra sidor, så att bildspelet står för sig självt. Källorna står på en egen bild 12 (`#kallor`).
+- AI-raden på bild 11 säger att ändarna blir viktigare när AI gör mer i mitten: vad som går in, och om mottagaren förstår.
+- Bild 12 slutar med raden "Om samma ämne": blogginlägget och mitt inlägg på LinkedIn. De står skilda från källorna och projekten.
 - Bild 9 har lärdomen att organisationen behöver en fast standard för hur data omvandlas (minustecken för kostnader, rödmarkering), annars tolkas samma rapport olika. BI-system gör olika, och ett eget val av logik kan kosta den gemensamma standarden.
 - Bild 2 byggs ut i två steg i stället för att få en egen bild: först tre rutor, sedan exemplen ur [modellsidans Diagram 1](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Diagram1) som länkar. Översättningstabellen och Generativ AI finns inte som bilder här och länkar ut.
 - AI får en rad på bild 2, med Nr1 som huvudlänk och Nr2 som mindre länk.
