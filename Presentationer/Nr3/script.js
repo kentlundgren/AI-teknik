@@ -1,0 +1,315 @@
+/*
+ * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: ny fil. Version 1.0.
+ */
+
+'use strict';
+
+// ---------------------------------------------------------------------------
+// Byggstenar
+// ---------------------------------------------------------------------------
+
+/** Skapar ett element. Text sätts med textContent, så ingen HTML tolkas. */
+function el(tagg, attribut, barn) {
+  const e = document.createElement(tagg);
+  Object.entries(attribut || {}).forEach(([nyckel, varde]) => {
+    if (nyckel === 'text') e.textContent = varde;
+    else e.setAttribute(nyckel, varde);
+  });
+  (barn || []).forEach((b) => e.append(b));
+  return e;
+}
+
+function lank(text, href, klass) {
+  const a = el('a', { href: href, target: '_blank', rel: 'noopener', text: text });
+  if (klass) a.className = klass;
+  return a;
+}
+
+/** Text där systemnamn och förkortningar får en förklaring. */
+function medOrd(text) {
+  const monster = new RegExp('(' + Object.keys(ORD).join('|') + ')', 'g');
+  return text.split(monster).map((del) => (
+    ORD[del] ? el('span', { class: 'term', tabindex: '0', 'data-tip': ORD[del], text: del }) : del
+  ));
+}
+
+/** Tal med tecken, till exempel +28 eller −15. */
+function medTecken(v) {
+  if (v > 0) return '+' + v;
+  return v < 0 ? '−' + Math.abs(v) : '0';
+}
+
+// ---------------------------------------------------------------------------
+// En byggare per slags bild
+// ---------------------------------------------------------------------------
+
+const BYGGARE = {
+  titel: (b) => [el('p', { class: 'lead', text: b.lead })],
+
+  modell: (b) => {
+    const rad = el('div', { class: 'modell' });
+    b.zoner.forEach((z, i) => {
+      rad.append(el('div', { class: 'zon ' + z.klass }, [
+        el('p', { class: 'etikett', text: z.etikett }),
+        el('h3', { text: z.rubrik }),
+        el('p', { text: z.text })
+      ]));
+      if (i < b.zoner.length - 1) rad.append(el('div', { class: 'pil', 'aria-hidden': 'true' }));
+    });
+    return [
+      rad,
+      el('div', { class: 'airad' }, [
+        el('p', { text: b.ai }),
+        lank(b.huvudlank.text, b.huvudlank.href, 'knapp'),
+        lank(b.bilank.text, b.bilank.href, 'liten')
+      ]),
+      el('p', { class: 'kalla' }, [b.kalla.fore, lank(b.kalla.text, b.kalla.href), b.kalla.efter])
+    ];
+  },
+
+  berattelse: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    el('ol', { class: 'stegrad' }, b.steg.map((s) => el('li', { class: 'steg', text: s }))),
+    el('p', { class: 'lardom', text: b.lardom })
+  ],
+
+  kedjor: (b) => {
+    const rader = KEDJOR.map((k) => el('div', { class: 'kedjarad' }, [
+      el('span', { class: 'kedjaorg' }, medOrd(k.org)),
+      ...[['in', 'Indata', k.indata], ['mitten', 'Omvandling', k.omvandling], ['ut', 'Rapporter', k.rapporter]]
+        .map(([klass, etikett, text]) => el('span', { class: 'chip ' + klass }, [
+          el('small', { text: etikett }),
+          el('span', {}, medOrd(text))
+        ]))
+    ]));
+    return [el('p', { class: 'lead', text: b.lead }), el('div', { class: 'kedjor' }, rader)];
+  },
+
+  ansvar: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    el('div', { class: 'kortrad' }, KEDJOR.map((k) => el('div', { class: 'kort' }, [
+      el('h3', {}, medOrd(k.system)),
+      el('p', { class: 'kortorg' }, medOrd(k.org)),
+      el('p', {}, medOrd(k.ansvar))
+    ])))
+  ],
+
+  former: (b) => {
+    const r = RESULTAT;
+    const avvikelser = r.utfall.map((u, i) => u - r.budget[i]);
+    const summa = (lista) => lista.reduce((a, v) => a + v, 0);
+    const totalt = summa(r.utfall) - summa(r.budget);
+    const samre = avvikelser.filter((a) => a < 0).length;
+    const mening = 'Halvåret slutar på ' + summa(r.utfall) + ' tkr mot budget ' + summa(r.budget) +
+      ' tkr (' + medTecken(totalt) + '). Bakom siffran ligger ' + samre + ' månader som var sämre än budget.';
+    return [
+      el('p', { class: 'lead', text: b.lead }),
+      el('p', { class: 'textform' }, [el('b', { text: 'Som text: ' }), mening]),
+      el('div', { class: 'bada' }, [resultatTabell(avvikelser), resultatKurva()]),
+      el('p', { class: 'not', text: b.not })
+    ];
+  },
+
+  trappa: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    el('ol', { class: 'trappa' }, MOTTAGARE.map((m) => el('li', {}, [
+      el('b', { text: m.vem }),
+      el('span', { text: m.behov })
+    ])))
+  ],
+
+  avslutning: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    el('p', { class: 'lankrad' }, b.lankar.map((l) => lank(l.text, l.href, 'knapp'))),
+    el('h3', { class: 'kallrubrik', text: 'Källor' }),
+    el('ul', { class: 'kallista' }, b.kallor.map((k) => el('li', {}, [
+      k.fore, lank(k.text, k.href), k.efter + ' ', el('i', { text: '(' + k.varfor + ')' })
+    ]))),
+    el('p', { class: 'not', text: 'Uppgifterna är inte kvalitetssäkrade. Kontrollera mot källan.' })
+  ]
+};
+
+// ---------------------------------------------------------------------------
+// Tabell och kurva för bild 7
+// ---------------------------------------------------------------------------
+
+function resultatTabell(avvikelser) {
+  const r = RESULTAT;
+  const huvud = el('tr', {}, ['Månad', 'Budget', 'Utfall', 'Avvikelse'].map((t) => el('th', { text: t })));
+  const rader = r.manader.map((m, i) => el('tr', {}, [
+    el('th', { scope: 'row', text: m }),
+    el('td', { text: String(r.budget[i]) }),
+    el('td', { text: String(r.utfall[i]) }),
+    el('td', { class: avvikelser[i] < 0 ? 'minus' : '', text: medTecken(avvikelser[i]) })
+  ]));
+  return el('table', {}, [
+    el('caption', { id: 'Tabell1', text: 'Tabell 1. Som tabell: exakta värden' }),
+    el('thead', {}, [huvud]),
+    el('tbody', {}, rader)
+  ]);
+}
+
+function svg(tagg, attribut, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tagg);
+  Object.entries(attribut).forEach(([nyckel, varde]) => e.setAttribute(nyckel, varde));
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function resultatKurva() {
+  const r = RESULTAT;
+  const x = (i) => 40 + i * 62;
+  const y = (v) => 190 - v * 2.2;
+  const bild = svg('svg', {
+    viewBox: '0 0 390 220',
+    role: 'img',
+    'aria-label': 'Kurva över budget och utfall per månad, januari till juni. Värdena står i Tabell 1.'
+  });
+  [0, 20, 40, 60].forEach((v) => {
+    bild.append(svg('line', { x1: 30, x2: 372, y1: y(v), y2: y(v), class: 'rutnat' }));
+    bild.append(svg('text', { x: 24, y: y(v) + 4, class: 'axel', 'text-anchor': 'end' }, v));
+  });
+  ['budget', 'utfall'].forEach((serie) => {
+    bild.append(svg('polyline', { points: r[serie].map((v, i) => x(i) + ',' + y(v)).join(' '), class: serie }));
+  });
+  r.manader.forEach((m, i) => {
+    bild.append(svg('circle', { cx: x(i), cy: y(r.utfall[i]), r: 4, class: 'punkt' }));
+    bild.append(svg('text', { x: x(i), y: 212, class: 'axel', 'text-anchor': 'middle' }, m));
+  });
+  return el('figure', {}, [
+    el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Som kurva: utvecklingen' }),
+    bild,
+    el('p', { class: 'forkl', text: 'Heldragen linje: utfall. Streckad linje: budget.' })
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+// Bygg alla bilder
+// ---------------------------------------------------------------------------
+
+function byggBilder() {
+  const yta = document.getElementById('bilder');
+  BILDER.forEach((b) => {
+    const titel = el(b.typ === 'titel' ? 'h1' : 'h2', { class: 'harankare' }, [
+      b.rubrik,
+      el('a', { class: 'ankarlank', href: '#' + b.id, 'aria-label': 'Direktlänk till bilden', text: '#' })
+    ]);
+    titel.addEventListener('click', (e) => {
+      e.preventDefault();
+      kopieraAdress(location.href.split('#')[0] + '#' + b.id);
+    });
+    yta.append(el('section', { class: 'bild typ-' + b.typ, id: b.id, 'aria-label': b.rubrik }, [titel, ...BYGGARE[b.typ](b)]));
+  });
+}
+
+function kopieraAdress(adress) {
+  history.replaceState(null, '', '#' + adress.split('#')[1]);
+  const visa = (text) => {
+    let ruta = document.getElementById('meddelande');
+    if (!ruta) {
+      ruta = el('div', { id: 'meddelande', role: 'status' });
+      document.body.append(ruta);
+    }
+    ruta.textContent = text;
+    ruta.classList.add('visas');
+    clearTimeout(visa.timer);
+    visa.timer = setTimeout(() => ruta.classList.remove('visas'), 3000);
+  };
+  if (!navigator.clipboard) {
+    visa('Direktlänken står i adressfältet.');
+    return;
+  }
+  navigator.clipboard.writeText(adress).then(
+    () => visa('Direktlänk kopierad: ' + adress),
+    () => visa('Direktlänken står i adressfältet.')
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Bläddring
+// ---------------------------------------------------------------------------
+
+let nu = 0;
+
+function visa(i, skrivAdress) {
+  nu = Math.max(0, Math.min(BILDER.length - 1, i));
+  document.querySelectorAll('.bild').forEach((s, n) => {
+    s.classList.toggle('visas', n === nu);
+    if (n === nu) s.scrollTop = 0;
+  });
+  document.getElementById('raknare').textContent = (nu + 1) + ' av ' + BILDER.length;
+  document.getElementById('bak').disabled = nu === 0;
+  document.getElementById('fram').disabled = nu === BILDER.length - 1;
+  if (skrivAdress) history.replaceState(null, '', '#' + BILDER[nu].id);
+}
+
+function visaAdressen() {
+  const id = location.hash.slice(1);
+  let i = BILDER.findIndex((b) => b.id === id);
+  if (i < 0) {
+    // Ankare inne i en bild, till exempel en tabell.
+    const mal = id && document.getElementById(id);
+    i = mal ? BILDER.findIndex((b) => b.id === mal.closest('.bild').id) : 0;
+  }
+  visa(i, false);
+}
+
+function modalOppen() {
+  return document.getElementById('techModal').classList.contains('show');
+}
+
+function startaBladdring() {
+  document.getElementById('bak').addEventListener('click', () => visa(nu - 1, true));
+  document.getElementById('fram').addEventListener('click', () => visa(nu + 1, true));
+  document.getElementById('helskarm').addEventListener('click', () => (
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
+  window.addEventListener('hashchange', visaAdressen);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || modalOppen()) return;
+    const mellanslag = e.key === ' ' && e.target.tagName !== 'BUTTON';
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || mellanslag) {
+      e.preventDefault();
+      visa(nu + 1, true);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      visa(nu - 1, true);
+    } else if (e.key === 'f' || e.key === 'F') {
+      document.getElementById('helskarm').click();
+    } else if (/^[1-9]$/.test(e.key)) {
+      visa(Number(e.key) - 1, true);
+    }
+  });
+
+  // Svep åt vänster och höger.
+  let start = null;
+  document.addEventListener('touchstart', (e) => {
+    start = e.touches.length === 1 && !modalOppen()
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }
+      : null;
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    const snabbt = Date.now() - start.t < 800;
+    start = null;
+    if (snabbt && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) visa(nu + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+}
+
+function startaModal() {
+  const ruta = document.getElementById('techModal');
+  const stang = () => ruta.classList.remove('show');
+  document.getElementById('techBtn').addEventListener('click', () => ruta.classList.add('show'));
+  document.getElementById('techClose').addEventListener('click', stang);
+  ruta.addEventListener('click', (e) => { if (e.target === ruta) stang(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') stang(); });
+}
+
+byggBilder();
+startaBladdring();
+startaModal();
+visaAdressen();

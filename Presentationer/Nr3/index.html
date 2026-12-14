@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  Förstå först, räkna sedan. Bildspel om hur jag hanterar data.
+  UPPDATERING 2026-12-14: ny sida. Version 1.0.
+-->
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Förstå först, räkna sedan – Kent Lundgren</title>
+  <meta name="description" content="Hur jag hanterar data: input, omvandling och output, från indata till rapport.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="smulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="https://kentlundgren.github.io/AI-teknik/Presentationer/">Presentationer</a></li>
+      <li aria-current="page">Förstå först, räkna sedan</li>
+    </ol>
+  </nav>
+
+  <main id="bilder">
+    <noscript><p class="utanskript">Bildspelet behöver JavaScript.</p></noscript>
+  </main>
+
+  <div class="styr">
+    <button type="button" id="bak" aria-label="Föregående bild">◀</button>
+    <span id="raknare" aria-live="polite"></span>
+    <button type="button" id="fram" aria-label="Nästa bild">▶</button>
+    <button type="button" id="helskarm">Helskärm</button>
+  </div>
+
+  <p class="ver">Kent Lundgren · Version 1.0 · 2026-12-14</p>
+
+  <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Presentationer/Nr3" target="_blank" rel="noopener">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="techModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalRubrik">
+      <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
+      <h2 id="modalRubrik">Hur den här sidan är byggd</h2>
+
+      <h3>Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Motor och innehåll för sig</h4>
+          <p>Texter och tal ligger i <code>data.js</code>. <code>script.js</code> bygger bilderna av dem. Inga bibliotek och inget byggsteg.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Ett underlag, tre former</h4>
+          <p>Meningen, tabellen och kurvan på bild 7 räknas ur samma två talserier, så att de inte kan säga olika saker.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Bläddra</h4>
+          <p>Knappar, piltangenter, mellanslag, siffertangenter och svep. <code>#</code> i adressen öppnar en viss bild, och ett klick på en rubrik kopierar länken.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Ingenting sparas</h4>
+          <p>Sidan skickar inga uppgifter någonstans.</p>
+        </div>
+      </div>
+
+      <h3>Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Frågor före bygget</h4>
+          <p>Läsare, budskap, form och bilder bestämdes en fråga i taget, innan någon kod skrevs.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Skriftligt först</h4>
+          <p>Besluten står i <a href="https://github.com/kentlundgren/AI-teknik/blob/main/Presentationer/Nr3/PRD_presentation_hantera_data.md" target="_blank" rel="noopener">sidans PRD</a> (kravdokument).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

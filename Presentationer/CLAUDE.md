@@ -144,8 +144,10 @@ rubriken "Underhållsregler".
   testet (ChatGPT, variant B, 2026-11-01) är rapporterat i
   `11/RESULTAT_test1_ChatGPT_variant_B_261101.md`. Se `11/PRD_presentation_tenta_endimensionell_analys.md`
   och `11/META_svara_pa_tentauppgifter.md`.
-- **`Nr3`** — tom mapp lokalt (ingen fil, inget på GitHub, 2026-10-22).
-  Innehåll och syfte är inte bestämda.
+- **`Nr3` — "Förstå först, räkna sedan"** — bildspel i nio bilder om hur jag
+  hanterar data (input, omvandling, output), för nyfikna läsare. Bläddras för
+  hand. Länkar medvetet till `Nr2`. Sidfoten har versionsnummer och datum.
+  Byggd 2026-12-14. Se `Nr3/PRD_presentation_hantera_data.md`.
 - **Öppen fråga (2026-10-22): egen mapp `Undersokningar/`?** Vi har funderat på
   en toppmapp för undersökningar som `10`, men väntar. Påminn Kent när en
   *andra* undersökning påbörjas, och ta då beslutet tillsammans med PRD

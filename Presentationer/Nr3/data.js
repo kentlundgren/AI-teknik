@@ -1,0 +1,172 @@
+/*
+ * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: ny fil. Version 1.0.
+ */
+
+'use strict';
+
+const BAS = 'https://kentlundgren.github.io/';
+const MODELL = BAS + 'Ovrigt/Test/sjofart/modell/';
+
+/* Förklaringar som visas vid hovring, fokus och tryck. */
+const ORD = {
+  SCA: 'Det producerande företaget i den första kedjan.',
+  SiS: 'Statens institutionsstyrelse, en statlig myndighet.',
+  Jeeves: 'Affärssystem (ERP) med produktionsdata.',
+  Agresso: 'Ekonomisystem.',
+  Excel: 'Kalkylprogram.',
+  QlikView: 'BI-verktyg (business intelligence): samlar data och visar den i tabeller och diagram.',
+  UB4: 'Systemet där ekonomidatan fanns.',
+  Planacy: 'Systemet där ekonomidatan omvandlades.',
+  Stratsys: 'System för rapporter och uppföljning.',
+  Raindance: 'Systemet där ekonomidatan fanns.',
+  Hypergene: 'Beslutsstödssystem för budget, prognos och uppföljning.',
+  Word: 'Ordbehandlingsprogram.'
+};
+
+const KEDJOR = [
+  {
+    org: 'Producerande företag: SCA',
+    indata: 'Jeeves',
+    omvandling: 'Agresso',
+    rapporter: 'Excel',
+    system: 'Jeeves',
+    ansvar: 'Jag var med i en utvecklingsgrupp för Jeeves.'
+  },
+  {
+    org: 'Statlig myndighet: SiS',
+    indata: 'Agresso',
+    omvandling: 'QlikView',
+    rapporter: 'Excel och QlikView',
+    system: 'QlikView',
+    ansvar: 'Jag införde QlikView vid SiS institutioner i södra Sverige och utbildade enhets- och avdelningschefer.'
+  },
+  {
+    org: 'Landskrona stad',
+    indata: 'UB4',
+    omvandling: 'Planacy',
+    rapporter: 'Stratsys',
+    system: 'Planacy',
+    ansvar: 'Jag var med och införde Planacy och utbildade enhets- och avdelningschefer.'
+  },
+  {
+    org: 'Simrishamns kommun',
+    indata: 'Raindance',
+    omvandling: 'Hypergene',
+    rapporter: 'Word',
+    system: 'Hypergene',
+    ansvar: 'Jag gjorde alla enhetschefer mer förtrogna med Hypergene, inför prognoser och budget.'
+  }
+];
+
+/* Påhittade tal i tkr, resultat per månad. */
+const RESULTAT = {
+  manader: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun'],
+  budget: [40, 40, 40, 40, 40, 40],
+  utfall: [68, 25, 25, 55, 45, 20]
+};
+
+const MOTTAGARE = [
+  { vem: 'Enhetschefen', behov: 'Den egna enhetens poster och vad som går att påverka.' },
+  { vem: 'Ledningsgruppen', behov: 'Enheterna bredvid varandra och det som behöver samordnas.' },
+  { vem: 'Ledningen', behov: 'Helheten och prognosen för året.' },
+  { vem: 'Politisk nämnd', behov: 'Utfallet mot beslutad budget, förklarat i klartext.' }
+];
+
+const BILDER = [
+  {
+    id: 'titel',
+    typ: 'titel',
+    rubrik: 'Förstå först, räkna sedan',
+    lead: 'Så har jag hanterat data som ekonom och controller: från indata, via omvandling, till rapporter för chefer, ledning och nämnd.'
+  },
+  {
+    id: 'modellen',
+    typ: 'modell',
+    rubrik: 'Input, omvandling, output',
+    zoner: [
+      { klass: 'in', etikett: '1 Input', rubrik: 'Jag förstår och validerar', text: 'Först tar jag reda på vad siffran betyder.' },
+      { klass: 'mitten', etikett: '2 Omvandling', rubrik: 'Jag jobbar verksamhetsnära', text: 'Här behandlas data, och här ser jag var rutiner, system och kunskap behöver utvecklas.' },
+      { klass: 'ut', etikett: '3 Output', rubrik: 'Jag anpassar till mottagaren', text: 'Samma data kan visas på många sätt.' }
+    ],
+    ai: 'På senare tid tar jag också hjälp av AI-agenter i omvandlingen.',
+    huvudlank: { text: 'Se hur: AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
+    bilank: { text: 'Mer i Provbänken (Nr2)', href: BAS + 'AI-teknik/Presentationer/Nr2/' },
+    kalla: { fore: 'Modellen: ', text: 'Wikipedia (u.å.)', href: 'https://en.wikipedia.org/wiki/IPO_model', efter: ', IPO model.' }
+  },
+  {
+    id: 'nychef',
+    typ: 'berattelse',
+    rubrik: 'En ny chef',
+    lead: 'Chefen var ny och osäker på uppdraget, på intäkterna och på kostnaderna, och en del av kostnaderna låg på fel ställe.',
+    steg: [
+      'Jag undersökte själv allt underlag och alla bakomliggande fakta, för att förstå chefens och avdelningens verklighet.',
+      'Jag gjorde en sammanställning.',
+      'När jag var redo satte jag mig ner med chefen och gick igenom den tillsammans.'
+    ],
+    lardom: 'Det är bra att ibland gå igenom redovisningen mer i detalj. En ny chef kan behöva extra stöd av en ekonom och verksamhetsutvecklare.'
+  },
+  {
+    id: 'utomhusbad',
+    typ: 'berattelse',
+    rubrik: 'Ett utomhusbad med läckage',
+    lead: 'Ett utomhusbad fick ett läckage och vattenkostnaderna hade ökat.',
+    steg: [
+      'Jag kontaktade vattenverket och fick vattenåtgången under ungefär två år, för att se vad som var normalt.',
+      'Jag räknade på vad läckaget kostade i vatten, energi och kemikalier. Det blev flera hundra tusen kronor extra.',
+      'Sedan satte jag mig ner med den ansvarige, som fick ett konkret underlag att ta vidare i organisationen.'
+    ],
+    lardom: 'Först när jag visste vad som var normalt gick det att säga vad läckaget kostade.'
+  },
+  {
+    id: 'kedjan',
+    typ: 'kedjor',
+    rubrik: 'Hela kedjan, i fyra organisationer',
+    lead: 'Samma tre steg har sett olika ut, med olika IT-system.'
+  },
+  {
+    id: 'ansvaret',
+    typ: 'ansvar',
+    rubrik: 'Mitt extra ansvar i kedjorna',
+    lead: 'Ett system ger nytta först när de som ska använda det förstår det.'
+  },
+  {
+    id: 'formerna',
+    typ: 'former',
+    rubrik: 'Samma data, olika former',
+    lead: 'Resultat per månad i tkr. Talen är påhittade.',
+    not: 'Avvikelse = utfall − budget. Minus, i rött, betyder sämre än budget.'
+  },
+  {
+    id: 'mottagarna',
+    typ: 'trappa',
+    rubrik: 'Rätt form för rätt mottagare',
+    lead: 'Ju högre upp i trappan, desto mer helhet och desto färre detaljer.'
+  },
+  {
+    id: 'avslutning',
+    typ: 'avslutning',
+    rubrik: 'Förstå först, räkna sedan',
+    lead: 'Vilken siffra i din verksamhet skulle behöva förstås bättre innan någon räknar vidare på den?',
+    lankar: [
+      { text: 'Hela modellen, med exempel', href: MODELL },
+      { text: 'IT-systemen, i en visning i fast ordning', href: MODELL + 'tur/' }
+    ],
+    kallor: [
+      {
+        fore: 'Lundgren, K. (2026) ',
+        text: 'Så hanterar jag data: in, omvandla, ut',
+        href: MODELL,
+        efter: ' (hämtad 2026-12-14).',
+        varfor: 'Berättelserna och kedjorna kommer härifrån.'
+      },
+      {
+        fore: 'Wikipedia (u.å.) ',
+        text: 'IPO model',
+        href: 'https://en.wikipedia.org/wiki/IPO_model',
+        efter: ' (hämtad 2026-12-14).',
+        varfor: 'Förklarar modellen med input, bearbetning och output.'
+      }
+    ]
+  }
+];

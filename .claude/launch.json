@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "AI_anvandning/NF"],
       "port": 8765
+    },
+    {
+      "name": "nr3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8793", "--directory", "C:/Users/kentl/OneDrive/AI/AI-teknik/Presentationer/Nr3"],
+      "port": 8793
     }
   ]
 }

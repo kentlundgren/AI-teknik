@@ -5,14 +5,15 @@
 
 Samlingsmapp för Kents HTML/CSS/JS-sidor om generativ AI. Det finns tre sorter, och mappnumret säger inte vilken sort det är.
 
-## Presentationer av hur jag arbetar med generativ AI
+## Presentationer av hur jag arbetar
 
-Självspelande eller guidade, datadrivna sidor där `Nr` är generationen av presentationen. Sidhuvudet anger "version NrX per den [datum]".
+Självspelande, guidade eller manuellt bläddrade, datadrivna sidor där `Nr` är generationen av presentationen. Sidhuvudet anger "version NrX per den [datum]".
 
 | Mapp | Vad | Live |
 |---|---|---|
 | [Nr1](Nr1/) | AI-projekt, en resa 2023–2026: personlig, kronologisk visning | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr1/) |
 | [Nr2](Nr2/) | Provbänken: vad jag kan göra med AI i ekonomi- och controllerarbete, byggd för arbetsgivare och konsultkunder | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr2/) |
+| [Nr3](Nr3/) | Förstå först, räkna sedan: hur jag hanterar data, från indata till rapport, i nio bilder | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/) |
 
 ## Undersökningar
 
@@ -32,7 +33,6 @@ Sidor där läsaren leds steg för steg till att själv lösa något. De har ing
 
 ## Övrigt
 
-- `Nr3` är en tom mapp lokalt (ingen fil, inget på GitHub). Syftet är inte bestämt.
 - Arbetsregler för mappen (versionsdatum, Kents röst, git, README, PRD, startsida och hörnlänkar) finns i [CLAUDE.md](CLAUDE.md).
 - Varje undermapp har egen README och PRD.
 
