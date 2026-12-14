@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.21, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.22, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -1835,4 +1835,13 @@ html:not(.js) .ver {
     font-size: 0.75rem;
     letter-spacing: 0;
   }
+}
+
+/* Bild 10: vilken teckenlogik som gäller. */
+.formyta .logik {
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  background: var(--bla-ljus);
+  border-radius: 8px;
+  font-size: 0.9rem;
 }

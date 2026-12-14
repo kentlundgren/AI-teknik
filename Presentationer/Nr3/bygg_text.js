@@ -116,6 +116,7 @@ const TEXT = {
   ],
 
   nat: () => [
+    stycke('På den bilden gäller Minus = sämre än budget.'),
     stycke('Tre steg: 1 Indata (data), 2 Omvandling (tabeller, diagram, text), 3 Utdata (mottagarna).'),
     rubrik3('Former'),
     ...lista(FORMER.map((f) => rent(f.namn + ': ' + f.ger))),
