@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.20 · 2026-12-14
+Version 1.21 · 2026-12-14
 
 ## Vad och för vem
 
@@ -41,6 +41,7 @@ Bildspel med elva bilder, bläddras för hand (pilar, tangenter, svep). Ingen au
 - Bild 8 samlar utdata i text i en ruta, "Analys av halvåret". Tolkningen av varje månad visas bara vid hovring, fokus eller tryck på månadens namn.
 - Bild 2 har ett AI-band under omvandling och utdata ("sedan 2023", sammanställa, tolka, presentera) med länkar till Nr1 och Nr2.
 - Bild 10 visar samma tre steg: data (gul), tabeller, diagram och text som omvandling (blå) och mottagarna som utdata (grön).
+- Bild 10 visar samma data som bild 8 (tabellen, diagrammet och analysen), så att skillnaden mellan mottagarna handlar om form och inte om innehåll. Tabellen heter Tabell 2 och diagrammet Diagram 3, med samma ankare som förut.
 - Bild 9 har lärdomen att organisationen behöver en fast standard för hur data omvandlas (minustecken för kostnader, rödmarkering), annars tolkas samma rapport olika. BI-system gör olika, och ett eget val av logik kan kosta den gemensamma standarden.
 - Bild 2 byggs ut i två steg i stället för att få en egen bild: först tre rutor, sedan exemplen ur [modellsidans Diagram 1](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Diagram1) som länkar. Översättningstabellen och Generativ AI finns inte som bilder här och länkar ut.
 - AI får en rad på bild 2, med Nr1 som huvudlänk och Nr2 som mindre länk.

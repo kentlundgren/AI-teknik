@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.20, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.21, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -1040,18 +1040,6 @@ button.natnod {
   display: block;
 }
 
-/* Kurvan har förklaringen bredvid sig, så att den får plats på höjden. */
-.formvy.visas[data-form="1"] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0 20px;
-}
-
-.vyrubrik {
-  width: 100%;
-}
-
 .formvy table {
   margin: 0;
 }
@@ -1765,5 +1753,86 @@ html:not(.js) .ver {
   .nat {
     height: 28vh;
     margin: 0.5vh 0;
+  }
+}
+
+/* Bild 10 visar samma tabell och diagram som bild 8. */
+.formvy svg.samlat {
+  width: 100%;
+  height: auto;
+  max-height: 52vh;
+}
+
+.formvy svg.samlat .axel {
+  font-size: 11px;
+}
+
+.formvy figure {
+  margin: 0;
+}
+
+.formvy figcaption {
+  font-weight: 700;
+}
+
+.formvy table.samlad th,
+.formvy table.samlad td {
+  padding: 2px 5px;
+  line-height: 1.25;
+}
+
+.formvy .analys {
+  padding: 8px 14px;
+  border-left: 5px solid #2e7d4f;
+  background: #e6f4ea;
+}
+
+/* På breda skärmar står nätet till vänster och vald form till höger. */
+@media (min-width: 1100px) {
+  .natfigur {
+    max-width: none;
+  }
+
+  .natinne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .natfigur .nat {
+    height: 42vh;
+  }
+
+  .natfigur .natnod {
+    font-size: clamp(0.95rem, 2.2vh, 1.3rem);
+  }
+
+  .natfigur .formyta {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .formvy table.samlad {
+    font-size: 0.66rem;
+  }
+
+  .formvy table.samlad th,
+  .formvy table.samlad td {
+    padding: 2px;
+  }
+}
+
+/* Bild 10 i två spalter: mittspalten behöver rum för formernas namn. */
+@media (min-width: 1100px) {
+  .natfigur .nat,
+  .natfigur .natsteg {
+    grid-template-columns: minmax(0, 0.6fr) minmax(24px, 0.5fr) minmax(0, 1.4fr) minmax(50px, 1.1fr) minmax(0, 1.1fr);
+  }
+
+  .natfigur .natsteg {
+    font-size: 0.75rem;
+    letter-spacing: 0;
   }
 }

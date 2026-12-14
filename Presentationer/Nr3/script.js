@@ -5,6 +5,7 @@
  * UPPDATERING 2026-12-14: samlad analys, månadstolkning vid hovring, Minus rött bara för sämre. Version 1.18.
  * UPPDATERING 2026-12-14: större diagram och förklaringen direkt under tabellen på bild 8. Version 1.19.
  * UPPDATERING 2026-12-14: AI-band på bild 2, tre steg på bild 10 med blå omvandling. Version 1.20.
+ * UPPDATERING 2026-12-14: bild 10 visar samma tabell, diagram och analys som bild 8. Version 1.21.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -241,11 +242,6 @@ const BYGGARE = {
 // Tabell, diagram och text av samma tal, för bild 8 till 10
 // ---------------------------------------------------------------------------
 
-/** Avvikelse = utfall − budget, månad för månad. */
-function avvikelser() {
-  return RESULTAT.utfall.map((u, i) => u - RESULTAT.budget[i]);
-}
-
 /* Valet mellan de två sätten att skriva avvikelsen, gemensamt för bild 8 och 9. */
 let tecken = 'samre';
 const teckenlyssnare = [];
@@ -285,18 +281,6 @@ const summa = (lista) => lista.reduce((a, v) => a + v, 0);
 const skillnad = (tal) => tal.utfall.map((u, i) => u - tal.budget[i]);
 /* Avvikelsen så som den skrivs med det valda tecknet. */
 const skriven = (v) => (vand() ? -v : v);
-
-function resultatMening(omvand) {
-  const utfall = summa(RESULTAT.utfall);
-  const budget = summa(RESULTAT.budget);
-  const avvikelse = omvand ? budget - utfall : utfall - budget;
-  const samre = avvikelser().filter((a) => a < 0).length;
-  return [
-    'Halvåret slutar på ' + utfall + ' tkr mot budget ' + budget + ' tkr (',
-    el('span', { class: rott(utfall - budget), text: medTecken(avvikelse) }),
-    '). Bakom siffran ligger ' + samre + ' månader som var sämre än budget.'
-  ];
-}
 
 /* De tre måtten i samma ordning som i tabellen. */
 function matten() {
@@ -338,10 +322,10 @@ function analysruta() {
   ]);
 }
 
-function samladTabell() {
+function samladTabell(id = 'Tabell1', namn = 'Tabell 1', prefix = '') {
   /* Månadens namn visar tolkningen vid hovring, fokus och tryck. */
   const manader = RESULTAT.manader.map((m, i) => {
-    const tips = 'tips' + (i + 1);
+    const tips = prefix + 'tips' + (i + 1);
     const knapp = el('button', { type: 'button', 'aria-describedby': tips, text: m });
     knapp.addEventListener('click', () => knapp.focus());
     return el('th', { class: i < 3 ? 'manad' : 'manad hoger' }, [
@@ -365,19 +349,19 @@ function samladTabell() {
     ]);
   });
   return el('table', { class: 'samlad' }, [
-    el('caption', { id: 'Tabell1', text: 'Tabell 1. Intäkter, kostnader och resultat (tkr)' }),
+    el('caption', { id: id, text: namn + '. Intäkter, kostnader och resultat (tkr)' }),
     el('thead', {}, [huvud]),
     ...grupper
   ]);
 }
 
 /* Intäkter som linjer och kostnader som staplar (positiva belopp), resultatet under. */
-function samlatDiagram() {
+function samlatDiagram(id = 'Diagram1', namn = 'Diagram 1', tabellnamn = 'Tabell 1') {
   const bild = svg('svg', {
     viewBox: '0 0 560 370',
     class: 'samlat',
     role: 'img',
-    'aria-label': 'Intäkter och kostnader per månad, januari till juni, med resultatet under. Värdena står i Tabell 1.'
+    'aria-label': 'Intäkter och kostnader per månad, januari till juni, med resultatet under. Värdena står i ' + tabellnamn + '.'
   });
   const x = (i) => 68 + i * 92;
   const yOvre = (v) => 225 - v * 0.3;
@@ -443,7 +427,7 @@ function samlatDiagram() {
   skriv(36, 244, 'panel', 'Resultat', 'start');
 
   return el('figure', {}, [
-    el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Intäkter och kostnader, med resultatet under' }),
+    el('figcaption', { id: id, text: namn + '. Intäkter och kostnader, med resultatet under' }),
     bild,
     el('p', { class: 'forkl', text: 'Streckat = budget, heldraget = utfall. Blått = bättre, rosa = sämre. Kostnader som positiva belopp.' })
   ]);
@@ -482,52 +466,17 @@ function svg(tagg, attribut, text) {
   return e;
 }
 
-/* steg = avståndet mellan två månader; större steg ger en bredare kurva. */
-function kurvbild(beskrivning, steg = 62) {
-  const r = RESULTAT;
-  const x = (i) => 40 + i * steg;
-  const y = (v) => 190 - v * 2.2;
-  const bild = svg('svg', {
-    viewBox: '0 0 ' + (x(5) + 40) + ' 220',
-    role: 'img',
-    'aria-label': beskrivning
-  });
-  [0, 20, 40, 60].forEach((v) => {
-    bild.append(svg('line', { x1: 30, x2: x(5) + 22, y1: y(v), y2: y(v), class: 'rutnat' }));
-    bild.append(svg('text', { x: 24, y: y(v) + 4, class: 'axel', 'text-anchor': 'end' }, v));
-  });
-  ['budget', 'utfall'].forEach((serie) => {
-    bild.append(svg('polyline', { points: r[serie].map((v, i) => x(i) + ',' + y(v)).join(' '), class: serie }));
-  });
-  r.manader.forEach((m, i) => {
-    bild.append(svg('circle', { cx: x(i), cy: y(r.utfall[i]), r: 4, class: 'punkt' }));
-    bild.append(svg('text', { x: x(i), y: 212, class: 'axel', 'text-anchor': 'middle' }, m));
-  });
-  return bild;
-}
-
-/* Förhandsvisningarna på bild 9, i samma ordning som FORMER. */
+/* Bild 10: samma data som på bild 8, en vy per form. Vyerna följer det valda tecknet. */
 function formvyer() {
-  const tal = avvikelser();
-  const rad = (namn, celler) => el('tr', {}, [el('th', { scope: 'row', text: namn }), ...celler]);
-  const tabell = el('table', {}, [
-    el('caption', { id: 'Tabell2', text: 'Tabell 2. Resultat i tkr, som tabell' }),
-    el('thead', {}, [rad('Månad', RESULTAT.manader.map((m) => el('th', { text: m })))]),
-    el('tbody', {}, [
-      rad('Budget', RESULTAT.budget.map((v) => el('td', { text: String(v) }))),
-      rad('Utfall', RESULTAT.utfall.map((v) => el('td', { text: String(v) }))),
-      rad('Avvikelse', tal.map((v) => el('td', { class: v < 0 ? 'minus' : '', text: medTecken(v) })))
-    ])
-  ]);
-  return [
-    [tabell, el('p', { class: 'forkl', text: 'Avvikelse = utfall − budget. Minus, i rött, betyder sämre än budget.' })],
-    [
-      el('p', { class: 'vyrubrik', id: 'Diagram3', text: 'Diagram 3. Resultat i tkr, som kurva' }),
-      kurvbild('Kurva över budget och utfall per månad, januari till juni. Värdena står i Tabell 2.', 100),
-      el('p', { class: 'forkl', text: 'Heldragen linje: utfall. Streckad linje: budget. Talen är påhittade.' })
-    ],
-    [el('p', { class: 'textform' }, [el('b', { text: 'Som text: ' }), ...resultatMening(false)])]
-  ].map((innehall, i) => el('div', { class: 'formvy', 'data-form': String(i) }, innehall));
+  const vyer = [0, 1, 2].map((i) => el('div', { class: 'formvy', 'data-form': String(i) }));
+  const forklaring = () => el('p', { class: 'forkl' },
+    rodaMinus(valtTecken().formel + ' ' + valtTecken().text + '. Talen är påhittade.'));
+  narTeckenBytsGor(() => {
+    vyer[0].replaceChildren(samladTabell('Tabell2', 'Tabell 2', 'v'), forklaring());
+    vyer[1].replaceChildren(samlatDiagram('Diagram3', 'Diagram 3', 'Tabell 2'));
+    vyer[2].replaceChildren(analysruta());
+  });
+  return vyer;
 }
 
 // ---------------------------------------------------------------------------
@@ -653,22 +602,26 @@ function byggNat(namn) {
 
   return el('figure', { class: 'natfigur' }, [
     el('figcaption', { id: 'Diagram2', text: namn }),
-    el('div', { class: 'natsteg', 'aria-hidden': 'true' }, [
-      el('span', { class: 'in', text: '1 Indata' }),
-      el('span'),
-      el('span', { class: 'mitten', text: '2 Omvandling' }),
-      el('span'),
-      el('span', { class: 'ut', text: '3 Utdata' })
-    ]),
-    el('div', { class: 'nat' }, [
-      el('div', { class: 'natkol ensam' }, [el('span', { class: 'natnod data', text: 'Data' })]),
-      vanster,
-      el('div', { class: 'natkol' }, formknappar),
-      hoger,
-      el('div', { class: 'natkol' }, vemknappar)
-    ]),
-    el('div', { class: 'natfot' }, [forklaring, allaKnapp]),
-    el('div', { class: 'formyta' }, [tips, ...vyer])
+    el('div', { class: 'natinne' }, [
+      el('div', { class: 'natdel' }, [
+        el('div', { class: 'natsteg', 'aria-hidden': 'true' }, [
+          el('span', { class: 'in', text: '1 Indata' }),
+          el('span'),
+          el('span', { class: 'mitten', text: '2 Omvandling' }),
+          el('span'),
+          el('span', { class: 'ut', text: '3 Utdata' })
+        ]),
+        el('div', { class: 'nat' }, [
+          el('div', { class: 'natkol ensam' }, [el('span', { class: 'natnod data', text: 'Data' })]),
+          vanster,
+          el('div', { class: 'natkol' }, formknappar),
+          hoger,
+          el('div', { class: 'natkol' }, vemknappar)
+        ]),
+        el('div', { class: 'natfot' }, [forklaring, allaKnapp])
+      ]),
+      el('div', { class: 'formyta' }, [tips, ...vyer])
+    ])
   ]);
 }
 
