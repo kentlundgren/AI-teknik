@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.16 · 2026-12-14
+Version 1.17 · 2026-12-14
 
 ## Vad och för vem
 
@@ -37,7 +37,9 @@ Bildspel med elva bilder, bläddras för hand (pilar, tangenter, svep). Ingen au
 - Berättelserna och kedjorna kommer från [modellsidan](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/). Inga nya fall, utom pro bono-arbetet på bild 7 (Kalmar Nation, Bjerreds saltsjöbad och vindkraftskalkylerna), som visas utan siffror eller uppgifter ur föreningarna.
 - Talen på bild 8 och 9 är påhittade och märkta så. De är samma som på [modellsidan](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Ut).
 - Kostnader skrivs som negativa tal och "Minus = sämre än budget" är förvalt. Det andra sättet går att välja på bild 8 och 9 (samma val på båda), eftersom organisationer gör olika.
-- Alla tal med minustecken står i rött, även kostnader, i båda lägena. Ordet "Minus" i valet är rött. Rött betyder alltså minus, inte sämre; vad minus betyder sägs av valet.
+- Rött betyder bara att något är sämre än budget, i båda lägena. En vanlig kostnad har minustecken men är svart. Ordet "Minus" i valet är rött.
+- Bild 8 visar efterfrågan (låg eller hög) per månad och en tolkning av den valda månaden, samma texter som i bildspelet på modellsidan.
+- Bild 9 har lärdomen att BI-system hanterar minustecken och rött olika, och att ett eget val av logik kan kosta en gemensam standard.
 - Bild 2 byggs ut i två steg i stället för att få en egen bild: först tre rutor, sedan exemplen ur [modellsidans Diagram 1](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Diagram1) som länkar. Översättningstabellen och Generativ AI finns inte som bilder här och länkar ut.
 - AI får en rad på bild 2, med Nr1 som huvudlänk och Nr2 som mindre länk.
 - Nr2 har en annan målgrupp än Nr3. Jag har ändå valt att länka dit.

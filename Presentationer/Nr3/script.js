@@ -1,6 +1,7 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
  * UPPDATERING 2026-12-14: summakolumn, gemensamt teckenval, röda minusvärden. Version 1.16.
+ * UPPDATERING 2026-12-14: rött bara för sämre än budget, efterfrågan och tolkning per månad. Version 1.17.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -187,15 +188,27 @@ const BYGGARE = {
     const text = el('p', { class: 'textform' });
     const not = el('p', { class: 'not' });
     const bada = el('div', { class: 'bada' });
+    const ruta = el('p', { class: 'manadsruta', role: 'status' });
+    let tabell;
+    const valjManad = (i) => {
+      valdManad = i;
+      ruta.replaceChildren(...manadsText(i));
+      tabell.querySelectorAll('button[data-manad]').forEach((k) => {
+        k.setAttribute('aria-pressed', String(Number(k.dataset.manad) === i));
+      });
+    };
     narTeckenBytsGor(() => {
       text.replaceChildren(el('b', { text: 'Som text: ' }), ...resultatMening(vand()));
-      bada.replaceChildren(samladTabell(), samlatDiagram());
+      tabell = samladTabell(valjManad);
+      bada.replaceChildren(tabell, samlatDiagram());
+      valjManad(valdManad);
       not.replaceChildren(...rodaMinus(valtTecken().formel + ' ' + valtTecken().text + '. ' + b.not));
     });
     return [
       el('p', { class: 'lead', text: b.lead }),
       el('div', { class: 'valrad' }, [teckenknappar(), text]),
       bada,
+      ruta,
       not,
       el('p', { class: 'lardom', text: b.lardom })
     ];
@@ -262,11 +275,12 @@ function teckenknappar() {
   return el('div', { class: 'teckenval', role: 'group', 'aria-label': 'Tecken på avvikelsen' }, knappar);
 }
 
-/* Alla tal med minustecken står i rött. */
-const rott = (v) => (v < 0 ? 'minus' : '');
+/* Rött betyder sämre än budget (utfall − budget under noll), inte bara ett minustecken. */
+const rott = (diff) => (diff < 0 ? 'minus' : '');
 const visaTal = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
-const talcell = (v, klass = '') => el('td', { class: (rott(v) + ' ' + klass).trim(), text: visaTal(v) });
-const avvikelsecell = (v, klass = '') => el('td', { class: (rott(v) + ' ' + klass).trim(), text: medTecken(v) });
+const talcell = (v, klass = '') => el('td', { class: klass, text: visaTal(v) });
+const avvikelsecell = (diff, klass = '') =>
+  el('td', { class: (rott(diff) + ' ' + klass).trim(), text: medTecken(skriven(diff)) });
 
 const summa = (lista) => lista.reduce((a, v) => a + v, 0);
 const skillnad = (tal) => tal.utfall.map((u, i) => u - tal.budget[i]);
@@ -280,7 +294,7 @@ function resultatMening(omvand) {
   const samre = avvikelser().filter((a) => a < 0).length;
   return [
     'Halvåret slutar på ' + utfall + ' tkr mot budget ' + budget + ' tkr (',
-    el('span', { class: rott(avvikelse), text: medTecken(avvikelse) }),
+    el('span', { class: rott(utfall - budget), text: medTecken(avvikelse) }),
     '). Bakom siffran ligger ' + samre + ' månader som var sämre än budget.'
   ];
 }
@@ -294,8 +308,30 @@ function matten() {
   ];
 }
 
-function samladTabell() {
-  const huvud = el('tr', {}, ['Månad', ...RESULTAT.manader, 'Summa'].map((t) => el('th', { text: t })));
+/* Tolkningen av en månad, med avvikelserna skrivna på det valda sättet. */
+let valdManad = 3;
+
+function manadsText(i) {
+  const tal = matten().flatMap((m) => {
+    const diff = skillnad(m.tal)[i];
+    return [' ' + m.namn.toLowerCase() + ' ', el('span', { class: rott(diff), text: medTecken(skriven(diff)) }), ','];
+  });
+  tal[tal.length - 1] = ' tkr.';
+  return [MANADSANALYS[i] + ' Avvikelse mot budget:', ...tal];
+}
+
+function samladTabell(valjManad) {
+  const manader = RESULTAT.manader.map((m, i) => {
+    const knapp = el('button', { type: 'button', 'data-manad': String(i), title: MANADSANALYS[i], text: m });
+    ['click', 'focus', 'mouseenter'].forEach((h) => knapp.addEventListener(h, () => valjManad(i)));
+    return el('th', {}, [knapp]);
+  });
+  const huvud = el('tr', {}, [el('th', { text: 'Månad' }), ...manader, el('th', { text: 'Summa' })]);
+  const efterfragan = el('tbody', {}, [el('tr', { class: 'efterfragan' }, [
+    el('th', { scope: 'row', text: 'Efterfrågan' }),
+    ...EFTERFRAGAN.map((e) => el('td', { text: e })),
+    el('td', { class: 'summa' })
+  ])]);
   const rad = (namn, celler) => el('tr', {}, [el('th', { scope: 'row', text: namn }), ...celler]);
   const talrad = (namn, lista) => rad(namn, [...lista.map((v) => talcell(v)), talcell(summa(lista), 'summa')]);
   const grupper = matten().map((m) => {
@@ -305,14 +341,15 @@ function samladTabell() {
       talrad('Budget', m.tal.budget),
       talrad('Utfall', m.tal.utfall),
       rad('Avvikelse', [
-        ...diff.map((v) => avvikelsecell(skriven(v))),
-        avvikelsecell(skriven(summa(diff)), 'summa')
+        ...diff.map((v) => avvikelsecell(v)),
+        avvikelsecell(summa(diff), 'summa')
       ])
     ]);
   });
   return el('table', { class: 'samlad' }, [
     el('caption', { id: 'Tabell1', text: 'Tabell 1. Intäkter, kostnader och resultat (tkr)' }),
     el('thead', {}, [huvud]),
+    efterfragan,
     ...grupper
   ]);
 }
@@ -331,7 +368,7 @@ function samlatDiagram() {
   const rita = (tagg, attribut, text) => bild.append(svg(tagg, attribut, text));
   const skriv = (tx, ty, klass, text, ankare = 'middle') =>
     rita('text', { x: tx, y: ty, class: klass, 'text-anchor': ankare }, text);
-  const avvikelsetal = (tx, ty, v) => skriv(tx, ty, ('avv ' + rott(skriven(v))).trim(), medTecken(skriven(v)));
+  const avvikelsetal = (tx, ty, diff) => skriv(tx, ty, ('avv ' + rott(diff)).trim(), medTecken(skriven(diff)));
   const axel = (varden, y) => varden.forEach((v) => {
     rita('line', { x1: 36, x2: 552, y1: y(v), y2: y(v), class: 'rutnat' });
     skriv(30, y(v) + 4, 'axel', v, 'end');
@@ -409,7 +446,7 @@ function teckenexempel(b) {
       el('th', { scope: 'row', text: m.namn }),
       talcell(m.tal.budget[i]),
       talcell(m.tal.utfall[i]),
-      avvikelsecell(skriven(skillnad(m.tal)[i]))
+      avvikelsecell(skillnad(m.tal)[i])
     ])));
   });
   return [

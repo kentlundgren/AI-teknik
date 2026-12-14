@@ -5,6 +5,7 @@
  * Kör efter varje ändring i data.js eller versionsraden:  node bygg_text.js
  * Kontrollera utan att skriva:                             node bygg_text.js --kontroll
  *
+ * UPPDATERING 2026-12-14: efterfrågan och månadstolkningar i texten. Version 1.17.
  * UPPDATERING 2026-12-14: summakolumn i Tabell 1. Version 1.16.
  * UPPDATERING 2026-12-14: intäkter, kostnader och bilden om minustecknet. Version 1.15.
  * UPPDATERING 2026-12-14: ny fil. Version 1.14.
@@ -17,8 +18,8 @@ const path = require('path');
 
 const fil = path.join(__dirname, 'index.html');
 const data = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
-const { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE, TECKENVAL } =
-  new Function(data + '\nreturn { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE, TECKENVAL };')();
+const { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE, TECKENVAL, EFTERFRAGAN, MANADSANALYS } =
+  new Function(data + '\nreturn { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE, TECKENVAL, EFTERFRAGAN, MANADSANALYS };')();
 
 const ADRESS = 'https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/';
 
@@ -93,12 +94,14 @@ const TEXT = {
     stycke(b.lead),
     '<table>',
     '  <tr><th>Månad</th>' + [...RESULTAT.manader, 'Summa'].map((m) => '<th>' + m + '</th>').join('') + '</tr>',
+    talrad('Efterfrågan', EFTERFRAGAN),
     ...[['Intäkter', INTAKTER], ['Kostnader', KOSTNADER], ['Resultat', RESULTAT]].flatMap(([namn, tal]) => [
       talrad(namn + ', budget', medSumma(tal.budget)),
       talrad(namn + ', utfall', medSumma(tal.utfall)),
       talrad(namn + ', avvikelse', medSumma(tal.utfall.map((u, i) => u - tal.budget[i])).map(medTecken))
     ]),
     '</table>',
+    ...lista(MANADSANALYS.map(rent)),
     stycke(b.not),
     stycke(b.lardom)
   ],

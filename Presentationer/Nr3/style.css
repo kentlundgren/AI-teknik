@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.16, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.17, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -719,6 +719,34 @@ polyline.intakt {
   font-weight: 700;
 }
 
+.samlad thead button {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--text);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.samlad thead button[aria-pressed="true"] {
+  border-bottom: 2px solid var(--bla);
+  color: var(--bla);
+}
+
+.samlad tr.efterfragan td,
+.samlad tr.efterfragan th {
+  font-style: italic;
+}
+
+.typ-former .manadsruta {
+  margin: 0.6vh 0;
+  padding: 4px 12px;
+  background: var(--bla-ljus);
+  border-radius: 6px;
+  font-size: clamp(0.85rem, 1.9vh, 1.1rem);
+}
+
 .valrad {
   display: flex;
   flex-wrap: wrap;
@@ -1417,6 +1445,7 @@ button.natnod {
   }
 
   .typ-former .lead,
+  .typ-former .manadsruta,
   .teckenval button,
   .valrad .teckenval button,
   .formel,
@@ -1529,5 +1558,62 @@ html:not(.js) .ver {
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+}
+
+/* Bild 8 och 9 ska rymmas utan rullning på en vanlig datorskärm. */
+@media (min-width: 900px) {
+  .typ-former h2,
+  .typ-tecken h2 {
+    margin-bottom: 0.6vh;
+  }
+
+  .typ-former .lead,
+  .typ-tecken .lead {
+    margin-bottom: 0.8vh;
+  }
+
+  .typ-former svg.samlat {
+    max-height: 32vh;
+  }
+
+  .typ-former .samlad th,
+  .typ-former .samlad td {
+    padding-top: 0.2vh;
+    padding-bottom: 0.2vh;
+    line-height: 1.25;
+  }
+
+  .typ-former .not,
+  .typ-former .lardom {
+    margin: 0.5vh 0;
+  }
+
+  .typ-former .lardom {
+    padding-top: 0.8vh;
+    padding-bottom: 0.8vh;
+  }
+
+  .typ-tecken .teckenval {
+    margin-bottom: 1vh;
+  }
+
+  .typ-tecken .teckentabell th,
+  .typ-tecken .teckentabell td {
+    padding-top: 0.5vh;
+    padding-bottom: 0.5vh;
+  }
+
+  .typ-tecken .formel,
+  .typ-tecken .not,
+  .typ-tecken .modellank {
+    margin: 0.7vh 0;
+  }
+
+  .typ-tecken .lardom {
+    margin-top: 1vh;
+    padding-top: 1vh;
+    padding-bottom: 1vh;
+    font-size: clamp(1rem, 2.4vh, 1.4rem);
   }
 }

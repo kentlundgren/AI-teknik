@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Förstå först, räkna sedan. Bildspel om hur jag hanterar data.
+  UPPDATERING 2026-12-14: rött bara för sämre än budget, tolkning per månad och lärdom om BI-system. Version 1.17.
   UPPDATERING 2026-12-14: summakolumn och teckenval på bild 8, alla minusvärden i rött. Version 1.16.
   UPPDATERING 2026-12-14: intäkter och kostnader på bild 8; ny bild om minustecknet. Version 1.15.
   UPPDATERING 2026-12-14: ny titel och beskrivning, texten läsbar utan JavaScript. Version 1.14.
@@ -57,7 +58,7 @@
       "name": "Kent Lundgren",
       "url": "https://kentlundgren.se/"
     },
-    "version": "1.16",
+    "version": "1.17",
     "dateModified": "2026-12-14",
     "keywords": [
       "IPO-modellen",
@@ -198,6 +199,7 @@
       <p>Tabellen passar den som vill läsa av exakta värden, diagrammet den som vill se utvecklingen. Olika människor föredrar olika. Talen är påhittade.</p>
       <table>
         <tr><th>Månad</th><th>jan</th><th>feb</th><th>mar</th><th>apr</th><th>maj</th><th>jun</th><th>Summa</th></tr>
+        <tr><th>Efterfrågan</th><td>–</td><td>–</td><td>Låg</td><td>Hög</td><td>Låg</td><td>Hög</td></tr>
         <tr><th>Intäkter, budget</th><td>540</td><td>540</td><td>540</td><td>560</td><td>560</td><td>560</td><td>3300</td></tr>
         <tr><th>Intäkter, utfall</th><td>548</td><td>535</td><td>510</td><td>600</td><td>540</td><td>585</td><td>3318</td></tr>
         <tr><th>Intäkter, avvikelse</th><td>+8</td><td>−5</td><td>−30</td><td>+40</td><td>−20</td><td>+25</td><td>+18</td></tr>
@@ -208,7 +210,15 @@
         <tr><th>Resultat, utfall</th><td>68</td><td>25</td><td>25</td><td>55</td><td>45</td><td>20</td><td>238</td></tr>
         <tr><th>Resultat, avvikelse</th><td>+28</td><td>−15</td><td>−15</td><td>+15</td><td>+5</td><td>−20</td><td>−2</td></tr>
       </table>
-      <p>Kostnader skrivs som negativa tal i tabellen. Alla minusvärden står i rött.</p>
+      <ul>
+        <li>Januari: både intäkter och kostnader blev bättre än budget.</li>
+        <li>Februari: både intäkter och kostnader blev sämre än budget.</li>
+        <li>Mars, låg efterfrågan: färre besök gav lägre intäkter. Mindre personal behövdes, så kostnaderna blev lägre än budget, men besparingen räckte inte.</li>
+        <li>April, hög efterfrågan: fler besök gav högre intäkter. Mer personal behövdes, så kostnaderna blev högre än budget, men resultatet blev ändå bättre.</li>
+        <li>Maj, låg efterfrågan igen: lägre intäkter, men personalen anpassades i tid. Kostnaderna sjönk mer än intäkterna, så resultatet blev bättre än budget.</li>
+        <li>Juni, hög efterfrågan: högre intäkter, men extra personal och övertid gjorde kostnaderna betydligt högre. Resultatet blev sämre trots högre intäkter.</li>
+      </ul>
+      <p>Kostnader har minustecken i tabellen. Rött betyder sämre än budget.</p>
       <p>Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är svårare att få fram diagram och grafer som passar mottagaren.</p>
     </section>
     <section class="statisk" id="minus">
@@ -218,9 +228,9 @@
         <li>Minus = sämre än budget. Avvikelse = utfall − budget.</li>
         <li>Minus = bättre än budget. Avvikelse = budget − utfall.</li>
       </ul>
-      <p>Alla minusvärden står i rött. Vad minus betyder beror på vilket sätt som är valt. Talen är påhittade.</p>
+      <p>Rött betyder sämre än budget, oavsett om tecknet är plus eller minus. En vanlig kostnad har minustecken men är svart. Talen är påhittade.</p>
       <p><a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/#Ut">Fler mått och samma val, i bildspelet på modellsidan</a></p>
-      <p>Lärdom: minustecknet tolkas olika i olika organisationer. Ta reda på vad det betyder innan du läser rapporten.</p>
+      <p>Lärdom: olika BI-system (beslutsstödsystem) hanterar minustecken och röda siffror olika. Ibland kan användaren själv byta logik. Det är bra att alla kan anpassa visningen, men dåligt om organisationen då saknar en gemensam standard för hur resultatet visas. Ta reda på vad minus betyder innan du läser rapporten.</p>
     </section>
     <section class="statisk" id="mottagarna">
       <h2>Rätt form för rätt mottagare</h2>
@@ -261,7 +271,7 @@
     <button type="button" id="helskarm">Helskärm</button>
   </div>
 
-  <p class="ver">Kent Lundgren · Version 1.16 · 2026-12-14</p>
+  <p class="ver">Kent Lundgren · Version 1.17 · 2026-12-14</p>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Presentationer/Nr3" target="_blank" rel="noopener">{ } GitHub</a>
   <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
