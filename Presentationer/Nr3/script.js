@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: färger efter indata, omvandling, utdata. Version 1.4.
  * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
  * UPPDATERING 2026-12-14: pilar på bild 5, systemen på bild 6. Version 1.1.
  * UPPDATERING 2026-12-14: ny fil. Version 1.0.
@@ -58,6 +59,9 @@ function kedjepil() {
   return el('span', { class: 'kedjepil', 'aria-hidden': 'true', text: '➜' });
 }
 
+/** Samma färger i alla bilder: indata gul, omvandling blå, utdata grön. */
+const STEGFARG = ['in', 'mitten', 'ut'];
+
 const BYGGARE = {
   titel: (b) => [el('p', { class: 'lead', text: b.lead })],
 
@@ -84,7 +88,7 @@ const BYGGARE = {
 
   berattelse: (b) => [
     el('p', { class: 'lead', text: b.lead }),
-    el('ol', { class: 'stegrad' }, b.steg.map((s) => el('li', { class: 'steg', text: s }))),
+    el('ol', { class: 'stegrad' }, b.steg.map((s, i) => el('li', { class: 'steg ' + STEGFARG[i], text: s }))),
     el('p', { class: 'lardom', text: b.lardom })
   ],
 
@@ -102,7 +106,7 @@ const BYGGARE = {
 
   ansvar: (b) => [
     el('p', { class: 'lead', text: b.lead }),
-    el('div', { class: 'kortrad' }, KEDJOR.map((k) => el('div', { class: 'kort' }, [
+    el('div', { class: 'kortrad' }, KEDJOR.map((k) => el('div', { class: 'kort ' + k.systemsteg }, [
       el('h3', {}, medOrd(k.system)),
       el('p', { class: 'kortorg' }, medOrd(k.org)),
       el('p', {}, medOrd(k.anvandning)),
