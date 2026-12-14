@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: bild 9 visar vald form med talen från bild 8. Version 1.8.
  * UPPDATERING 2026-12-14: Indata, omvandling, utdata överallt; bild 9 är ett klickbart nät. Version 1.7.
  * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
  * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.

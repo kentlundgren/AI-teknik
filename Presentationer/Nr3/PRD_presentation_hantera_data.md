@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.7 · 2026-12-14
+Version 1.8 · 2026-12-14
 
 ## Vad och för vem
 
@@ -26,7 +26,7 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 | 6 | `#ansvaret` | Systemen och mitt extra ansvar | B |
 | 7 | `#probono` | Samma kedja, pro bono: Kalmar Nation, Bjerreds saltsjöbad och vindkraft | B |
 | 8 | `#formerna` | Samma data som text, tabell och kurva | C |
-| 9 | `#mottagarna` | Klickbart nät: data, form (tabeller, diagram, text) och mottagare (politisk nämnd, ledning, enhetschefer) | C |
+| 9 | `#mottagarna` | Klickbart nät: data, form (tabeller, diagram, text) och mottagare (politisk nämnd, ledning, enhetschefer), med förhandsvisning av vald form | C |
 | 10 | `#avslutning` | Tillbaka till budskapet, länkar och källor | Avslutning |
 
 "Roll" är bildens uppgift i berättelsen: budskapet säger vad det handlar om, kartan visar hur bilderna hänger ihop, A, B och C är de tre delarna av budskapet och avslutningen knyter ihop.
