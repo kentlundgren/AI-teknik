@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Förstå först, räkna sedan. Bildspel om hur jag hanterar data.
+  UPPDATERING 2026-12-14: summakolumn och teckenval på bild 8, alla minusvärden i rött. Version 1.16.
   UPPDATERING 2026-12-14: intäkter och kostnader på bild 8; ny bild om minustecknet. Version 1.15.
   UPPDATERING 2026-12-14: ny titel och beskrivning, texten läsbar utan JavaScript. Version 1.14.
   UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
@@ -56,7 +57,7 @@
       "name": "Kent Lundgren",
       "url": "https://kentlundgren.se/"
     },
-    "version": "1.15",
+    "version": "1.16",
     "dateModified": "2026-12-14",
     "keywords": [
       "IPO-modellen",
@@ -194,20 +195,20 @@
     </section>
     <section class="statisk" id="formerna">
       <h2>Samma data, tabell och diagram</h2>
-      <p>Intäkter, kostnader och resultat per månad i tkr. Talen är påhittade.</p>
+      <p>Tabellen passar den som vill läsa av exakta värden, diagrammet den som vill se utvecklingen. Olika människor föredrar olika. Talen är påhittade.</p>
       <table>
-        <tr><th>Månad</th><th>jan</th><th>feb</th><th>mar</th><th>apr</th><th>maj</th><th>jun</th></tr>
-        <tr><th>Intäkter, budget</th><td>540</td><td>540</td><td>540</td><td>560</td><td>560</td><td>560</td></tr>
-        <tr><th>Intäkter, utfall</th><td>548</td><td>535</td><td>510</td><td>600</td><td>540</td><td>585</td></tr>
-        <tr><th>Intäkter, avvikelse</th><td>+8</td><td>−5</td><td>−30</td><td>+40</td><td>−20</td><td>+25</td></tr>
-        <tr><th>Kostnader, budget</th><td>-500</td><td>-500</td><td>-500</td><td>-520</td><td>-520</td><td>-520</td></tr>
-        <tr><th>Kostnader, utfall</th><td>-480</td><td>-510</td><td>-485</td><td>-545</td><td>-495</td><td>-565</td></tr>
-        <tr><th>Kostnader, avvikelse</th><td>+20</td><td>−10</td><td>+15</td><td>−25</td><td>+25</td><td>−45</td></tr>
-        <tr><th>Resultat, budget</th><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td></tr>
-        <tr><th>Resultat, utfall</th><td>68</td><td>25</td><td>25</td><td>55</td><td>45</td><td>20</td></tr>
-        <tr><th>Resultat, avvikelse</th><td>+28</td><td>−15</td><td>−15</td><td>+15</td><td>+5</td><td>−20</td></tr>
+        <tr><th>Månad</th><th>jan</th><th>feb</th><th>mar</th><th>apr</th><th>maj</th><th>jun</th><th>Summa</th></tr>
+        <tr><th>Intäkter, budget</th><td>540</td><td>540</td><td>540</td><td>560</td><td>560</td><td>560</td><td>3300</td></tr>
+        <tr><th>Intäkter, utfall</th><td>548</td><td>535</td><td>510</td><td>600</td><td>540</td><td>585</td><td>3318</td></tr>
+        <tr><th>Intäkter, avvikelse</th><td>+8</td><td>−5</td><td>−30</td><td>+40</td><td>−20</td><td>+25</td><td>+18</td></tr>
+        <tr><th>Kostnader, budget</th><td>-500</td><td>-500</td><td>-500</td><td>-520</td><td>-520</td><td>-520</td><td>-3060</td></tr>
+        <tr><th>Kostnader, utfall</th><td>-480</td><td>-510</td><td>-485</td><td>-545</td><td>-495</td><td>-565</td><td>-3080</td></tr>
+        <tr><th>Kostnader, avvikelse</th><td>+20</td><td>−10</td><td>+15</td><td>−25</td><td>+25</td><td>−45</td><td>−20</td></tr>
+        <tr><th>Resultat, budget</th><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td><td>240</td></tr>
+        <tr><th>Resultat, utfall</th><td>68</td><td>25</td><td>25</td><td>55</td><td>45</td><td>20</td><td>238</td></tr>
+        <tr><th>Resultat, avvikelse</th><td>+28</td><td>−15</td><td>−15</td><td>+15</td><td>+5</td><td>−20</td><td>−2</td></tr>
       </table>
-      <p>Avvikelse = utfall − budget. Kostnader skrivs som negativa tal i tabellen. Minus, i rött, betyder sämre än budget.</p>
+      <p>Kostnader skrivs som negativa tal i tabellen. Alla minusvärden står i rött.</p>
       <p>Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är svårare att få fram diagram och grafer som passar mottagaren.</p>
     </section>
     <section class="statisk" id="minus">
@@ -217,7 +218,7 @@
         <li>Minus = sämre än budget. Avvikelse = utfall − budget.</li>
         <li>Minus = bättre än budget. Avvikelse = budget − utfall.</li>
       </ul>
-      <p>Röd text betyder alltid att utfallet är sämre än budget, oavsett om tecknet är plus eller minus. Talen är påhittade.</p>
+      <p>Alla minusvärden står i rött. Vad minus betyder beror på vilket sätt som är valt. Talen är påhittade.</p>
       <p><a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/#Ut">Fler mått och samma val, i bildspelet på modellsidan</a></p>
       <p>Lärdom: minustecknet tolkas olika i olika organisationer. Ta reda på vad det betyder innan du läser rapporten.</p>
     </section>
@@ -260,7 +261,7 @@
     <button type="button" id="helskarm">Helskärm</button>
   </div>
 
-  <p class="ver">Kent Lundgren · Version 1.15 · 2026-12-14</p>
+  <p class="ver">Kent Lundgren · Version 1.16 · 2026-12-14</p>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Presentationer/Nr3" target="_blank" rel="noopener">{ } GitHub</a>
   <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>

@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet. Kör node bygg_text.js efter en ändring.
+ * UPPDATERING 2026-12-14: teckenval på bild 8, alla minusvärden i rött. Version 1.16.
  * UPPDATERING 2026-12-14: intäkter och kostnader på bild 8; ny bild om minustecknet. Version 1.15.
  * UPPDATERING 2026-12-14: IPO-modellen nämns på bild 2. Version 1.14.
  * UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
@@ -104,7 +105,13 @@ const RESULTAT = {
   utfall: INTAKTER.utfall.map((v, i) => v + KOSTNADER.utfall[i])
 };
 
-/* Bild 9: varje form går att ge till varje mottagare. */
+/* Bild 8 och 9: två sätt att skriva avvikelsen. Valet är gemensamt för båda bilderna. */
+const TECKENVAL = [
+  { nyckel: 'samre', text: 'Minus = sämre än budget', formel: 'Avvikelse = utfall − budget.' },
+  { nyckel: 'battre', text: 'Minus = bättre än budget', formel: 'Avvikelse = budget − utfall.' }
+];
+
+/* Bild 10: varje form går att ge till varje mottagare. */
 const FORMER = [
   { namn: 'Tabeller', ikon: 'tabell', ger: 'Exakta värden, rad för rad.' },
   { namn: 'Diagram', ikon: 'diagram', ger: 'Utvecklingen, synlig direkt.' },
@@ -254,8 +261,9 @@ const BILDER = [
     id: 'formerna',
     typ: 'former',
     rubrik: 'Samma data, tabell och diagram',
-    lead: 'Intäkter, kostnader och resultat per månad i tkr. Talen är påhittade.',
-    not: 'Avvikelse = utfall − budget. Kostnader skrivs som negativa tal i tabellen. Minus, i rött, betyder sämre än budget.',
+    lead: 'Tabellen passar den som vill läsa av exakta värden, diagrammet den som vill se utvecklingen. ' +
+      'Olika människor föredrar olika. Talen är påhittade.',
+    not: 'Kostnader skrivs som negativa tal i tabellen. Alla minusvärden står i rött.',
     lardom: 'Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är ' +
       'svårare att få fram diagram och grafer som passar mottagaren.'
   },
@@ -265,11 +273,7 @@ const BILDER = [
     rubrik: 'Vad betyder minus?',
     lead: 'Samma avvikelse kan skrivas med plus eller minus. Det beror på hur organisationen räknar. Välj sätt:',
     manad: 3,
-    val: [
-      { nyckel: 'samre', text: 'Minus = sämre än budget', formel: 'Avvikelse = utfall − budget.' },
-      { nyckel: 'battre', text: 'Minus = bättre än budget', formel: 'Avvikelse = budget − utfall.' }
-    ],
-    not: 'Röd text betyder alltid att utfallet är sämre än budget, oavsett om tecknet är plus eller minus. Talen är påhittade.',
+    not: 'Alla minusvärden står i rött. Vad minus betyder beror på vilket sätt som är valt. Talen är påhittade.',
     lank: { text: 'Fler mått och samma val, i bildspelet på modellsidan', href: MODELL + 'bildspel/#Ut' },
     lardom: 'Lärdom: minustecknet tolkas olika i olika organisationer. Ta reda på vad det betyder innan du läser rapporten.'
   },

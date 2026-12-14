@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: summakolumn, gemensamt teckenval, röda minusvärden. Version 1.16.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -182,18 +183,28 @@ const BYGGARE = {
     el('p', { class: 'lardom', text: b.lardom })
   ],
 
-  former: (b) => [
-    el('p', { class: 'lead', text: b.lead }),
-    el('p', { class: 'textform' }, [el('b', { text: 'Som text: ' }), resultatMening()]),
-    el('div', { class: 'bada' }, [samladTabell(), samlatDiagram()]),
-    el('p', { class: 'not', text: b.not }),
-    el('p', { class: 'lardom', text: b.lardom })
-  ],
+  former: (b) => {
+    const text = el('p', { class: 'textform' });
+    const not = el('p', { class: 'not' });
+    const bada = el('div', { class: 'bada' });
+    narTeckenBytsGor(() => {
+      text.replaceChildren(el('b', { text: 'Som text: ' }), ...resultatMening(vand()));
+      bada.replaceChildren(samladTabell(), samlatDiagram());
+      not.replaceChildren(...rodaMinus(valtTecken().formel + ' ' + valtTecken().text + '. ' + b.not));
+    });
+    return [
+      el('p', { class: 'lead', text: b.lead }),
+      el('div', { class: 'valrad' }, [teckenknappar(), text]),
+      bada,
+      not,
+      el('p', { class: 'lardom', text: b.lardom })
+    ];
+  },
 
   tecken: (b) => [
     el('p', { class: 'lead', text: b.lead }),
-    ...teckenval(b),
-    el('p', { class: 'not', text: b.not }),
+    ...teckenexempel(b),
+    el('p', { class: 'not' }, rodaMinus(b.not)),
     el('p', { class: 'modellank' }, [lank(b.lank.text, b.lank.href)]),
     el('p', { class: 'lardom', text: b.lardom })
   ],
@@ -223,13 +234,55 @@ function avvikelser() {
   return RESULTAT.utfall.map((u, i) => u - RESULTAT.budget[i]);
 }
 
-function resultatMening() {
-  const summa = (lista) => lista.reduce((a, v) => a + v, 0);
+/* Valet mellan de två sätten att skriva avvikelsen, gemensamt för bild 8 och 9. */
+let tecken = 'samre';
+const teckenlyssnare = [];
+const valtTecken = () => TECKENVAL.find((v) => v.nyckel === tecken);
+const vand = () => tecken === 'battre';
+
+function narTeckenBytsGor(funktion) {
+  teckenlyssnare.push(funktion);
+  funktion();
+}
+
+/* Ordet Minus skrivs i rött. */
+function rodaMinus(text) {
+  return text.split(/(Minus)/).map((del) => (
+    del === 'Minus' ? el('span', { class: 'minus', text: del }) : del
+  ));
+}
+
+function teckenknappar() {
+  const knappar = TECKENVAL.map((v) => el('button', { type: 'button', 'data-tecken': v.nyckel }, rodaMinus(v.text)));
+  knappar.forEach((k) => k.addEventListener('click', () => {
+    tecken = k.dataset.tecken;
+    teckenlyssnare.forEach((f) => f());
+  }));
+  narTeckenBytsGor(() => knappar.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.tecken === tecken))));
+  return el('div', { class: 'teckenval', role: 'group', 'aria-label': 'Tecken på avvikelsen' }, knappar);
+}
+
+/* Alla tal med minustecken står i rött. */
+const rott = (v) => (v < 0 ? 'minus' : '');
+const visaTal = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
+const talcell = (v, klass = '') => el('td', { class: (rott(v) + ' ' + klass).trim(), text: visaTal(v) });
+const avvikelsecell = (v, klass = '') => el('td', { class: (rott(v) + ' ' + klass).trim(), text: medTecken(v) });
+
+const summa = (lista) => lista.reduce((a, v) => a + v, 0);
+const skillnad = (tal) => tal.utfall.map((u, i) => u - tal.budget[i]);
+/* Avvikelsen så som den skrivs med det valda tecknet. */
+const skriven = (v) => (vand() ? -v : v);
+
+function resultatMening(omvand) {
   const utfall = summa(RESULTAT.utfall);
   const budget = summa(RESULTAT.budget);
+  const avvikelse = omvand ? budget - utfall : utfall - budget;
   const samre = avvikelser().filter((a) => a < 0).length;
-  return 'Halvåret slutar på ' + utfall + ' tkr mot budget ' + budget + ' tkr (' + medTecken(utfall - budget) +
-    '). Bakom siffran ligger ' + samre + ' månader som var sämre än budget.';
+  return [
+    'Halvåret slutar på ' + utfall + ' tkr mot budget ' + budget + ' tkr (',
+    el('span', { class: rott(avvikelse), text: medTecken(avvikelse) }),
+    '). Bakom siffran ligger ' + samre + ' månader som var sämre än budget.'
+  ];
 }
 
 /* De tre måtten i samma ordning som i tabellen. */
@@ -241,24 +294,22 @@ function matten() {
   ];
 }
 
-const skillnad = (tal) => tal.utfall.map((u, i) => u - tal.budget[i]);
-const visaTal = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
-
-/* Cell med avvikelse. Rött betyder sämre än budget, även när tecknet vänds. */
-function avvikelsecell(skillnaden, vand) {
-  return el('td', { class: skillnaden < 0 ? 'minus' : '', text: medTecken(vand ? -skillnaden : skillnaden) });
-}
-
 function samladTabell() {
-  const huvud = el('tr', {}, ['Månad', ...RESULTAT.manader].map((t) => el('th', { text: t })));
+  const huvud = el('tr', {}, ['Månad', ...RESULTAT.manader, 'Summa'].map((t) => el('th', { text: t })));
   const rad = (namn, celler) => el('tr', {}, [el('th', { scope: 'row', text: namn }), ...celler]);
-  const talceller = (lista) => lista.map((v) => el('td', { text: visaTal(v) }));
-  const grupper = matten().map((m) => el('tbody', {}, [
-    el('tr', { class: 'grupp' }, [el('th', { colspan: '7', scope: 'colgroup', text: m.namn })]),
-    rad('Budget', talceller(m.tal.budget)),
-    rad('Utfall', talceller(m.tal.utfall)),
-    rad('Avvikelse', skillnad(m.tal).map((v) => avvikelsecell(v, false)))
-  ]));
+  const talrad = (namn, lista) => rad(namn, [...lista.map((v) => talcell(v)), talcell(summa(lista), 'summa')]);
+  const grupper = matten().map((m) => {
+    const diff = skillnad(m.tal);
+    return el('tbody', {}, [
+      el('tr', { class: 'grupp' }, [el('th', { colspan: '8', scope: 'colgroup', text: m.namn })]),
+      talrad('Budget', m.tal.budget),
+      talrad('Utfall', m.tal.utfall),
+      rad('Avvikelse', [
+        ...diff.map((v) => avvikelsecell(skriven(v))),
+        avvikelsecell(skriven(summa(diff)), 'summa')
+      ])
+    ]);
+  });
   return el('table', { class: 'samlad' }, [
     el('caption', { id: 'Tabell1', text: 'Tabell 1. Intäkter, kostnader och resultat (tkr)' }),
     el('thead', {}, [huvud]),
@@ -280,14 +331,36 @@ function samlatDiagram() {
   const rita = (tagg, attribut, text) => bild.append(svg(tagg, attribut, text));
   const skriv = (tx, ty, klass, text, ankare = 'middle') =>
     rita('text', { x: tx, y: ty, class: klass, 'text-anchor': ankare }, text);
-  const tecken = (tx, ty, v) => skriv(tx, ty, v < 0 ? 'avv minus' : 'avv', medTecken(v));
+  const avvikelsetal = (tx, ty, v) => skriv(tx, ty, ('avv ' + rott(skriven(v))).trim(), medTecken(skriven(v)));
   const axel = (varden, y) => varden.forEach((v) => {
     rita('line', { x1: 36, x2: 552, y1: y(v), y2: y(v), class: 'rutnat' });
     skriv(30, y(v) + 4, 'axel', v, 'end');
   });
   const linje = (varden, y, klass) =>
     rita('polyline', { points: varden.map((v, i) => x(i) + ',' + y(v)).join(' '), class: klass });
-  const punkter = (varden, y) => varden.forEach((v, i) => rita('circle', { cx: x(i), cy: y(v), r: 4, class: 'punkt ut' }));
+  const punkter = (varden, y, klass) =>
+    varden.forEach((v, i) => rita('circle', { cx: x(i), cy: y(v), r: 4, class: klass }));
+
+  /* Ytan mellan utfall och budget: rosa när resultatet är sämre, blå när det är bättre. */
+  const ytor = () => {
+    const diff = skillnad(RESULTAT);
+    const yta = (punkterna, samre) =>
+      rita('polygon', { points: punkterna.map((p) => p.join(',')).join(' '), class: samre ? 'yta samre' : 'yta battre' });
+    for (let i = 0; i < diff.length - 1; i++) {
+      const u0 = [x(i), yUndre(RESULTAT.utfall[i])];
+      const u1 = [x(i + 1), yUndre(RESULTAT.utfall[i + 1])];
+      const b0 = [x(i), yUndre(RESULTAT.budget[i])];
+      const b1 = [x(i + 1), yUndre(RESULTAT.budget[i + 1])];
+      if (diff[i] * diff[i + 1] < 0) {
+        const andel = diff[i] / (diff[i] - diff[i + 1]);
+        const kors = [u0[0] + andel * (u1[0] - u0[0]), u0[1] + andel * (u1[1] - u0[1])];
+        yta([b0, u0, kors], diff[i] < 0);
+        yta([kors, u1, b1], diff[i + 1] < 0);
+      } else {
+        yta([b0, u0, u1, b1], diff[i] < 0 || diff[i + 1] < 0);
+      }
+    }
+  };
 
   axel([0, 200, 400, 600], yOvre);
   axel([0, 40, 80], yUndre);
@@ -297,16 +370,19 @@ function samlatDiagram() {
     rita('rect', { x: x(i) - 20, width: 18, y: yOvre(budget), height: yOvre(0) - yOvre(budget), class: 'stapel budget' });
     rita('rect', { x: x(i), width: 18, y: yOvre(utfall), height: yOvre(0) - yOvre(utfall), class: 'stapel' });
   });
+  ytor();
   linje(INTAKTER.budget, yOvre, 'budget');
   linje(INTAKTER.utfall, yOvre, 'intakt');
-  punkter(INTAKTER.utfall, yOvre);
+  punkter(INTAKTER.budget, yOvre, 'punkt budgetpunkt');
+  punkter(INTAKTER.utfall, yOvre, 'punkt ut');
   linje(RESULTAT.budget, yUndre, 'budget');
   linje(RESULTAT.utfall, yUndre, 'intakt');
-  punkter(RESULTAT.utfall, yUndre);
+  punkter(RESULTAT.budget, yUndre, 'punkt budgetpunkt');
+  punkter(RESULTAT.utfall, yUndre, 'punkt ut');
   RESULTAT.manader.forEach((m, i) => {
-    tecken(x(i), yOvre(Math.max(INTAKTER.utfall[i], INTAKTER.budget[i])) - 10, skillnad(INTAKTER)[i]);
-    tecken(x(i), yOvre(0) - 6, skillnad(KOSTNADER)[i]);
-    tecken(x(i), yUndre(Math.max(RESULTAT.utfall[i], RESULTAT.budget[i])) - 8, skillnad(RESULTAT)[i]);
+    avvikelsetal(x(i), yOvre(Math.max(INTAKTER.utfall[i], INTAKTER.budget[i])) - 10, skillnad(INTAKTER)[i]);
+    avvikelsetal(x(i), yOvre(0) - 6, skillnad(KOSTNADER)[i]);
+    avvikelsetal(x(i), yUndre(Math.max(RESULTAT.utfall[i], RESULTAT.budget[i])) - 8, skillnad(RESULTAT)[i]);
     skriv(x(i), 360, 'axel', m);
   });
   skriv(36, 14, 'panel', 'Intäkter (linjer) och kostnader (staplar)', 'start');
@@ -316,31 +392,28 @@ function samlatDiagram() {
     el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Intäkter och kostnader, med resultatet under' }),
     bild,
     el('p', { class: 'forkl', text: 'Streckad linje och ofylld stapel: budget. Grön linje och fylld stapel: utfall. ' +
-      'Kostnaderna visas här som positiva belopp. Talen i diagrammet är avvikelsen mot budget.' })
+      'Blå yta: resultatet är bättre än budget, rosa: sämre. Kostnaderna visas som positiva belopp. ' +
+      'Talen i diagrammet är avvikelsen mot budget.' })
   ]);
 }
 
-/* Bild 9: samma månad räknad på två sätt. */
-function teckenval(b) {
+/* Bild 9: en månad räknad på det valda sättet. */
+function teckenexempel(b) {
   const i = b.manad;
   const kropp = el('tbody', {});
   const formel = el('p', { class: 'formel', role: 'status' });
-  const knappar = b.val.map((v) => el('button', { type: 'button', 'data-tecken': v.nyckel, text: v.text }));
-  const rita = (nyckel) => {
-    knappar.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.tecken === nyckel)));
-    formel.textContent = b.val.find((v) => v.nyckel === nyckel).formel;
-    kropp.textContent = '';
-    matten().forEach((m) => kropp.append(el('tr', {}, [
+  const knappar = teckenknappar();
+  narTeckenBytsGor(() => {
+    formel.textContent = valtTecken().formel;
+    kropp.replaceChildren(...matten().map((m) => el('tr', {}, [
       el('th', { scope: 'row', text: m.namn }),
-      el('td', { text: visaTal(m.tal.budget[i]) }),
-      el('td', { text: visaTal(m.tal.utfall[i]) }),
-      avvikelsecell(skillnad(m.tal)[i], nyckel === 'battre')
+      talcell(m.tal.budget[i]),
+      talcell(m.tal.utfall[i]),
+      avvikelsecell(skriven(skillnad(m.tal)[i]))
     ])));
-  };
-  knappar.forEach((k) => k.addEventListener('click', () => rita(k.dataset.tecken)));
-  rita(b.val[0].nyckel);
+  });
   return [
-    el('div', { class: 'teckenval', role: 'group', 'aria-label': 'Tecken på avvikelsen' }, knappar),
+    knappar,
     el('table', { class: 'teckentabell' }, [
       el('caption', { id: 'Tabell3', text: 'Tabell 3. April, räknad på valt sätt (tkr)' }),
       el('thead', {}, [el('tr', {}, ['April', 'Budget', 'Utfall', 'Avvikelse'].map((t) => el('th', { text: t })))]),
@@ -401,7 +474,7 @@ function formvyer() {
       kurvbild('Kurva över budget och utfall per månad, januari till juni. Värdena står i Tabell 2.', 100),
       el('p', { class: 'forkl', text: 'Heldragen linje: utfall. Streckad linje: budget. Talen är påhittade.' })
     ],
-    [el('p', { class: 'textform' }, [el('b', { text: 'Som text: ' }), resultatMening()])]
+    [el('p', { class: 'textform' }, [el('b', { text: 'Som text: ' }), ...resultatMening(false)])]
   ].map((innehall, i) => el('div', { class: 'formvy', 'data-form': String(i) }, innehall));
 }
 

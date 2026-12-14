@@ -5,6 +5,7 @@
  * Kör efter varje ändring i data.js eller versionsraden:  node bygg_text.js
  * Kontrollera utan att skriva:                             node bygg_text.js --kontroll
  *
+ * UPPDATERING 2026-12-14: summakolumn i Tabell 1. Version 1.16.
  * UPPDATERING 2026-12-14: intäkter, kostnader och bilden om minustecknet. Version 1.15.
  * UPPDATERING 2026-12-14: ny fil. Version 1.14.
  */
@@ -16,8 +17,8 @@ const path = require('path');
 
 const fil = path.join(__dirname, 'index.html');
 const data = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
-const { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE } =
-  new Function(data + '\nreturn { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE };')();
+const { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE, TECKENVAL } =
+  new Function(data + '\nreturn { BILDER, KEDJOR, INTAKTER, KOSTNADER, RESULTAT, FORMER, MOTTAGARE, TECKENVAL };')();
 
 const ADRESS = 'https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/';
 
@@ -37,6 +38,7 @@ const lista = (poster, tagg = 'ul') => [
 ];
 const medTecken = (v) => (v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0');
 
+const medSumma = (lista) => [...lista, lista.reduce((a, v) => a + v, 0)];
 const talrad = (namn, tal) => '  <tr><th>' + rent(namn) + '</th>' +
   tal.map((v) => '<td>' + rent(v) + '</td>').join('') + '</tr>';
 
@@ -90,11 +92,11 @@ const TEXT = {
   former: (b) => [
     stycke(b.lead),
     '<table>',
-    '  <tr><th>Månad</th>' + RESULTAT.manader.map((m) => '<th>' + m + '</th>').join('') + '</tr>',
+    '  <tr><th>Månad</th>' + [...RESULTAT.manader, 'Summa'].map((m) => '<th>' + m + '</th>').join('') + '</tr>',
     ...[['Intäkter', INTAKTER], ['Kostnader', KOSTNADER], ['Resultat', RESULTAT]].flatMap(([namn, tal]) => [
-      talrad(namn + ', budget', tal.budget),
-      talrad(namn + ', utfall', tal.utfall),
-      talrad(namn + ', avvikelse', tal.utfall.map((u, i) => medTecken(u - tal.budget[i])))
+      talrad(namn + ', budget', medSumma(tal.budget)),
+      talrad(namn + ', utfall', medSumma(tal.utfall)),
+      talrad(namn + ', avvikelse', medSumma(tal.utfall.map((u, i) => u - tal.budget[i])).map(medTecken))
     ]),
     '</table>',
     stycke(b.not),
@@ -103,7 +105,7 @@ const TEXT = {
 
   tecken: (b) => [
     stycke(b.lead),
-    ...lista(b.val.map((v) => rent(v.text + '. ' + v.formel))),
+    ...lista(TECKENVAL.map((v) => rent(v.text + '. ' + v.formel))),
     stycke(b.not),
     '<p>' + lank(b.lank) + '</p>',
     stycke(b.lardom)

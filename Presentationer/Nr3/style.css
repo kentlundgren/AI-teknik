@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.15, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.16, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -547,6 +547,16 @@ td.minus {
   font-weight: 700;
 }
 
+span.minus {
+  color: #a12727;
+}
+
+td.summa,
+.samlad thead th:last-child {
+  background: #f2f4f7;
+  font-weight: 700;
+}
+
 figure {
   margin: 0;
 }
@@ -586,7 +596,9 @@ polyline.utfall {
 
 /* Bild 8: samlad tabell och diagram */
 .typ-former .lead {
+  max-width: none;
   margin-bottom: 1vh;
+  font-size: clamp(1rem, 2.4vh, 1.4rem);
 }
 
 .typ-former .textform {
@@ -616,7 +628,7 @@ table.samlad {
 }
 
 svg.samlat {
-  max-height: 40vh;
+  max-height: 39vh;
 }
 
 .samlat .panel {
@@ -640,6 +652,20 @@ svg.samlat {
 
 .stapel {
   fill: #f6c4a8;
+}
+
+.yta.samre {
+  fill: #f4c3c3;
+}
+
+.yta.battre {
+  fill: #c5d8f0;
+}
+
+.punkt.budgetpunkt {
+  fill: #fff;
+  stroke: var(--dam);
+  stroke-width: 2;
 }
 
 .stapel.budget {
@@ -677,19 +703,43 @@ polyline.intakt {
 
 .teckenval button {
   padding: 8px 18px;
-  border: 2px solid var(--bla);
+  border: 2px solid var(--kant);
   border-radius: 999px;
   background: #fff;
-  color: var(--bla);
+  color: var(--text);
   font: inherit;
   font-size: clamp(1rem, 2.6vh, 1.4rem);
   cursor: pointer;
 }
 
 .teckenval button[aria-pressed="true"] {
-  background: var(--bla);
-  color: #fff;
+  border: 2px solid var(--bla);
+  background: var(--bla-ljus);
+  box-shadow: 0 0 0 2px var(--bla);
   font-weight: 700;
+}
+
+.valrad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 1vh;
+}
+
+.valrad .teckenval {
+  margin: 0;
+}
+
+.valrad .teckenval button {
+  padding: 4px 14px;
+  font-size: clamp(0.9rem, 2vh, 1.15rem);
+}
+
+.typ-former .valrad .textform {
+  flex: 1;
+  min-width: 18rem;
+  margin: 0;
 }
 
 table.teckentabell {
@@ -1353,7 +1403,11 @@ button.natnod {
 
   .samlad th,
   .samlad td {
-    padding: 2px 3px;
+    padding: 2px;
+  }
+
+  table.samlad {
+    font-size: 0.66rem;
   }
 
   .samlat .axel,
@@ -1362,7 +1416,9 @@ button.natnod {
     font-size: 18px;
   }
 
+  .typ-former .lead,
   .teckenval button,
+  .valrad .teckenval button,
   .formel,
   .typ-former .lardom,
   .typ-kedjor .lardom,
