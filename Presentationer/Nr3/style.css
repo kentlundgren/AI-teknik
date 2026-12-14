@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.5, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.6, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -109,6 +109,56 @@ a {
 /* Bild 1 */
 .bild.typ-titel {
   justify-content: center;
+}
+
+.skiss {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 62rem;
+  margin-top: 5vh;
+}
+
+.skissruta {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 15vh;
+  padding: 8px;
+  border: 3px solid;
+  border-radius: 14px;
+  font-size: clamp(1rem, 3.4vh, 2rem);
+  font-weight: 700;
+}
+
+.skissruta.in {
+  background: var(--in);
+  border-color: var(--in-kant);
+}
+
+.skissruta.mitten {
+  background: var(--bla-ljus);
+  border-color: var(--bla);
+}
+
+.skissruta.ut {
+  background: var(--gron);
+  border-color: var(--gron-kant);
+}
+
+.skisspil {
+  font-size: clamp(1.4rem, 5vh, 3rem);
+  line-height: 1;
+}
+
+/* Pilen har samma färg som rutan den kommer ifrån. */
+.skisspil.fran-in {
+  color: #c9b83c;
+}
+
+.skisspil.fran-mitten {
+  color: var(--bla);
 }
 
 /* Bild 2: modellen */
@@ -300,14 +350,21 @@ a {
 
 /* Bild 7: pro bono */
 .engagemang {
-  padding: 1.5vh 14px;
+  padding: 0.8vh 14px 1vh;
   border: 1px solid var(--kant);
   border-radius: 12px;
-  font-size: clamp(0.95rem, 2.5vh, 1.4rem);
+  font-size: clamp(0.9rem, 2.1vh, 1.2rem);
+}
+
+.engagemanghuvud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 24px;
 }
 
 .engagemang h3 {
-  margin: 0 0 1vh;
+  margin: 0 0 0.5vh;
   color: var(--bla);
 }
 
@@ -326,8 +383,8 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  margin: 1vh 0 0;
-  font-size: 0.95rem;
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 /* Bild 6: ansvaret */
@@ -858,6 +915,20 @@ polyline.utfall {
 
   .engagemang {
     padding: 8px;
+  }
+
+  .skiss {
+    gap: 6px;
+  }
+
+  .skissruta {
+    min-height: 4.5rem;
+    padding: 4px 2px;
+    font-size: 0.85rem;
+  }
+
+  .skisspil {
+    font-size: 1.1rem;
   }
 
   .flode {

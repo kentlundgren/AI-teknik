@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
  * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.
  * UPPDATERING 2026-12-14: varje system har sitt steg, för färgen. Version 1.4.
  * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
@@ -95,6 +96,7 @@ const BILDER = [
     id: 'titel',
     typ: 'titel',
     rubrik: 'Förstå först, räkna sedan',
+    skiss: ['Input', 'Omvandling', 'Output'],
     lead: 'Så har jag hanterat data som ekonom och controller: från indata, via omvandling, till rapporter för chefer, ledning och nämnd.'
   },
   {
@@ -173,6 +175,16 @@ const BILDER = [
           { text: 'Statistiken', href: BAS + 'foreningar/BjerredsSaltsjobad/' },
           { text: 'Elförbrukningen', href: BAS + 'Bjerred-el/index.html' },
           { text: 'Bjerreds saltsjöbad', href: 'https://bjerredskallbadhus.se/' }
+        ]
+      },
+      {
+        namn: 'Vindkraft, egna kalkyler',
+        indata: 'Uppgifter om verk, produktion, elpris och kostnader',
+        omvandling: 'Kalkyler i Excel och på webben. De tidiga, med tidig AI, utgick bara från investeraren',
+        ut: 'Fem parter får var sin information: investeraren, markägaren, kommunen, andelsägaren och den närboende',
+        lankar: [
+          { text: 'Sammanställningen för fem parter', href: BAS + 'Vindkraft/vindkraftskalkyl/' },
+          { text: 'En tidig kalkyl', href: 'https://kentlundgren.se/kalkyler/vindkraftskalkyl.html' }
         ]
       }
     ]

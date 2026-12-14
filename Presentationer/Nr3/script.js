@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
  * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.
  * UPPDATERING 2026-12-14: färger efter indata, omvandling, utdata. Version 1.4.
  * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
@@ -70,7 +71,16 @@ function iFlodesordning(kedjor) {
 }
 
 const BYGGARE = {
-  titel: (b) => [el('p', { class: 'lead', text: b.lead })],
+  titel: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    el('div', { class: 'skiss', role: 'img', 'aria-label': 'Modellen: ' + b.skiss.join(', ') }, [
+      el('span', { class: 'skissruta in', text: b.skiss[0] }),
+      el('span', { class: 'skisspil fran-in', 'aria-hidden': 'true', text: '➜' }),
+      el('span', { class: 'skissruta mitten', text: b.skiss[1] }),
+      el('span', { class: 'skisspil fran-mitten', 'aria-hidden': 'true', text: '➜' }),
+      el('span', { class: 'skissruta ut', text: b.skiss[2] })
+    ])
+  ],
 
   modell: (b) => {
     const rad = el('div', { class: 'modell' });
@@ -126,15 +136,17 @@ const BYGGARE = {
   probono: (b) => [
     el('p', { class: 'lead', text: b.lead }),
     el('div', { class: 'kedjor' }, b.kedjor.map((k) => el('div', { class: 'engagemang' }, [
-      el('h3', { text: k.namn }),
+      el('div', { class: 'engagemanghuvud' }, [
+        el('h3', { text: k.namn }),
+        el('p', { class: 'flodeslankar' }, k.lankar.map((l) => lank(l.text, l.href)))
+      ]),
       el('div', { class: 'flode' }, [
         chip('in', 'Indata', k.indata),
         kedjepil(),
         chip('mitten', 'Omvandling', k.omvandling),
         kedjepil(),
         chip('ut', 'Vem får resultatet', k.ut)
-      ]),
-      el('p', { class: 'flodeslankar' }, k.lankar.map((l) => lank(l.text, l.href)))
+      ])
     ])))
   ],
 
