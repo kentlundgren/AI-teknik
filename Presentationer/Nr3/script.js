@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: exempel på bild 2 som leder till bilderna. Version 1.9.
  * UPPDATERING 2026-12-14: bild 9 visar vald form med talen från bild 8. Version 1.8.
  * UPPDATERING 2026-12-14: Indata, omvandling, utdata överallt; bild 9 är ett klickbart nät. Version 1.7.
  * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
@@ -72,6 +73,15 @@ function iFlodesordning(kedjor) {
   return [...kedjor].sort((a, b) => plats[a.systemsteg] - plats[b.systemsteg]);
 }
 
+/* Ett exempel på bild 2: länk till en bild här, eller (med pil) till en annan sida. */
+function exempel(p) {
+  if (p.href) return el('li', {}, [lank(p.text + ' ↗', p.href)]);
+  const nummer = BILDER.findIndex((b) => b.id === p.till) + 1;
+  return el('li', {}, [
+    el('a', { href: '#' + p.till }, [el('span', { text: p.text }), el('small', { text: 'bild ' + nummer })])
+  ]);
+}
+
 const BYGGARE = {
   titel: (b) => [
     el('p', { class: 'lead', text: b.lead }),
@@ -90,12 +100,22 @@ const BYGGARE = {
       rad.append(el('div', { class: 'zon ' + z.klass }, [
         el('p', { class: 'etikett', text: z.etikett }),
         el('h3', { text: z.rubrik }),
-        el('p', { text: z.text })
+        el('p', { text: z.text }),
+        el('ul', { class: 'exempel' }, z.punkter.map(exempel))
       ]));
       if (i < b.zoner.length - 1) rad.append(el('div', { class: 'pil', 'aria-hidden': 'true' }));
     });
+    const knapp = el('button', {
+      type: 'button', class: 'visaexempel', id: 'exemplen', 'aria-expanded': 'false', text: 'Visa exemplen'
+    });
+    knapp.addEventListener('click', () => {
+      const oppen = rad.classList.toggle('oppen');
+      knapp.setAttribute('aria-expanded', String(oppen));
+      knapp.textContent = oppen ? 'Dölj exemplen' : 'Visa exemplen';
+    });
     return [
       rad,
+      knapp,
       el('div', { class: 'airad' }, [
         el('p', { text: b.ai }),
         lank(b.huvudlank.text, b.huvudlank.href, 'knapp'),
@@ -480,6 +500,8 @@ function visaAdressen() {
   const mal = id && document.getElementById(id);
   const vy = mal && mal.closest('[data-form]');
   if (vy) vy.dispatchEvent(new Event('visaform'));
+  // Direktlänken till exemplen på bild 2 öppnar dem.
+  if (id === 'exemplen' && mal.getAttribute('aria-expanded') === 'false') mal.click();
 }
 
 function modalOppen() {

@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.8 · 2026-12-14
+Version 1.9 · 2026-12-14
 
 ## Vad och för vem
 
@@ -19,7 +19,7 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 | Bild | Ankare | Innehåll | Roll |
 |---|---|---|---|
 | 1 | `#titel` | Förstå först, räkna sedan, med modellen som skiss | Budskapet |
-| 2 | `#modellen` | Indata, omvandling, utdata, med raden om AI | Kartan |
+| 2 | `#modellen` | Indata, omvandling, utdata, med raden om AI. Exemplen visas på begäran och leder till bilderna (`#exemplen` öppnar dem direkt) | Kartan |
 | 3 | `#nychef` | En ny chef | A |
 | 4 | `#utomhusbad` | Utomhusbadet | A |
 | 5 | `#kedjan` | Fyra kedjor, fyra organisationer, med pilar som visar flödet | B |
@@ -35,6 +35,7 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 
 - Berättelserna och kedjorna kommer från [modellsidan](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/). Inga nya fall, utom pro bono-arbetet på bild 7 (Kalmar Nation, Bjerreds saltsjöbad och vindkraftskalkylerna), som visas utan siffror eller uppgifter ur föreningarna.
 - Talen på bild 8 är påhittade och märkta så.
+- Bild 2 byggs ut i två steg i stället för att få en egen bild: först tre rutor, sedan exemplen ur [modellsidans Diagram 1](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Diagram1) som länkar. Översättningstabellen och Generativ AI finns inte som bilder här och länkar ut.
 - AI får en rad på bild 2, med Nr1 som huvudlänk och Nr2 som mindre länk.
 - Nr2 har en annan målgrupp än Nr3. Jag har ändå valt att länka dit.
 - Färglogik i alla bilder: indata gul, omvandling blå, utdata grön. Lärdomsrutorna är grå, så att de inte läses som utdata.

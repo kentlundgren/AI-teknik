@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.8, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.9, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -214,12 +214,65 @@ a {
   content: "➜";
 }
 
+/* Exemplen i rutorna visas först på begäran. */
+.exempel {
+  display: none;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modell.oppen .exempel {
+  display: block;
+}
+
+.exempel li {
+  margin-top: 6px;
+}
+
+.exempel a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0.5vh 10px;
+  border: 1px solid var(--kant);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.exempel a:hover,
+.exempel a:focus-visible {
+  border-color: var(--bla);
+  box-shadow: 0 0 0 2px var(--bla);
+}
+
+.exempel small {
+  color: var(--dam);
+  white-space: nowrap;
+}
+
+.visaexempel {
+  align-self: flex-start;
+  margin-top: 2vh;
+  padding: 6px 16px;
+  border: 1px solid var(--bla);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bla);
+  font: inherit;
+  cursor: pointer;
+}
+
 .airad {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 18px;
-  margin: 3vh 0 1vh;
+  margin: 2vh 0 1vh;
   font-size: clamp(1rem, 2.6vh, 1.4rem);
 }
 

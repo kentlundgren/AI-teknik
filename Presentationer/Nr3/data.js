@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: exempel på bild 2 som leder till bilderna. Version 1.9.
  * UPPDATERING 2026-12-14: bild 9 visar vald form med talen från bild 8. Version 1.8.
  * UPPDATERING 2026-12-14: Indata, omvandling, utdata överallt; bild 9 är ett klickbart nät. Version 1.7.
  * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
@@ -112,9 +113,27 @@ const BILDER = [
     typ: 'modell',
     rubrik: 'Indata, omvandling, utdata',
     zoner: [
-      { klass: 'in', etikett: '1 Indata', rubrik: 'Jag förstår och validerar', text: 'Först tar jag reda på vad siffran betyder.' },
-      { klass: 'mitten', etikett: '2 Omvandling', rubrik: 'Jag jobbar verksamhetsnära', text: 'Här behandlas data, och här ser jag var rutiner, system och kunskap behöver utvecklas.' },
-      { klass: 'ut', etikett: '3 Utdata', rubrik: 'Jag anpassar till mottagaren', text: 'Samma data kan visas på många sätt.' }
+      { klass: 'in', etikett: '1 Indata', rubrik: 'Jag förstår och validerar', text: 'Först tar jag reda på vad siffran betyder.',
+        punkter: [
+          { text: 'En ny chef', till: 'nychef' },
+          { text: 'Ett utomhusbad med läckage', till: 'utomhusbad' },
+          { text: 'Översättningstabellen för hyresobjekt', href: MODELL + '#Diagram1' }
+        ] },
+      { klass: 'mitten', etikett: '2 Omvandling', rubrik: 'Jag jobbar verksamhetsnära', text: 'Här behandlas data, och här ser jag var rutiner, system och kunskap behöver utvecklas.',
+        punkter: [
+          { text: 'Behov av utveckling', till: 'ansvaret' },
+          { text: 'Införda IT-system', till: 'kedjan' },
+          { text: 'BI-system', till: 'kedjan' },
+          { text: 'Excel', till: 'kedjan' },
+          { text: 'Generativ AI', href: BAS + 'AI-teknik/Presentationer/Nr1/' }
+        ] },
+      { klass: 'ut', etikett: '3 Utdata', rubrik: 'Jag anpassar till mottagaren', text: 'Samma data kan visas på många sätt.',
+        punkter: [
+          { text: 'Tabell: budget, utfall, avvikelse', till: 'formerna' },
+          { text: 'Diagram över tid', till: 'formerna' },
+          { text: 'Utbilda chefer', till: 'ansvaret' },
+          { text: 'Coacha och undervisa', till: 'ansvaret' }
+        ] }
     ],
     ai: 'På senare tid tar jag också hjälp av AI-agenter i omvandlingen.',
     huvudlank: { text: 'Se hur: AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
