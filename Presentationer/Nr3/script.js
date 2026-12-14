@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
  * UPPDATERING 2026-12-14: pilar på bild 5, systemen på bild 6. Version 1.1.
  * UPPDATERING 2026-12-14: ny fil. Version 1.0.
  */
@@ -108,6 +109,21 @@ const BYGGARE = {
       el('p', { class: 'mittansvar' }, [el('b', { text: 'Mitt ansvar' }), el('span', {}, medOrd(k.ansvar))])
     ]))),
     el('p', { class: 'lardom', text: b.lardom })
+  ],
+
+  probono: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    el('div', { class: 'kedjor' }, b.kedjor.map((k) => el('div', { class: 'engagemang' }, [
+      el('h3', { text: k.namn }),
+      el('div', { class: 'flode' }, [
+        chip('in', 'Indata', k.indata),
+        kedjepil(),
+        chip('mitten', 'Omvandling', k.omvandling),
+        kedjepil(),
+        chip('ut', 'Vem får resultatet', k.ut)
+      ]),
+      el('p', { class: 'flodeslankar' }, k.lankar.map((l) => lank(l.text, l.href)))
+    ])))
   ],
 
   former: (b) => {
@@ -292,8 +308,9 @@ function startaBladdring() {
       visa(nu - 1, true);
     } else if (e.key === 'f' || e.key === 'F') {
       document.getElementById('helskarm').click();
-    } else if (/^[1-9]$/.test(e.key)) {
-      visa(Number(e.key) - 1, true);
+    } else if (/^[0-9]$/.test(e.key)) {
+      // 0 går till bild 10.
+      visa((Number(e.key) || 10) - 1, true);
     }
   });
 

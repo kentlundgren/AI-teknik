@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
  * UPPDATERING 2026-12-14: systembeskrivningar till bild 6. Version 1.1.
  * UPPDATERING 2026-12-14: ny fil. Version 1.0.
  */
@@ -136,6 +137,35 @@ const BILDER = [
     rubrik: 'Systemen och mitt extra ansvar',
     lead: 'Ett system ger nytta först när de som ska använda det förstår det.',
     lardom: 'Originaldatan är viktig, och det är kanske extra tydligt i ett tillverkande bolag.'
+  },
+  {
+    id: 'probono',
+    typ: 'probono',
+    rubrik: 'Samma kedja, pro bono',
+    lead: 'Data går att följa upp även utanför arbetet.',
+    kedjor: [
+      {
+        namn: 'Kalmar Nation, lekmannarevisor',
+        indata: 'Bokföring, bokslut och styrelseprotokoll',
+        omvandling: 'Jag granskar, stämmer av och ställer frågor',
+        ut: 'Nationens medlemmar, genom en revisionsberättelse',
+        lankar: [
+          { text: 'Min sida om revisionen', href: BAS + 'foreningar/KalmarNation/revision/' },
+          { text: 'Kalmar Nation', href: 'https://kalmarnation.nu/' }
+        ]
+      },
+      {
+        namn: 'Bjerreds saltsjöbad',
+        indata: 'Medlems- och inpasseringsuppgifter samt elförbrukning',
+        omvandling: 'Jag sammanställer och gör diagram',
+        ut: 'Styrelsen, genom öppna webbsidor',
+        lankar: [
+          { text: 'Statistiken', href: BAS + 'foreningar/BjerredsSaltsjobad/' },
+          { text: 'Elförbrukningen', href: BAS + 'Bjerred-el/index.html' },
+          { text: 'Bjerreds saltsjöbad', href: 'https://bjerredskallbadhus.se/' }
+        ]
+      }
+    ]
   },
   {
     id: 'formerna',
