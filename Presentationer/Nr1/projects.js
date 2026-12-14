@@ -350,6 +350,17 @@ subprocess.run([<span class="str">"ffmpeg"</span>, <span class="str">"-i"</span>
     image: "images/lnf-kalendern.png"
   },
   {
+    id: "forsta-forst",
+    kind: "screenshot",
+    year: "dec2026",
+    title: "Förstå först, räkna sedan",
+    caption: "Så har jag hanterat data som ekonom och controller, från indata via omvandling till rapporter för chefer, ledning och nämnd. Ett bildspel i tio bilder att bläddra i.",
+    url: "https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/",
+    image: "../Nr3/og-bild.jpg",
+    imageFit: "contain",
+    imagePosition: "center"
+  },
+  {
     id: "blogglasning-2026",
     kind: "readinglist",
     year: "2026",
