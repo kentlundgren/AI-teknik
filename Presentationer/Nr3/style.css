@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.13, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.14, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -1254,6 +1254,30 @@ button.natnod {
   .corner {
     bottom: 4px;
   }
+}
+
+/* Utan JavaScript visas texten som en vanlig sida. Med JavaScript syns den aldrig. */
+html.js .statisk {
+  display: none;
+}
+
+html:not(.js) body {
+  overflow: auto;
+  padding: 36px 6vw 90px;
+}
+
+html:not(.js) .styr,
+html:not(.js) .corner-right {
+  display: none;
+}
+
+html:not(.js) .ver {
+  position: static;
+  transform: none;
+}
+
+.statisk {
+  max-width: 68rem;
 }
 
 @media print {

@@ -1,5 +1,6 @@
 /*
- * Allt innehåll i bildspelet.
+ * Allt innehåll i bildspelet. Kör node bygg_text.js efter en ändring.
+ * UPPDATERING 2026-12-14: IPO-modellen nämns på bild 2. Version 1.14.
  * UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
  * UPPDATERING 2026-12-14: allmännare exempel i lärdomen på bild 5. Version 1.12.
  * UPPDATERING 2026-12-14: lärdom om beslutsstöd på bild 5; vattenverket på bild 4. Version 1.11.
@@ -142,7 +143,7 @@ const BILDER = [
     ai: 'På senare tid tar jag också hjälp av AI-agenter i omvandlingen.',
     huvudlank: { text: 'Se hur: AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
     bilank: { text: 'Mer i Provbänken (Nr2)', href: BAS + 'AI-teknik/Presentationer/Nr2/' },
-    kalla: { fore: 'Modellen: ', text: 'Wikipedia (u.å.b)', href: 'https://en.wikipedia.org/wiki/IPO_model', efter: ', IPO model.' }
+    kalla: { fore: 'Modellen, ofta kallad IPO-modellen: ', text: 'Wikipedia (u.å.b)', href: 'https://en.wikipedia.org/wiki/IPO_model', efter: ', IPO model.' }
   },
   {
     id: 'nychef',

@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 5. Version 1.11.
  * UPPDATERING 2026-12-14: exempel på bild 2 som leder till bilderna. Version 1.9.
@@ -441,6 +442,8 @@ function byggNat(namn) {
 
 function byggBilder() {
   const yta = document.getElementById('bilder');
+  // Texten för läsare utan JavaScript (byggd av bygg_text.js) ersätts av bilderna.
+  yta.textContent = '';
   BILDER.forEach((b) => {
     const titel = el(b.typ === 'titel' ? 'h1' : 'h2', { class: 'harankare' }, [
       b.rubrik,

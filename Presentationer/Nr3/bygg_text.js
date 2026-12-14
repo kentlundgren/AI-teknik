@@ -1,0 +1,169 @@
+/*
+ * Skriver bildspelets text som vanlig HTML i index.html, så att den kan läsas utan JavaScript,
+ * till exempel av sökmotorer. Skriver också sidans strukturerade data (JSON-LD).
+ *
+ * Kör efter varje ändring i data.js eller versionsraden:  node bygg_text.js
+ * Kontrollera utan att skriva:                             node bygg_text.js --kontroll
+ *
+ * UPPDATERING 2026-12-14: ny fil. Version 1.14.
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const fil = path.join(__dirname, 'index.html');
+const data = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
+const { BILDER, KEDJOR, RESULTAT, FORMER, MOTTAGARE } =
+  new Function(data + '\nreturn { BILDER, KEDJOR, RESULTAT, FORMER, MOTTAGARE };')();
+
+const ADRESS = 'https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/';
+
+const rent = (text) => String(text)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const lank = (l) => '<a href="' + rent(l.href) + '">' + rent(l.text) + '</a>';
+const stycke = (text) => '<p>' + rent(text) + '</p>';
+const rubrik3 = (text) => '<h3>' + rent(text) + '</h3>';
+const lista = (poster, tagg = 'ul') => [
+  '<' + tagg + '>',
+  ...poster.map((p) => '  <li>' + p + '</li>'),
+  '</' + tagg + '>'
+];
+const medTecken = (v) => (v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0');
+
+/* En funktion per slags bild. Var och en ger raderna under bildens rubrik. */
+const TEXT = {
+  titel: (b) => [stycke(b.lead), stycke('Modellen: ' + b.skiss.join(', ') + '.')],
+
+  modell: (b) => [
+    ...b.zoner.flatMap((z) => [
+      rubrik3(z.etikett + ': ' + z.rubrik),
+      stycke(z.text),
+      ...lista(z.punkter.map((p) => (
+        p.href ? lank(p) : '<a href="#' + p.till + '">' + rent(p.text) + '</a>'
+      )))
+    ]),
+    stycke(b.ai),
+    '<p>' + lank(b.huvudlank) + ' · ' + lank(b.bilank) + '</p>',
+    '<p>' + rent(b.kalla.fore) + lank(b.kalla) + rent(b.kalla.efter) + '</p>'
+  ],
+
+  berattelse: (b) => [stycke(b.lead), ...lista(b.steg.map(rent), 'ol'), stycke(b.lardom)],
+
+  kedjor: (b) => [
+    stycke(b.lead),
+    ...lista(KEDJOR.map((k) => rent(
+      k.org + '. Indata: ' + k.indata + '. Omvandling: ' + k.omvandling + '. Utdata: ' + k.rapporter + '.'
+    ))),
+    '<p>' + rent(b.lardom.fore) + lank(b.lardom) + rent(b.lardom.efter) + '</p>'
+  ],
+
+  ansvar: (b) => [
+    stycke(b.lead),
+    ...KEDJOR.flatMap((k) => [
+      rubrik3(k.system + ' (' + k.org + ')'),
+      stycke(k.fokus + '. ' + k.anvandning),
+      stycke('Mitt ansvar: ' + k.ansvar)
+    ]),
+    stycke(b.lardom)
+  ],
+
+  probono: (b) => [
+    stycke(b.lead),
+    ...b.kedjor.flatMap((k) => [
+      rubrik3(k.namn),
+      stycke('Indata: ' + k.indata + '. Omvandling: ' + k.omvandling + '. Utdata: ' + k.ut + '.'),
+      ...lista(k.lankar.map(lank))
+    ]),
+    stycke(b.lardom)
+  ],
+
+  former: (b) => [
+    stycke(b.lead),
+    '<table>',
+    '  <tr><th>Månad</th><th>Budget</th><th>Utfall</th><th>Avvikelse</th></tr>',
+    ...RESULTAT.manader.map((m, i) => '  <tr><th>' + m + '</th><td>' + RESULTAT.budget[i] + '</td><td>' +
+      RESULTAT.utfall[i] + '</td><td>' + medTecken(RESULTAT.utfall[i] - RESULTAT.budget[i]) + '</td></tr>'),
+    '</table>',
+    stycke(b.not)
+  ],
+
+  nat: () => [
+    rubrik3('Former'),
+    ...lista(FORMER.map((f) => rent(f.namn + ': ' + f.ger))),
+    rubrik3('Mottagare'),
+    ...lista(MOTTAGARE.map((m) => rent(m.vem + ': ' + m.behov)))
+  ],
+
+  avslutning: (b) => [
+    stycke(b.lead),
+    ...lista(b.lankar.map(lank)),
+    rubrik3('Källor'),
+    ...lista(b.kallor.map((k) => rent(k.fore) + lank(k) + rent(k.efter) + ' <i>(' + rent(k.varfor) + ')</i>'))
+  ]
+};
+
+function textblock() {
+  return BILDER.flatMap((b) => {
+    const niva = b.typ === 'titel' ? 'h1' : 'h2';
+    return [
+      '<section class="statisk" id="' + b.id + '">',
+      '  <' + niva + '>' + rent(b.rubrik) + '</' + niva + '>',
+      ...TEXT[b.typ](b).map((rad) => '  ' + rad),
+      '</section>'
+    ];
+  });
+}
+
+function strukturerade(html) {
+  const version = html.match(/class="ver">[^<]*Version ([\d.]+) · (\d{4}-\d\d-\d\d)</);
+  const beskrivning = html.match(/<meta name="description" content="([^"]*)">/);
+  const titel = html.match(/<title>([^<]*)<\/title>/);
+  if (!version || !beskrivning || !titel) throw new Error('Hittar inte titel, beskrivning eller versionsrad.');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: titel[1],
+    description: beskrivning[1],
+    url: ADRESS,
+    image: ADRESS + 'og-bild.jpg',
+    inLanguage: 'sv',
+    author: { '@type': 'Person', name: 'Kent Lundgren', url: 'https://kentlundgren.se/' },
+    version: version[1],
+    dateModified: version[2],
+    keywords: ['IPO-modellen', 'indata, omvandling, utdata', 'ekonomistyrning', 'nyckeltal', 'BI-system',
+      'beslutsstöd', 'generativ AI']
+  };
+  return ['<script type="application/ld+json">', ...JSON.stringify(ld, null, 2).split('\n'), '</script>'];
+}
+
+/* Byter innehållet mellan <!-- namn:start --> och <!-- namn:slut -->. */
+function byt(html, namn, rader) {
+  const monster = new RegExp('^([ \\t]*)<!-- ' + namn + ':start -->[\\s\\S]*?<!-- ' + namn + ':slut -->', 'm');
+  if (!monster.test(html)) throw new Error('Hittar inte blocket ' + namn + ' i index.html.');
+  return html.replace(monster, (hela, indrag) => [
+    '<!-- ' + namn + ':start -->',
+    ...rader,
+    '<!-- ' + namn + ':slut -->'
+  ].map((rad) => indrag + rad).join('\n'));
+}
+
+const original = fs.readFileSync(fil, 'utf8');
+const radslut = original.includes('\r\n') ? '\r\n' : '\n';
+let html = original.replace(/\r\n/g, '\n');
+html = byt(html, 'ld', strukturerade(html));
+html = byt(html, 'text', textblock());
+html = html.replace(/\n/g, radslut);
+
+if (process.argv.includes('--kontroll')) {
+  const ajour = html === original;
+  console.log(ajour ? 'index.html är ajour.' : 'index.html är inte ajour: kör node bygg_text.js');
+  process.exit(ajour ? 0 : 1);
+}
+fs.writeFileSync(fil, html);
+console.log('index.html uppdaterad.');

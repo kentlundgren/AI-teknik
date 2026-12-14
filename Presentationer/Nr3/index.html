@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Förstå först, räkna sedan. Bildspel om hur jag hanterar data.
+  UPPDATERING 2026-12-14: ny titel och beskrivning, texten läsbar utan JavaScript. Version 1.14.
   UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
   UPPDATERING 2026-12-14: allmännare exempel i lärdomen på bild 5. Version 1.12.
   UPPDATERING 2026-12-14: lärdom om beslutsstöd på bild 5; vattenverket på bild 4. Version 1.11.
@@ -20,8 +21,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Förstå först, räkna sedan – Kent Lundgren</title>
-  <meta name="description" content="Hur jag hanterar data: indata, omvandling och utdata.">
+  <title>Förstå först, räkna sedan: indata, omvandling, utdata i ekonomistyrning</title>
+  <meta name="description" content="IPO-modellen (indata, omvandling, utdata) i ekonomistyrning: nyckeltal, BI-system och beslutsstöd, och rapporter för chefer, ledning och nämnd.">
+  <meta name="author" content="Kent Lundgren">
+  <link rel="canonical" href="https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:title" content="Förstå först, räkna sedan">
@@ -36,6 +39,36 @@
   <meta name="twitter:description" content="Så har jag hanterat data: från indata, via omvandling, till rapporter för chefer, ledning och nämnd.">
   <meta name="twitter:image" content="https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/og-bild.jpg">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- ld:start -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Förstå först, räkna sedan: indata, omvandling, utdata i ekonomistyrning",
+    "description": "IPO-modellen (indata, omvandling, utdata) i ekonomistyrning: nyckeltal, BI-system och beslutsstöd, och rapporter för chefer, ledning och nämnd.",
+    "url": "https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/",
+    "image": "https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/og-bild.jpg",
+    "inLanguage": "sv",
+    "author": {
+      "@type": "Person",
+      "name": "Kent Lundgren",
+      "url": "https://kentlundgren.se/"
+    },
+    "version": "1.14",
+    "dateModified": "2026-12-14",
+    "keywords": [
+      "IPO-modellen",
+      "indata, omvandling, utdata",
+      "ekonomistyrning",
+      "nyckeltal",
+      "BI-system",
+      "beslutsstöd",
+      "generativ AI"
+    ]
+  }
+  </script>
+  <!-- ld:slut -->
 </head>
 <body>
   <nav class="smulor" aria-label="Brödsmulor">
@@ -46,7 +79,162 @@
   </nav>
 
   <main id="bilder">
-    <noscript><p class="utanskript">Bildspelet behöver JavaScript.</p></noscript>
+    <noscript><p class="utanskript">Bildspelet behöver JavaScript. Texten i bilderna står här nedanför.</p></noscript>
+    <!-- Byggd av bygg_text.js ur data.js. Ändra inte för hand. -->
+    <!-- text:start -->
+    <section class="statisk" id="titel">
+      <h1>Förstå först, räkna sedan</h1>
+      <p>Så har jag hanterat data som ekonom och controller: från indata, via omvandling, till rapporter för chefer, ledning och nämnd.</p>
+      <p>Modellen: Indata, Omvandling, Utdata.</p>
+    </section>
+    <section class="statisk" id="modellen">
+      <h2>Indata, omvandling, utdata</h2>
+      <h3>1 Indata: Jag förstår och validerar</h3>
+      <p>Först tar jag reda på vad siffran betyder.</p>
+      <ul>
+        <li><a href="#nychef">En ny chef</a></li>
+        <li><a href="#utomhusbad">Ett utomhusbad med läckage</a></li>
+        <li><a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Diagram1">Översättningstabellen för hyresobjekt</a></li>
+      </ul>
+      <h3>2 Omvandling: Jag jobbar verksamhetsnära</h3>
+      <p>Här behandlas data, och här ser jag var rutiner, system och kunskap behöver utvecklas.</p>
+      <ul>
+        <li><a href="#ansvaret">Behov av utveckling</a></li>
+        <li><a href="#kedjan">Införda IT-system</a></li>
+        <li><a href="#kedjan">BI-system</a></li>
+        <li><a href="#kedjan">Excel</a></li>
+        <li><a href="https://kentlundgren.github.io/AI-teknik/Presentationer/Nr1/">Generativ AI</a></li>
+      </ul>
+      <h3>3 Utdata: Jag anpassar till mottagaren</h3>
+      <p>Samma data kan visas på många sätt.</p>
+      <ul>
+        <li><a href="#formerna">Tabell: budget, utfall, avvikelse</a></li>
+        <li><a href="#formerna">Diagram över tid</a></li>
+        <li><a href="#ansvaret">Utbilda chefer</a></li>
+        <li><a href="#ansvaret">Coacha och undervisa</a></li>
+      </ul>
+      <p>På senare tid tar jag också hjälp av AI-agenter i omvandlingen.</p>
+      <p><a href="https://kentlundgren.github.io/AI-teknik/Presentationer/Nr1/">Se hur: AI-projekt, en resa (Nr1)</a> · <a href="https://kentlundgren.github.io/AI-teknik/Presentationer/Nr2/">Mer i Provbänken (Nr2)</a></p>
+      <p>Modellen, ofta kallad IPO-modellen: <a href="https://en.wikipedia.org/wiki/IPO_model">Wikipedia (u.å.b)</a>, IPO model.</p>
+    </section>
+    <section class="statisk" id="nychef">
+      <h2>En ny chef</h2>
+      <p>Chefen var ny och osäker på uppdraget, på intäkterna och på kostnaderna, och en del av kostnaderna låg på fel ställe.</p>
+      <ol>
+        <li>Jag undersökte själv allt underlag och alla bakomliggande fakta, för att förstå chefens och avdelningens verklighet.</li>
+        <li>Jag gjorde en sammanställning.</li>
+        <li>När jag var redo satte jag mig ner med chefen och gick igenom den tillsammans.</li>
+      </ol>
+      <p>Det är bra att ibland gå igenom redovisningen mer i detalj. En ny chef kan behöva extra stöd av en ekonom och verksamhetsutvecklare.</p>
+    </section>
+    <section class="statisk" id="utomhusbad">
+      <h2>Ett utomhusbad med läckage</h2>
+      <p>Under några månader hade vi märkt ökade driftskostnader vid ett utomhusbad, främst för vatten. Jag tittade först på underlaget från vattenverket: hade vi kanske blivit dubbelfakturerade? Eller visade någon av de flera vattenmätarna fel?</p>
+      <ol>
+        <li>Jag kontaktade vattenverket och fick vattenåtgången under ungefär två år, för att se vad som var normalt.</li>
+        <li>Jag räknade på vad läckaget kostade i vatten, energi och kemikalier. Det blev flera hundra tusen kronor extra.</li>
+        <li>Sedan satte jag mig ner med den ansvarige, som fick ett konkret underlag att ta vidare i organisationen.</li>
+      </ol>
+      <p>Som controller behöver jag förstå underlaget och verksamheten: vad ligger bakom kostnaden, och vad kan vara fel? Först när jag visste vad som var normalt gick det att säga vad läckaget kostade.</p>
+    </section>
+    <section class="statisk" id="kedjan">
+      <h2>Hela kedjan, i fyra organisationer</h2>
+      <p>Samma tre steg har sett olika ut, med olika IT-system, bland annat BI-system (beslutsstödsystem).</p>
+      <ul>
+        <li>Producerande företag: SCA. Indata: Jeeves. Omvandling: Agresso. Utdata: Excel.</li>
+        <li>Statlig myndighet: SiS. Indata: Agresso. Omvandling: QlikView. Utdata: Excel och QlikView.</li>
+        <li>Landskrona stad. Indata: UB4. Omvandling: Planacy. Utdata: Stratsys.</li>
+        <li>Simrishamns kommun. Indata: Raindance. Omvandling: Hypergene. Utdata: Word.</li>
+      </ul>
+      <p>En lärdom: IT-system som ska underlätta beslut, till exempel BI-system och annat <a href="https://sv.wikipedia.org/wiki/Beslutsst%C3%B6d">beslutsstöd</a>, används sällan fullt ut. Jag har varit med om att beslutsstödsystem har köpts in men knappt använts, att Excel används fast det går att arbeta i andra IT-system, och att rapporter skrivs för hand i ordbehandlare, fast underlaget redan finns i ett verksamhetssystem.</p>
+    </section>
+    <section class="statisk" id="ansvaret">
+      <h2>Systemen och mitt extra ansvar</h2>
+      <p>Ett system ger nytta först när de som ska använda det förstår det.</p>
+      <h3>Jeeves (Producerande företag: SCA)</h3>
+      <p>Indata. Produktionsdata för att ha koll på produktion, tillverkning och lager. Datan blev underlag till ekonomisystemet Agresso.</p>
+      <p>Mitt ansvar: Jag var med i en utvecklingsgrupp för Jeeves.</p>
+      <h3>QlikView (Statlig myndighet: SiS)</h3>
+      <p>Utdata. QlikView och QlikSense: snygga och uppdaterade rapporter om både ekonomi, nyckeltal och mål. Jag uppfattar det som ett klassiskt BI-system.</p>
+      <p>Mitt ansvar: Jag införde QlikView vid SiS institutioner i södra Sverige och utbildade enhets- och avdelningschefer.</p>
+      <h3>Planacy (Landskrona stad)</h3>
+      <p>Indata. Ett budget- och prognossystem, med fokus på inmatning av budget- och prognosvärden.</p>
+      <p>Mitt ansvar: Jag var med och införde Planacy och utbildade enhets- och avdelningschefer.</p>
+      <h3>Hypergene (Simrishamns kommun)</h3>
+      <p>Indata · omvandling · utdata. Det tydligaste BI-systemet, som jag ser det. Det är tredelat: här matar man in data, omvandlar och analyserar, och skriver rapporter.</p>
+      <p>Mitt ansvar: Jag gjorde alla enhetschefer mer förtrogna med Hypergene, inför prognoser och budget.</p>
+      <p>Originaldatan är viktig, och det är kanske extra tydligt i ett tillverkande bolag.</p>
+    </section>
+    <section class="statisk" id="probono">
+      <h2>Samma kedja, pro bono</h2>
+      <p>Data går att följa upp även utanför arbetet.</p>
+      <h3>Kalmar Nation, lekmannarevisor</h3>
+      <p>Indata: Bokföring, bokslut och styrelseprotokoll. Omvandling: Jag granskar, stämmer av och ställer frågor. Utdata: Nationens medlemmar, genom en revisionsberättelse.</p>
+      <ul>
+        <li><a href="https://kentlundgren.github.io/foreningar/KalmarNation/revision/">Min sida om revisionen</a></li>
+        <li><a href="https://kalmarnation.nu/">Kalmar Nation</a></li>
+      </ul>
+      <h3>Bjerreds saltsjöbad</h3>
+      <p>Indata: Medlems- och inpasseringsuppgifter samt elförbrukning. Omvandling: Jag sammanställer och gör diagram. Utdata: Styrelsen, genom öppna webbsidor.</p>
+      <ul>
+        <li><a href="https://kentlundgren.github.io/foreningar/BjerredsSaltsjobad/">Statistiken</a></li>
+        <li><a href="https://kentlundgren.github.io/Bjerred-el/index.html">Elförbrukningen</a></li>
+        <li><a href="https://kentlundgren.github.io/Bjerred-el/oppettider/">Öppettiderna och elkostnaden</a></li>
+        <li><a href="https://kentlundgren.github.io/Bjerred-el/temperatur/">Utetemperaturen och elen</a></li>
+        <li><a href="https://bjerredskallbadhus.se/">Bjerreds saltsjöbad</a></li>
+      </ul>
+      <h3>Vindkraft, egna kalkyler</h3>
+      <p>Indata: Uppgifter om verk, produktion, elpris och kostnader. Omvandling: Kalkyler i Excel och på webben. De tidiga, med tidig AI, utgick bara från investeraren. Utdata: Fem parter får var sin information: investeraren, markägaren, kommunen, andelsägaren och den närboende.</p>
+      <ul>
+        <li><a href="https://kentlundgren.github.io/Vindkraft/vindkraftskalkyl/">Sammanställningen för fem parter</a></li>
+        <li><a href="https://kentlundgren.se/kalkyler/vindkraftskalkyl.html">En tidig kalkyl</a></li>
+      </ul>
+      <p>Lärdom: i pro bono-arbetet har det varit lättare att testa, leka och lära tillsammans med generativ AI för att få fram bra rapporter, sammanställningar och diagram. Jag har kunnat följa hur mycket bättre AI-modellerna har blivit det senaste året. En AI-modell analyserar lätt 8 760 datapunkter, alla timmar på ett år, för att se när och varför elanvändningen är så hög, bland annat beroende på utetemperaturen.</p>
+    </section>
+    <section class="statisk" id="formerna">
+      <h2>Samma data, olika former</h2>
+      <p>Resultat per månad i tkr. Talen är påhittade.</p>
+      <table>
+        <tr><th>Månad</th><th>Budget</th><th>Utfall</th><th>Avvikelse</th></tr>
+        <tr><th>jan</th><td>40</td><td>68</td><td>+28</td></tr>
+        <tr><th>feb</th><td>40</td><td>25</td><td>−15</td></tr>
+        <tr><th>mar</th><td>40</td><td>25</td><td>−15</td></tr>
+        <tr><th>apr</th><td>40</td><td>55</td><td>+15</td></tr>
+        <tr><th>maj</th><td>40</td><td>45</td><td>+5</td></tr>
+        <tr><th>jun</th><td>40</td><td>20</td><td>−20</td></tr>
+      </table>
+      <p>Avvikelse = utfall − budget. Minus, i rött, betyder sämre än budget.</p>
+    </section>
+    <section class="statisk" id="mottagarna">
+      <h2>Rätt form för rätt mottagare</h2>
+      <h3>Former</h3>
+      <ul>
+        <li>Tabeller: Exakta värden, rad för rad.</li>
+        <li>Diagram: Utvecklingen, synlig direkt.</li>
+        <li>Text: Vad siffrorna betyder, förklarat i ord.</li>
+      </ul>
+      <h3>Mottagare</h3>
+      <ul>
+        <li>Politisk nämnd: Utfallet mot beslutad budget, förklarat i klartext.</li>
+        <li>Ledning: Helheten och prognosen för året.</li>
+        <li>Enhetschefer: Den egna enhetens poster och vad som går att påverka.</li>
+      </ul>
+    </section>
+    <section class="statisk" id="avslutning">
+      <h2>Förstå först, räkna sedan</h2>
+      <p>Vilken siffra i din verksamhet skulle behöva förstås bättre innan någon räknar vidare på den?</p>
+      <ul>
+        <li><a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/">Hela modellen, med exempel</a></li>
+        <li><a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/tur/">IT-systemen, i en visning i fast ordning</a></li>
+      </ul>
+      <h3>Källor</h3>
+      <ul>
+        <li>Lundgren, K. (2026) <a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/">Så hanterar jag data: in, omvandla, ut</a> (hämtad 2026-12-14). <i>(Berättelserna och kedjorna kommer härifrån.)</i></li>
+        <li>Wikipedia (u.å.a) <a href="https://sv.wikipedia.org/wiki/Beslutsst%C3%B6d">Beslutsstöd</a> (hämtad 2026-12-14). <i>(Förklarar begreppet beslutsstöd och släktskapet med BI. Artikeln saknar egna källor.)</i></li>
+        <li>Wikipedia (u.å.b) <a href="https://en.wikipedia.org/wiki/IPO_model">IPO model</a> (hämtad 2026-12-14). <i>(Förklarar modellen, där stegen heter input, process och output.)</i></li>
+      </ul>
+    </section>
+    <!-- text:slut -->
   </main>
 
   <div class="styr">
@@ -56,7 +244,7 @@
     <button type="button" id="helskarm">Helskärm</button>
   </div>
 
-  <p class="ver">Kent Lundgren · Version 1.13 · 2026-12-14</p>
+  <p class="ver">Kent Lundgren · Version 1.14 · 2026-12-14</p>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Presentationer/Nr3" target="_blank" rel="noopener">{ } GitHub</a>
   <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>

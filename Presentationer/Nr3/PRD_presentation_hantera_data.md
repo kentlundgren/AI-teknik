@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.13 · 2026-12-14
+Version 1.14 · 2026-12-14
 
 ## Vad och för vem
 
@@ -40,6 +40,7 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 - Nr2 har en annan målgrupp än Nr3. Jag har ändå valt att länka dit.
 - Färglogik i alla bilder: indata gul, omvandling blå, utdata grön. Lärdomsrutorna är grå, så att de inte läses som utdata.
 - Bild 6 ordnar systemen efter fokus: Jeeves och Planacy (indata), Hypergene (alla tre stegen), QlikView (utdata).
+- Sidan ska gå att hitta: titel och beskrivning med sökorden, strukturerade data och all text som vanlig HTML, byggd ur `data.js` av `bygg_text.js`.
 - Delningsbilden visar modellen: indata, omvandling, utdata.
 
 ## Öppet
