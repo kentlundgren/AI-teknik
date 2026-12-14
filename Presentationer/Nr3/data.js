@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.
  * UPPDATERING 2026-12-14: varje system har sitt steg, för färgen. Version 1.4.
  * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
  * UPPDATERING 2026-12-14: systembeskrivningar till bild 6. Version 1.1.
@@ -36,6 +37,7 @@ const KEDJOR = [
     rapporter: 'Excel',
     system: 'Jeeves',
     systemsteg: 'in',
+    fokus: 'Indata',
     anvandning: 'Produktionsdata för att ha koll på produktion, tillverkning och lager. Datan blev underlag till ekonomisystemet Agresso.',
     ansvar: 'Jag var med i en utvecklingsgrupp för Jeeves.'
   },
@@ -45,7 +47,8 @@ const KEDJOR = [
     omvandling: 'QlikView',
     rapporter: 'Excel och QlikView',
     system: 'QlikView',
-    systemsteg: 'mitten',
+    systemsteg: 'ut',
+    fokus: 'Utdata',
     anvandning: 'QlikView och QlikSense: snygga och uppdaterade rapporter om både ekonomi, nyckeltal och mål. Jag uppfattar det som ett klassiskt BI-system.',
     ansvar: 'Jag införde QlikView vid SiS institutioner i södra Sverige och utbildade enhets- och avdelningschefer.'
   },
@@ -55,8 +58,9 @@ const KEDJOR = [
     omvandling: 'Planacy',
     rapporter: 'Stratsys',
     system: 'Planacy',
-    systemsteg: 'mitten',
-    anvandning: 'Ett budget- och prognossystem.',
+    systemsteg: 'in',
+    fokus: 'Indata',
+    anvandning: 'Ett budget- och prognossystem, med fokus på inmatning av budget- och prognosvärden.',
     ansvar: 'Jag var med och införde Planacy och utbildade enhets- och avdelningschefer.'
   },
   {
@@ -65,8 +69,9 @@ const KEDJOR = [
     omvandling: 'Hypergene',
     rapporter: 'Word',
     system: 'Hypergene',
-    systemsteg: 'mitten',
-    anvandning: 'Det tydligaste BI-systemet, som jag ser det: beslutsstöd med budget, prognoser och analys av utfall.',
+    systemsteg: 'alla',
+    fokus: 'Indata · omvandling · utdata',
+    anvandning: 'Det tydligaste BI-systemet, som jag ser det. Det är tredelat: här matar man in data, omvandlar och analyserar, och skriver rapporter.',
     ansvar: 'Jag gjorde alla enhetschefer mer förtrogna med Hypergene, inför prognoser och budget.'
   }
 ];

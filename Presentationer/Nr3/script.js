@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.
  * UPPDATERING 2026-12-14: färger efter indata, omvandling, utdata. Version 1.4.
  * UPPDATERING 2026-12-14: ny bild om pro bono. Version 1.2.
  * UPPDATERING 2026-12-14: pilar på bild 5, systemen på bild 6. Version 1.1.
@@ -62,6 +63,12 @@ function kedjepil() {
 /** Samma färger i alla bilder: indata gul, omvandling blå, utdata grön. */
 const STEGFARG = ['in', 'mitten', 'ut'];
 
+/** Systemen från indata till utdata. Ett system som täcker alla steg står i mitten. */
+function iFlodesordning(kedjor) {
+  const plats = { in: 0, alla: 1, ut: 2 };
+  return [...kedjor].sort((a, b) => plats[a.systemsteg] - plats[b.systemsteg]);
+}
+
 const BYGGARE = {
   titel: (b) => [el('p', { class: 'lead', text: b.lead })],
 
@@ -106,7 +113,8 @@ const BYGGARE = {
 
   ansvar: (b) => [
     el('p', { class: 'lead', text: b.lead }),
-    el('div', { class: 'kortrad' }, KEDJOR.map((k) => el('div', { class: 'kort ' + k.systemsteg }, [
+    el('div', { class: 'kortrad' }, iFlodesordning(KEDJOR).map((k) => el('div', { class: 'kort ' + k.systemsteg }, [
+      el('p', { class: 'fokus', text: k.fokus }),
       el('h3', {}, medOrd(k.system)),
       el('p', { class: 'kortorg' }, medOrd(k.org)),
       el('p', {}, medOrd(k.anvandning)),

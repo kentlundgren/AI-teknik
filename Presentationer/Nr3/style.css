@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.4, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.5, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -541,9 +541,28 @@ polyline.utfall {
   border-color: var(--bla);
 }
 
-.steg.ut {
+.steg.ut,
+.kort.ut {
   background: var(--gron);
   border-color: var(--gron-kant);
+}
+
+/* Ett system som täcker alla tre stegen: tre färgfält i flödets riktning. */
+.kort.alla {
+  background: linear-gradient(90deg,
+    var(--in) 0 33.3%,
+    var(--bla-ljus) 33.3% 66.6%,
+    var(--gron) 66.6%);
+  border-color: var(--bla);
+}
+
+.fokus {
+  margin: 0 0 4px;
+  color: var(--dam);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* Förklaringar vid hovring, fokus och tryck */
@@ -746,6 +765,15 @@ polyline.utfall {
 
 /* Smal skärm */
 @media (max-width: 760px) {
+  /* Vit remsa bakom brödsmulorna, så att text som rullas inte syns igenom. */
+  .smulor {
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 8px 14px 4px;
+    background: #fff;
+  }
+
   .bild {
     padding: 36px 14px 130px;
   }
