@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/)
 
-Version 1.9 · 2026-12-14
+Version 1.10 · 2026-12-14
 
 Ett bildspel i tio bilder om hur jag hanterar data: indata, omvandling och utdata. Bläddra med knappar, piltangenter eller svep. Berättelserna och kedjorna av IT-system kommer från [modellsidan](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/).
 

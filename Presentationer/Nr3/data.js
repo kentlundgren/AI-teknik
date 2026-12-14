@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: tydligare bakgrund på bild 4. Version 1.10.
  * UPPDATERING 2026-12-14: exempel på bild 2 som leder till bilderna. Version 1.9.
  * UPPDATERING 2026-12-14: bild 9 visar vald form med talen från bild 8. Version 1.8.
  * UPPDATERING 2026-12-14: Indata, omvandling, utdata överallt; bild 9 är ett klickbart nät. Version 1.7.
@@ -156,13 +157,16 @@ const BILDER = [
     id: 'utomhusbad',
     typ: 'berattelse',
     rubrik: 'Ett utomhusbad med läckage',
-    lead: 'Ett utomhusbad fick ett läckage och vattenkostnaderna hade ökat.',
+    lead: 'Under några månader hade vi märkt ökade driftskostnader vid ett utomhusbad, främst för vatten. ' +
+      'Jag tittade först på underlaget från Österlen VA: hade vi kanske blivit dubbelfakturerade? ' +
+      'Eller visade någon av de flera vattenmätarna fel?',
     steg: [
       'Jag kontaktade vattenverket och fick vattenåtgången under ungefär två år, för att se vad som var normalt.',
       'Jag räknade på vad läckaget kostade i vatten, energi och kemikalier. Det blev flera hundra tusen kronor extra.',
       'Sedan satte jag mig ner med den ansvarige, som fick ett konkret underlag att ta vidare i organisationen.'
     ],
-    lardom: 'Först när jag visste vad som var normalt gick det att säga vad läckaget kostade.'
+    lardom: 'Som controller behöver jag förstå underlaget och verksamheten: vad ligger bakom kostnaden, och vad ' +
+      'kan vara fel? Först när jag visste vad som var normalt gick det att säga vad läckaget kostade.'
   },
   {
     id: 'kedjan',

@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.9 · 2026-12-14
+Version 1.10 · 2026-12-14
 
 ## Vad och för vem
 
