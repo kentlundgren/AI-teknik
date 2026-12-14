@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet. Kör node bygg_text.js efter en ändring.
+ * UPPDATERING 2026-12-14: bild 11 sammanfattar, källorna på en egen bild 12. Version 1.23.
  * UPPDATERING 2026-12-14: teckenval på bild 8, alla minusvärden i rött. Version 1.16.
  * UPPDATERING 2026-12-14: rött bara för sämre än budget, tolkning av månaderna, lärdom om BI-system. Version 1.17.
  * UPPDATERING 2026-12-14: samlad analys på bild 8, efterfrågan visas vid hovring över månaden. Version 1.18.
@@ -312,10 +313,26 @@ const BILDER = [
     typ: 'avslutning',
     rubrik: 'Förstå först, räkna sedan',
     lead: 'Vilken siffra i din verksamhet skulle behöva förstås bättre innan någon räknar vidare på den?',
-    lankar: [
-      { text: 'Hela modellen, med exempel', href: MODELL },
-      { text: 'IT-systemen, i en visning i fast ordning', href: MODELL + 'tur/' }
+    spalter: [
+      { klass: 'in', etikett: '1 Indata', punkter: [
+        'Jag förstår siffran och verksamheten bakom den innan jag räknar.',
+        'En ny chef kan behöva extra stöd.'
+      ] },
+      { klass: 'mitten', etikett: '2 Omvandling', punkter: [
+        'Kom överens om hur data omvandlas, till exempel vad minus och rött betyder.',
+        'Systemen räcker inte alltid: rapporter skrivs för hand fast underlaget finns.'
+      ] },
+      { klass: 'ut', etikett: '3 Utdata', punkter: [
+        'Samma data kan visas som tabell, diagram eller text.',
+        'Olika mottagare föredrar olika former.'
+      ] }
     ],
+    ai: 'Sedan 2023 hjälper generativ AI mig att sammanställa, tolka och presentera.'
+  },
+  {
+    id: 'kallor',
+    typ: 'kallor',
+    rubrik: 'Källor',
     kallor: [
       {
         fore: 'Lundgren, K. (2026) ',

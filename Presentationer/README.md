@@ -13,7 +13,7 @@ Självspelande, guidade eller manuellt bläddrade, datadrivna sidor där `Nr` ä
 |---|---|---|
 | [Nr1](Nr1/) | AI-projekt, en resa 2023–2026: personlig, kronologisk visning | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr1/) |
 | [Nr2](Nr2/) | Provbänken: vad jag kan göra med AI i ekonomi- och controllerarbete, byggd för arbetsgivare och konsultkunder | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr2/) |
-| [Nr3](Nr3/) | Förstå först, räkna sedan: hur jag hanterar data, från indata till rapport, i elva bilder | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/) |
+| [Nr3](Nr3/) | Förstå först, räkna sedan: hur jag hanterar data, från indata till rapport, i tolv bilder | [Live](https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/) |
 
 ## Undersökningar
 

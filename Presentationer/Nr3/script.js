@@ -7,6 +7,7 @@
  * UPPDATERING 2026-12-14: AI-band på bild 2, tre steg på bild 10 med blå omvandling. Version 1.20.
  * UPPDATERING 2026-12-14: bild 10 visar samma tabell, diagram och analys som bild 8. Version 1.21.
  * UPPDATERING 2026-12-14: bild 10 har alltid Minus = sämre än budget och skriver ut det. Version 1.22.
+ * UPPDATERING 2026-12-14: bild 11 sammanfattar, källorna på en egen bild 12. Version 1.23.
  * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
@@ -228,10 +229,29 @@ const BYGGARE = {
     byggNat(b.namn)
   ],
 
-  avslutning: (b) => [
-    el('p', { class: 'lead', text: b.lead }),
-    el('p', { class: 'lankrad' }, b.lankar.map((l) => lank(l.text, l.href, 'knapp'))),
-    el('h3', { class: 'kallrubrik', text: 'Källor' }),
+  avslutning: (b) => {
+    /* Samma tre steg och färger som på bild 2. */
+    const rad = el('div', { class: 'modell' });
+    b.spalter.forEach((s, i) => {
+      rad.append(el('div', { class: 'zon ' + s.klass }, [
+        el('p', { class: 'etikett', text: s.etikett }),
+        el('ul', {}, s.punkter.map((p) => el('li', { text: p })))
+      ]));
+      if (i < b.spalter.length - 1) rad.append(el('div', { class: 'pil', 'aria-hidden': 'true' }));
+    });
+    return [
+      rad,
+      el('div', { class: 'aiband' }, [
+        el('span'),
+        el('span', { class: 'pil', 'aria-hidden': 'true' }),
+        el('div', { class: 'aistracka' }, [el('p', { text: b.ai })]),
+        el('span', { class: 'pil fyll', 'aria-hidden': 'true' })
+      ]),
+      el('p', { class: 'slutfraga', text: b.lead })
+    ];
+  },
+
+  kallor: (b) => [
     el('ul', { class: 'kallista' }, b.kallor.map((k) => el('li', {}, [
       k.fore, lank(k.text, k.href), k.efter + ' ', el('i', { text: '(' + k.varfor + ')' })
     ]))),

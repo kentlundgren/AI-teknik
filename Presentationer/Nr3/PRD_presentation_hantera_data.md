@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.22 · 2026-12-14
+Version 1.23 · 2026-12-14
 
 ## Vad och för vem
 
@@ -14,7 +14,7 @@ Ett bildspel om hur jag hanterar data: indata, omvandling, utdata. Läsaren är 
 
 ## Form
 
-Bildspel med elva bilder, bläddras för hand (pilar, tangenter, svep). Ingen automatisk uppspelning.
+Bildspel med tolv bilder, bläddras för hand (pilar, tangenter, svep). Ingen automatisk uppspelning.
 
 | Bild | Ankare | Innehåll | Roll |
 |---|---|---|---|
@@ -28,7 +28,8 @@ Bildspel med elva bilder, bläddras för hand (pilar, tangenter, svep). Ingen au
 | 8 | `#formerna` | Samma data som text, tabell och diagram: intäkter, kostnader och resultat med summakolumn, klickbart teckenval och en lärdom om BI-system | C |
 | 9 | `#minus` | Vad minustecknet betyder: två sätt att räkna, klickbara, med samma månad | C |
 | 10 | `#mottagarna` | Klickbart nät: data, form (tabeller, diagram, text) och mottagare (politisk nämnd, ledning, enhetschefer), med förhandsvisning av vald form | C |
-| 11 | `#avslutning` | Tillbaka till budskapet, länkar och källor | Avslutning |
+| 11 | `#avslutning` | Sammanfattning i tre steg, AI-raden och slutfrågan | Avslutning |
+| 12 | `#kallor` | Källförteckningen | Bilaga |
 
 "Roll" är bildens uppgift i berättelsen: budskapet säger vad det handlar om, kartan visar hur bilderna hänger ihop, A, B och C är de tre delarna av budskapet och avslutningen knyter ihop.
 
@@ -43,6 +44,7 @@ Bildspel med elva bilder, bläddras för hand (pilar, tangenter, svep). Ingen au
 - Bild 10 visar samma tre steg: data (gul), tabeller, diagram och text som omvandling (blå) och mottagarna som utdata (grön).
 - Bild 10 visar samma data som bild 8 (tabellen, diagrammet och analysen), så att skillnaden mellan mottagarna handlar om form och inte om innehåll. Tabellen heter Tabell 2 och diagrammet Diagram 3, med samma ankare som förut.
 - Bild 10 har alltid "Minus = sämre än budget", oavsett vad som valts på bild 8 och 9, och skriver ut det. Det är den logik jag finner mest naturlig.
+- Bild 11 är en sammanfattning i samma tre steg och färger som bild 2, med slutfrågan. Den hänvisar inte vidare till andra sidor, så att bildspelet står för sig självt. Källorna står på en egen bild 12 (`#kallor`).
 - Bild 9 har lärdomen att organisationen behöver en fast standard för hur data omvandlas (minustecken för kostnader, rödmarkering), annars tolkas samma rapport olika. BI-system gör olika, och ett eget val av logik kan kosta den gemensamma standarden.
 - Bild 2 byggs ut i två steg i stället för att få en egen bild: först tre rutor, sedan exemplen ur [modellsidans Diagram 1](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/#Diagram1) som länkar. Översättningstabellen och Generativ AI finns inte som bilder här och länkar ut.
 - AI får en rad på bild 2, med Nr1 som huvudlänk och Nr2 som mindre länk.

@@ -5,6 +5,7 @@
  * Kör efter varje ändring i data.js eller versionsraden:  node bygg_text.js
  * Kontrollera utan att skriva:                             node bygg_text.js --kontroll
  *
+ * UPPDATERING 2026-12-14: sammanfattning och källbild. Version 1.23.
  * UPPDATERING 2026-12-14: analystexten, ingen efterfrågerad. Version 1.18.
  * UPPDATERING 2026-12-14: efterfrågan och månadstolkningar i texten. Version 1.17.
  * UPPDATERING 2026-12-14: summakolumn i Tabell 1. Version 1.16.
@@ -125,9 +126,12 @@ const TEXT = {
   ],
 
   avslutning: (b) => [
-    stycke(b.lead),
-    ...lista(b.lankar.map(lank)),
-    rubrik3('Källor'),
+    ...b.spalter.flatMap((s) => [rubrik3(s.etikett), ...lista(s.punkter.map(rent))]),
+    stycke(b.ai),
+    stycke(b.lead)
+  ],
+
+  kallor: (b) => [
     ...lista(b.kallor.map((k) => rent(k.fore) + lank(k) + rent(k.efter) + ' <i>(' + rent(k.varfor) + ')</i>'))
   ]
 };
