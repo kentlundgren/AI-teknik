@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: pilar på bild 5, systemen på bild 6. Version 1.1.
  * UPPDATERING 2026-12-14: ny fil. Version 1.0.
  */
 
@@ -44,6 +45,18 @@ function medTecken(v) {
 // En byggare per slags bild
 // ---------------------------------------------------------------------------
 
+/** En ruta i en kedja, och pilen som visar riktningen till nästa. */
+function chip(klass, etikett, text) {
+  return el('span', { class: 'chip ' + klass }, [
+    el('small', { text: etikett }),
+    el('span', {}, medOrd(text))
+  ]);
+}
+
+function kedjepil() {
+  return el('span', { class: 'kedjepil', 'aria-hidden': 'true', text: '➜' });
+}
+
 const BYGGARE = {
   titel: (b) => [el('p', { class: 'lead', text: b.lead })],
 
@@ -77,11 +90,11 @@ const BYGGARE = {
   kedjor: (b) => {
     const rader = KEDJOR.map((k) => el('div', { class: 'kedjarad' }, [
       el('span', { class: 'kedjaorg' }, medOrd(k.org)),
-      ...[['in', 'Indata', k.indata], ['mitten', 'Omvandling', k.omvandling], ['ut', 'Rapporter', k.rapporter]]
-        .map(([klass, etikett, text]) => el('span', { class: 'chip ' + klass }, [
-          el('small', { text: etikett }),
-          el('span', {}, medOrd(text))
-        ]))
+      chip('in', 'Indata', k.indata),
+      kedjepil(),
+      chip('mitten', 'Omvandling', k.omvandling),
+      kedjepil(),
+      chip('ut', 'Rapporter', k.rapporter)
     ]));
     return [el('p', { class: 'lead', text: b.lead }), el('div', { class: 'kedjor' }, rader)];
   },
@@ -91,8 +104,10 @@ const BYGGARE = {
     el('div', { class: 'kortrad' }, KEDJOR.map((k) => el('div', { class: 'kort' }, [
       el('h3', {}, medOrd(k.system)),
       el('p', { class: 'kortorg' }, medOrd(k.org)),
-      el('p', {}, medOrd(k.ansvar))
-    ])))
+      el('p', {}, medOrd(k.anvandning)),
+      el('p', { class: 'mittansvar' }, [el('b', { text: 'Mitt ansvar' }), el('span', {}, medOrd(k.ansvar))])
+    ]))),
+    el('p', { class: 'lardom', text: b.lardom })
   ],
 
   former: (b) => {

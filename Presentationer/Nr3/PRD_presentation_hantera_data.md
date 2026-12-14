@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.0 · 2026-12-14
+Version 1.1 · 2026-12-14
 
 ## Vad och för vem
 
@@ -22,8 +22,8 @@ Bildspel med nio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 | 2 | `#modellen` | Input, omvandling, output, med raden om AI | Kartan |
 | 3 | `#nychef` | En ny chef | A |
 | 4 | `#utomhusbad` | Utomhusbadet | A |
-| 5 | `#kedjan` | Fyra kedjor, fyra organisationer | B |
-| 6 | `#ansvaret` | Mitt extra ansvar i kedjorna | B |
+| 5 | `#kedjan` | Fyra kedjor, fyra organisationer, med pilar som visar flödet | B |
+| 6 | `#ansvaret` | Systemen och mitt extra ansvar | B |
 | 7 | `#formerna` | Samma data som text, tabell och kurva | C |
 | 8 | `#mottagarna` | Från enhetschef till politisk nämnd | C |
 | 9 | `#avslutning` | Tillbaka till budskapet, länkar och källor | Avslutning |
@@ -39,6 +39,7 @@ Bildspel med nio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 
 ## Öppet
 
+- Ska mitt pro bono-arbete (revision i Kalmar Nation, medlemsdata och elanvändning i Bjerreds saltsjöbad) in, och i så fall var?
 - Texterna på bild 8 (vad varje mottagare behöver) är ett förslag som jag ska läsa igenom.
 - Delningsbild (Open Graph) innan länken delas.
 

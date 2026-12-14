@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: systembeskrivningar till bild 6. Version 1.1.
  * UPPDATERING 2026-12-14: ny fil. Version 1.0.
  */
 
@@ -12,15 +13,16 @@ const MODELL = BAS + 'Ovrigt/Test/sjofart/modell/';
 const ORD = {
   SCA: 'Det producerande företaget i den första kedjan.',
   SiS: 'Statens institutionsstyrelse, en statlig myndighet.',
-  Jeeves: 'Affärssystem (ERP) med produktionsdata.',
+  Jeeves: 'Affärssystem (ERP). Som jag har använt det: produktion, tillverkning och lager.',
   Agresso: 'Ekonomisystem.',
   Excel: 'Kalkylprogram.',
   QlikView: 'BI-verktyg (business intelligence): samlar data och visar den i tabeller och diagram.',
+  QlikSense: 'BI-verktyg från samma leverantör som QlikView.',
   UB4: 'Systemet där ekonomidatan fanns.',
-  Planacy: 'Systemet där ekonomidatan omvandlades.',
+  Planacy: 'System för budget och prognoser.',
   Stratsys: 'System för rapporter och uppföljning.',
   Raindance: 'Systemet där ekonomidatan fanns.',
-  Hypergene: 'Beslutsstödssystem för budget, prognos och uppföljning.',
+  Hypergene: 'BI-system (beslutsstöd) för budget, prognoser och analys av utfall.',
   Word: 'Ordbehandlingsprogram.'
 };
 
@@ -31,6 +33,7 @@ const KEDJOR = [
     omvandling: 'Agresso',
     rapporter: 'Excel',
     system: 'Jeeves',
+    anvandning: 'Produktionsdata för att ha koll på produktion, tillverkning och lager. Datan blev underlag till ekonomisystemet Agresso.',
     ansvar: 'Jag var med i en utvecklingsgrupp för Jeeves.'
   },
   {
@@ -39,6 +42,7 @@ const KEDJOR = [
     omvandling: 'QlikView',
     rapporter: 'Excel och QlikView',
     system: 'QlikView',
+    anvandning: 'QlikView och QlikSense: snygga och uppdaterade rapporter om både ekonomi, nyckeltal och mål. Jag uppfattar det som ett klassiskt BI-system.',
     ansvar: 'Jag införde QlikView vid SiS institutioner i södra Sverige och utbildade enhets- och avdelningschefer.'
   },
   {
@@ -47,6 +51,7 @@ const KEDJOR = [
     omvandling: 'Planacy',
     rapporter: 'Stratsys',
     system: 'Planacy',
+    anvandning: 'Ett budget- och prognossystem.',
     ansvar: 'Jag var med och införde Planacy och utbildade enhets- och avdelningschefer.'
   },
   {
@@ -55,6 +60,7 @@ const KEDJOR = [
     omvandling: 'Hypergene',
     rapporter: 'Word',
     system: 'Hypergene',
+    anvandning: 'Det tydligaste BI-systemet, som jag ser det: beslutsstöd med budget, prognoser och analys av utfall.',
     ansvar: 'Jag gjorde alla enhetschefer mer förtrogna med Hypergene, inför prognoser och budget.'
   }
 ];
@@ -127,8 +133,9 @@ const BILDER = [
   {
     id: 'ansvaret',
     typ: 'ansvar',
-    rubrik: 'Mitt extra ansvar i kedjorna',
-    lead: 'Ett system ger nytta först när de som ska använda det förstår det.'
+    rubrik: 'Systemen och mitt extra ansvar',
+    lead: 'Ett system ger nytta först när de som ska använda det förstår det.',
+    lardom: 'Originaldatan är viktig, och det är kanske extra tydligt i ett tillverkande bolag.'
   },
   {
     id: 'formerna',
