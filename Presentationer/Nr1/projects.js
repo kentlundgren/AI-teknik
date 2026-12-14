@@ -354,7 +354,7 @@ subprocess.run([<span class="str">"ffmpeg"</span>, <span class="str">"-i"</span>
     kind: "screenshot",
     year: "dec2026",
     title: "Förstå först, räkna sedan",
-    caption: "Så har jag hanterat data som ekonom och controller, från indata via omvandling till rapporter för chefer, ledning och nämnd. Ett bildspel i tio bilder att bläddra i.",
+    caption: "Så har jag hanterat data som ekonom och controller, från indata via omvandling till rapporter för chefer, ledning och nämnd. Ett bildspel att bläddra i.",
     url: "https://kentlundgren.github.io/AI-teknik/Presentationer/Nr3/",
     image: "../Nr3/og-bild.jpg",
     imageFit: "contain",

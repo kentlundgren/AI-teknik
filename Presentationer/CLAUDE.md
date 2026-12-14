@@ -144,7 +144,7 @@ rubriken "Underhållsregler".
   testet (ChatGPT, variant B, 2026-11-01) är rapporterat i
   `11/RESULTAT_test1_ChatGPT_variant_B_261101.md`. Se `11/PRD_presentation_tenta_endimensionell_analys.md`
   och `11/META_svara_pa_tentauppgifter.md`.
-- **`Nr3` — "Förstå först, räkna sedan"** — bildspel i tio bilder om hur jag
+- **`Nr3` — "Förstå först, räkna sedan"** — bildspel i elva bilder om hur jag
   hanterar data (input, omvandling, output), för nyfikna läsare. Bläddras för
   hand. Länkar medvetet till `Nr2`. Sidfoten har versionsnummer och datum.
   Byggd 2026-12-14. Se `Nr3/PRD_presentation_hantera_data.md`.

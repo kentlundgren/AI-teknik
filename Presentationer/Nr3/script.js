@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: samlad tabell och diagram, teckenval. Version 1.15.
  * UPPDATERING 2026-12-14: tar bort den statiska texten innan bilderna byggs. Version 1.14.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 5. Version 1.11.
@@ -184,8 +185,17 @@ const BYGGARE = {
   former: (b) => [
     el('p', { class: 'lead', text: b.lead }),
     el('p', { class: 'textform' }, [el('b', { text: 'Som text: ' }), resultatMening()]),
-    el('div', { class: 'bada' }, [resultatTabell(avvikelser()), resultatKurva()]),
-    el('p', { class: 'not', text: b.not })
+    el('div', { class: 'bada' }, [samladTabell(), samlatDiagram()]),
+    el('p', { class: 'not', text: b.not }),
+    el('p', { class: 'lardom', text: b.lardom })
+  ],
+
+  tecken: (b) => [
+    el('p', { class: 'lead', text: b.lead }),
+    ...teckenval(b),
+    el('p', { class: 'not', text: b.not }),
+    el('p', { class: 'modellank' }, [lank(b.lank.text, b.lank.href)]),
+    el('p', { class: 'lardom', text: b.lardom })
   ],
 
   nat: (b) => [
@@ -205,7 +215,7 @@ const BYGGARE = {
 };
 
 // ---------------------------------------------------------------------------
-// Tabell, kurva och text av samma tal, för bild 8 och 9
+// Tabell, diagram och text av samma tal, för bild 8 till 10
 // ---------------------------------------------------------------------------
 
 /** Avvikelse = utfall − budget, månad för månad. */
@@ -222,20 +232,122 @@ function resultatMening() {
     '). Bakom siffran ligger ' + samre + ' månader som var sämre än budget.';
 }
 
-function resultatTabell(avvikelser) {
-  const r = RESULTAT;
-  const huvud = el('tr', {}, ['Månad', 'Budget', 'Utfall', 'Avvikelse'].map((t) => el('th', { text: t })));
-  const rader = r.manader.map((m, i) => el('tr', {}, [
-    el('th', { scope: 'row', text: m }),
-    el('td', { text: String(r.budget[i]) }),
-    el('td', { text: String(r.utfall[i]) }),
-    el('td', { class: avvikelser[i] < 0 ? 'minus' : '', text: medTecken(avvikelser[i]) })
+/* De tre måtten i samma ordning som i tabellen. */
+function matten() {
+  return [
+    { namn: 'Intäkter', tal: INTAKTER },
+    { namn: 'Kostnader', tal: KOSTNADER },
+    { namn: 'Resultat', tal: RESULTAT }
+  ];
+}
+
+const skillnad = (tal) => tal.utfall.map((u, i) => u - tal.budget[i]);
+const visaTal = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
+
+/* Cell med avvikelse. Rött betyder sämre än budget, även när tecknet vänds. */
+function avvikelsecell(skillnaden, vand) {
+  return el('td', { class: skillnaden < 0 ? 'minus' : '', text: medTecken(vand ? -skillnaden : skillnaden) });
+}
+
+function samladTabell() {
+  const huvud = el('tr', {}, ['Månad', ...RESULTAT.manader].map((t) => el('th', { text: t })));
+  const rad = (namn, celler) => el('tr', {}, [el('th', { scope: 'row', text: namn }), ...celler]);
+  const talceller = (lista) => lista.map((v) => el('td', { text: visaTal(v) }));
+  const grupper = matten().map((m) => el('tbody', {}, [
+    el('tr', { class: 'grupp' }, [el('th', { colspan: '7', scope: 'colgroup', text: m.namn })]),
+    rad('Budget', talceller(m.tal.budget)),
+    rad('Utfall', talceller(m.tal.utfall)),
+    rad('Avvikelse', skillnad(m.tal).map((v) => avvikelsecell(v, false)))
   ]));
-  return el('table', {}, [
-    el('caption', { id: 'Tabell1', text: 'Tabell 1. Som tabell: exakta värden' }),
+  return el('table', { class: 'samlad' }, [
+    el('caption', { id: 'Tabell1', text: 'Tabell 1. Intäkter, kostnader och resultat (tkr)' }),
     el('thead', {}, [huvud]),
-    el('tbody', {}, rader)
+    ...grupper
   ]);
+}
+
+/* Intäkter som linjer och kostnader som staplar (positiva belopp), resultatet under. */
+function samlatDiagram() {
+  const bild = svg('svg', {
+    viewBox: '0 0 560 370',
+    class: 'samlat',
+    role: 'img',
+    'aria-label': 'Intäkter och kostnader per månad, januari till juni, med resultatet under. Värdena står i Tabell 1.'
+  });
+  const x = (i) => 68 + i * 92;
+  const yOvre = (v) => 225 - v * 0.3;
+  const yUndre = (v) => 335 - v * 0.95;
+  const rita = (tagg, attribut, text) => bild.append(svg(tagg, attribut, text));
+  const skriv = (tx, ty, klass, text, ankare = 'middle') =>
+    rita('text', { x: tx, y: ty, class: klass, 'text-anchor': ankare }, text);
+  const tecken = (tx, ty, v) => skriv(tx, ty, v < 0 ? 'avv minus' : 'avv', medTecken(v));
+  const axel = (varden, y) => varden.forEach((v) => {
+    rita('line', { x1: 36, x2: 552, y1: y(v), y2: y(v), class: 'rutnat' });
+    skriv(30, y(v) + 4, 'axel', v, 'end');
+  });
+  const linje = (varden, y, klass) =>
+    rita('polyline', { points: varden.map((v, i) => x(i) + ',' + y(v)).join(' '), class: klass });
+  const punkter = (varden, y) => varden.forEach((v, i) => rita('circle', { cx: x(i), cy: y(v), r: 4, class: 'punkt ut' }));
+
+  axel([0, 200, 400, 600], yOvre);
+  axel([0, 40, 80], yUndre);
+  RESULTAT.manader.forEach((m, i) => {
+    const budget = -KOSTNADER.budget[i];
+    const utfall = -KOSTNADER.utfall[i];
+    rita('rect', { x: x(i) - 20, width: 18, y: yOvre(budget), height: yOvre(0) - yOvre(budget), class: 'stapel budget' });
+    rita('rect', { x: x(i), width: 18, y: yOvre(utfall), height: yOvre(0) - yOvre(utfall), class: 'stapel' });
+  });
+  linje(INTAKTER.budget, yOvre, 'budget');
+  linje(INTAKTER.utfall, yOvre, 'intakt');
+  punkter(INTAKTER.utfall, yOvre);
+  linje(RESULTAT.budget, yUndre, 'budget');
+  linje(RESULTAT.utfall, yUndre, 'intakt');
+  punkter(RESULTAT.utfall, yUndre);
+  RESULTAT.manader.forEach((m, i) => {
+    tecken(x(i), yOvre(Math.max(INTAKTER.utfall[i], INTAKTER.budget[i])) - 10, skillnad(INTAKTER)[i]);
+    tecken(x(i), yOvre(0) - 6, skillnad(KOSTNADER)[i]);
+    tecken(x(i), yUndre(Math.max(RESULTAT.utfall[i], RESULTAT.budget[i])) - 8, skillnad(RESULTAT)[i]);
+    skriv(x(i), 360, 'axel', m);
+  });
+  skriv(36, 14, 'panel', 'Intäkter (linjer) och kostnader (staplar)', 'start');
+  skriv(36, 244, 'panel', 'Resultat', 'start');
+
+  return el('figure', {}, [
+    el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Intäkter och kostnader, med resultatet under' }),
+    bild,
+    el('p', { class: 'forkl', text: 'Streckad linje och ofylld stapel: budget. Grön linje och fylld stapel: utfall. ' +
+      'Kostnaderna visas här som positiva belopp. Talen i diagrammet är avvikelsen mot budget.' })
+  ]);
+}
+
+/* Bild 9: samma månad räknad på två sätt. */
+function teckenval(b) {
+  const i = b.manad;
+  const kropp = el('tbody', {});
+  const formel = el('p', { class: 'formel', role: 'status' });
+  const knappar = b.val.map((v) => el('button', { type: 'button', 'data-tecken': v.nyckel, text: v.text }));
+  const rita = (nyckel) => {
+    knappar.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.tecken === nyckel)));
+    formel.textContent = b.val.find((v) => v.nyckel === nyckel).formel;
+    kropp.textContent = '';
+    matten().forEach((m) => kropp.append(el('tr', {}, [
+      el('th', { scope: 'row', text: m.namn }),
+      el('td', { text: visaTal(m.tal.budget[i]) }),
+      el('td', { text: visaTal(m.tal.utfall[i]) }),
+      avvikelsecell(skillnad(m.tal)[i], nyckel === 'battre')
+    ])));
+  };
+  knappar.forEach((k) => k.addEventListener('click', () => rita(k.dataset.tecken)));
+  rita(b.val[0].nyckel);
+  return [
+    el('div', { class: 'teckenval', role: 'group', 'aria-label': 'Tecken på avvikelsen' }, knappar),
+    el('table', { class: 'teckentabell' }, [
+      el('caption', { id: 'Tabell3', text: 'Tabell 3. April, räknad på valt sätt (tkr)' }),
+      el('thead', {}, [el('tr', {}, ['April', 'Budget', 'Utfall', 'Avvikelse'].map((t) => el('th', { text: t })))]),
+      kropp
+    ]),
+    formel
+  ];
 }
 
 function svg(tagg, attribut, text) {
@@ -243,14 +355,6 @@ function svg(tagg, attribut, text) {
   Object.entries(attribut).forEach(([nyckel, varde]) => e.setAttribute(nyckel, varde));
   if (text !== undefined) e.textContent = text;
   return e;
-}
-
-function resultatKurva() {
-  return el('figure', {}, [
-    el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Som kurva: utvecklingen' }),
-    kurvbild('Kurva över budget och utfall per månad, januari till juni. Värdena står i Tabell 1.'),
-    el('p', { class: 'forkl', text: 'Heldragen linje: utfall. Streckad linje: budget.' })
-  ]);
 }
 
 /* steg = avståndet mellan två månader; större steg ger en bredare kurva. */

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Förstå först, räkna sedan. Bildspel om hur jag hanterar data.
+  UPPDATERING 2026-12-14: intäkter och kostnader på bild 8; ny bild om minustecknet. Version 1.15.
   UPPDATERING 2026-12-14: ny titel och beskrivning, texten läsbar utan JavaScript. Version 1.14.
   UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
   UPPDATERING 2026-12-14: allmännare exempel i lärdomen på bild 5. Version 1.12.
@@ -55,7 +56,7 @@
       "name": "Kent Lundgren",
       "url": "https://kentlundgren.se/"
     },
-    "version": "1.14",
+    "version": "1.15",
     "dateModified": "2026-12-14",
     "keywords": [
       "IPO-modellen",
@@ -192,18 +193,33 @@
       <p>Lärdom: i pro bono-arbetet har det varit lättare att testa, leka och lära tillsammans med generativ AI för att få fram bra rapporter, sammanställningar och diagram. Jag har kunnat följa hur mycket bättre AI-modellerna har blivit det senaste året. En AI-modell analyserar lätt 8 760 datapunkter, alla timmar på ett år, för att se när och varför elanvändningen är så hög, bland annat beroende på utetemperaturen.</p>
     </section>
     <section class="statisk" id="formerna">
-      <h2>Samma data, olika former</h2>
-      <p>Resultat per månad i tkr. Talen är påhittade.</p>
+      <h2>Samma data, tabell och diagram</h2>
+      <p>Intäkter, kostnader och resultat per månad i tkr. Talen är påhittade.</p>
       <table>
-        <tr><th>Månad</th><th>Budget</th><th>Utfall</th><th>Avvikelse</th></tr>
-        <tr><th>jan</th><td>40</td><td>68</td><td>+28</td></tr>
-        <tr><th>feb</th><td>40</td><td>25</td><td>−15</td></tr>
-        <tr><th>mar</th><td>40</td><td>25</td><td>−15</td></tr>
-        <tr><th>apr</th><td>40</td><td>55</td><td>+15</td></tr>
-        <tr><th>maj</th><td>40</td><td>45</td><td>+5</td></tr>
-        <tr><th>jun</th><td>40</td><td>20</td><td>−20</td></tr>
+        <tr><th>Månad</th><th>jan</th><th>feb</th><th>mar</th><th>apr</th><th>maj</th><th>jun</th></tr>
+        <tr><th>Intäkter, budget</th><td>540</td><td>540</td><td>540</td><td>560</td><td>560</td><td>560</td></tr>
+        <tr><th>Intäkter, utfall</th><td>548</td><td>535</td><td>510</td><td>600</td><td>540</td><td>585</td></tr>
+        <tr><th>Intäkter, avvikelse</th><td>+8</td><td>−5</td><td>−30</td><td>+40</td><td>−20</td><td>+25</td></tr>
+        <tr><th>Kostnader, budget</th><td>-500</td><td>-500</td><td>-500</td><td>-520</td><td>-520</td><td>-520</td></tr>
+        <tr><th>Kostnader, utfall</th><td>-480</td><td>-510</td><td>-485</td><td>-545</td><td>-495</td><td>-565</td></tr>
+        <tr><th>Kostnader, avvikelse</th><td>+20</td><td>−10</td><td>+15</td><td>−25</td><td>+25</td><td>−45</td></tr>
+        <tr><th>Resultat, budget</th><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td></tr>
+        <tr><th>Resultat, utfall</th><td>68</td><td>25</td><td>25</td><td>55</td><td>45</td><td>20</td></tr>
+        <tr><th>Resultat, avvikelse</th><td>+28</td><td>−15</td><td>−15</td><td>+15</td><td>+5</td><td>−20</td></tr>
       </table>
-      <p>Avvikelse = utfall − budget. Minus, i rött, betyder sämre än budget.</p>
+      <p>Avvikelse = utfall − budget. Kostnader skrivs som negativa tal i tabellen. Minus, i rött, betyder sämre än budget.</p>
+      <p>Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är svårare att få fram diagram och grafer som passar mottagaren.</p>
+    </section>
+    <section class="statisk" id="minus">
+      <h2>Vad betyder minus?</h2>
+      <p>Samma avvikelse kan skrivas med plus eller minus. Det beror på hur organisationen räknar. Välj sätt:</p>
+      <ul>
+        <li>Minus = sämre än budget. Avvikelse = utfall − budget.</li>
+        <li>Minus = bättre än budget. Avvikelse = budget − utfall.</li>
+      </ul>
+      <p>Röd text betyder alltid att utfallet är sämre än budget, oavsett om tecknet är plus eller minus. Talen är påhittade.</p>
+      <p><a href="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/#Ut">Fler mått och samma val, i bildspelet på modellsidan</a></p>
+      <p>Lärdom: minustecknet tolkas olika i olika organisationer. Ta reda på vad det betyder innan du läser rapporten.</p>
     </section>
     <section class="statisk" id="mottagarna">
       <h2>Rätt form för rätt mottagare</h2>
@@ -244,7 +260,7 @@
     <button type="button" id="helskarm">Helskärm</button>
   </div>
 
-  <p class="ver">Kent Lundgren · Version 1.14 · 2026-12-14</p>
+  <p class="ver">Kent Lundgren · Version 1.15 · 2026-12-14</p>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Presentationer/Nr3" target="_blank" rel="noopener">{ } GitHub</a>
   <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
@@ -262,7 +278,7 @@
         </div>
         <div class="tech-card">
           <h4>Ett underlag, tre former</h4>
-          <p>Meningen, tabellen och kurvan på bild 8 räknas ur samma två talserier, så att de inte kan säga olika saker.</p>
+          <p>Meningen, tabellen och diagrammet på bild 8 räknas ur samma talserier för intäkter och kostnader, så att de inte kan säga olika saker.</p>
         </div>
         <div class="tech-card">
           <h4>Bläddra</h4>
