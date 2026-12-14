@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.6, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.7, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -520,43 +520,139 @@ polyline.utfall {
   fill: var(--bla);
 }
 
-/* Bild 9: trappan */
-.trappa {
+/* Bild 9: nätet från data till mottagare */
+.natfigur {
+  max-width: 68rem;
+  margin: 0;
+}
+
+.nat {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: end;
-  gap: 8px;
+  grid-template-columns: minmax(0, 0.7fr) minmax(30px, 0.9fr) minmax(0, 1fr) minmax(60px, 1.8fr) minmax(0, 1fr);
+  height: 46vh;
+  min-height: 15rem;
   margin: 1vh 0;
-  padding: 0;
-  list-style: none;
 }
 
-.trappa li {
+.natkol {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+.natkol.ensam {
+  grid-template-rows: 1fr;
+}
+
+.natnod {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 18vh;
-  padding: 14px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 9vh;
+  margin: 0;
+  padding: 6px 8px;
   border: 2px solid var(--gron-kant);
-  border-radius: 12px 12px 0 0;
+  border-radius: 12px;
   background: var(--gron);
-  font-size: clamp(1rem, 2.6vh, 1.4rem);
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1rem, 2.8vh, 1.6rem);
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.2s, box-shadow 0.2s;
 }
 
-.trappa li:nth-child(2) {
-  min-height: 28vh;
+button.natnod {
+  cursor: pointer;
 }
 
-.trappa li:nth-child(3) {
-  min-height: 38vh;
+.natnod.data {
+  border-color: var(--in-kant);
+  background: var(--in);
 }
 
-.trappa li:nth-child(4) {
-  min-height: 48vh;
+.natnod.vald {
+  box-shadow: 0 0 0 4px var(--gron-kant);
 }
 
-.trappa b {
+.natnod.dampad {
+  opacity: 0.3;
+}
+
+.nat .ikon {
+  width: 2.2em;
+  height: 1.65em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.natlinjer {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.natlinje {
+  fill: none;
+  stroke: #9aa9b8;
+  stroke-width: 2;
+  transition: opacity 0.2s, stroke-width 0.2s;
+}
+
+.natlinje.omvandling {
+  stroke: var(--bla);
+}
+
+.natlinje.vald {
+  stroke: var(--gron-kant);
+  stroke-width: 6;
+}
+
+.natlinje.omvandling.vald {
+  stroke: var(--bla);
+}
+
+.natlinje.dampad {
+  opacity: 0.12;
+}
+
+.nattraff {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: pointer;
+}
+
+.natfot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.natforklaring {
+  flex: 1;
+  min-width: 14rem;
+  min-height: 2.8em;
+  margin: 0;
+}
+
+.natalla {
+  padding: 6px 16px;
+  border: 1px solid var(--bla);
+  border-radius: 999px;
+  background: #fff;
   color: var(--bla);
+  font: inherit;
+  cursor: pointer;
+}
+
+.natalla:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 /* Bild 10: avslutningen */
@@ -870,7 +966,6 @@ polyline.utfall {
   .steg,
   .zon,
   .kort,
-  .trappa li,
   .textform {
     padding: 8px 12px;
     font-size: 0.95rem;
@@ -955,26 +1050,17 @@ polyline.utfall {
     gap: 8px;
   }
 
-  .trappa {
-    grid-template-columns: 1fr;
+  .nat {
+    grid-template-columns: minmax(0, 0.6fr) 20px minmax(0, 1fr) minmax(50px, 0.9fr) minmax(0, 1.15fr);
+    height: 20rem;
   }
 
-  .trappa li,
-  .trappa li:nth-child(n) {
-    min-height: 0;
-    border-radius: 12px;
-  }
-
-  .trappa li:nth-child(1) {
-    margin-right: 18%;
-  }
-
-  .trappa li:nth-child(2) {
-    margin-right: 12%;
-  }
-
-  .trappa li:nth-child(3) {
-    margin-right: 6%;
+  .natnod {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 3.2rem;
+    padding: 4px 2px;
+    font-size: 0.8rem;
   }
 
   svg {

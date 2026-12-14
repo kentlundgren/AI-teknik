@@ -1,10 +1,10 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.6 · 2026-12-14
+Version 1.7 · 2026-12-14
 
 ## Vad och för vem
 
-Ett bildspel om hur jag hanterar data: input, omvandling, output. Läsaren är nyfiken på hur data blir beslutsunderlag.
+Ett bildspel om hur jag hanterar data: indata, omvandling, utdata. Läsaren är nyfiken på hur data blir beslutsunderlag.
 
 ## Budskap
 
@@ -19,14 +19,14 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 | Bild | Ankare | Innehåll | Roll |
 |---|---|---|---|
 | 1 | `#titel` | Förstå först, räkna sedan, med modellen som skiss | Budskapet |
-| 2 | `#modellen` | Input, omvandling, output, med raden om AI | Kartan |
+| 2 | `#modellen` | Indata, omvandling, utdata, med raden om AI | Kartan |
 | 3 | `#nychef` | En ny chef | A |
 | 4 | `#utomhusbad` | Utomhusbadet | A |
 | 5 | `#kedjan` | Fyra kedjor, fyra organisationer, med pilar som visar flödet | B |
 | 6 | `#ansvaret` | Systemen och mitt extra ansvar | B |
 | 7 | `#probono` | Samma kedja, pro bono: Kalmar Nation, Bjerreds saltsjöbad och vindkraft | B |
 | 8 | `#formerna` | Samma data som text, tabell och kurva | C |
-| 9 | `#mottagarna` | Från enhetschef till politisk nämnd | C |
+| 9 | `#mottagarna` | Klickbart nät: data, form (tabeller, diagram, text) och mottagare (politisk nämnd, ledning, enhetschefer) | C |
 | 10 | `#avslutning` | Tillbaka till budskapet, länkar och källor | Avslutning |
 
 "Roll" är bildens uppgift i berättelsen: budskapet säger vad det handlar om, kartan visar hur bilderna hänger ihop, A, B och C är de tre delarna av budskapet och avslutningen knyter ihop.
@@ -39,11 +39,11 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 - Nr2 har en annan målgrupp än Nr3. Jag har ändå valt att länka dit.
 - Färglogik i alla bilder: indata gul, omvandling blå, utdata grön. Lärdomsrutorna är grå, så att de inte läses som utdata.
 - Bild 6 ordnar systemen efter fokus: Jeeves och Planacy (indata), Hypergene (alla tre stegen), QlikView (utdata).
-- Delningsbilden visar modellen: input, omvandling, output.
+- Delningsbilden visar modellen: indata, omvandling, utdata.
 
 ## Öppet
 
-- Texterna på bild 9 (vad varje mottagare behöver) är ett förslag som jag ska läsa igenom.
+- Texterna på bild 9 (vad varje form ger och vad varje mottagare behöver) är ett förslag som jag ska läsa igenom.
 
 ## SPEC.md?
 

@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: Indata, omvandling, utdata överallt; bild 9 är ett klickbart nät. Version 1.7.
  * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
  * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.
  * UPPDATERING 2026-12-14: varje system har sitt steg, för färgen. Version 1.4.
@@ -84,11 +85,17 @@ const RESULTAT = {
   utfall: [68, 25, 25, 55, 45, 20]
 };
 
+/* Bild 9: varje form går att ge till varje mottagare. */
+const FORMER = [
+  { namn: 'Tabeller', ikon: 'tabell', ger: 'Exakta värden, rad för rad.' },
+  { namn: 'Diagram', ikon: 'diagram', ger: 'Utvecklingen, synlig direkt.' },
+  { namn: 'Text', ikon: 'text', ger: 'Vad siffrorna betyder, förklarat i ord.' }
+];
+
 const MOTTAGARE = [
-  { vem: 'Enhetschefen', behov: 'Den egna enhetens poster och vad som går att påverka.' },
-  { vem: 'Ledningsgruppen', behov: 'Enheterna bredvid varandra och det som behöver samordnas.' },
-  { vem: 'Ledningen', behov: 'Helheten och prognosen för året.' },
-  { vem: 'Politisk nämnd', behov: 'Utfallet mot beslutad budget, förklarat i klartext.' }
+  { vem: 'Politisk nämnd', behov: 'Utfallet mot beslutad budget, förklarat i klartext.' },
+  { vem: 'Ledning', behov: 'Helheten och prognosen för året.' },
+  { vem: 'Enhetschefer', behov: 'Den egna enhetens poster och vad som går att påverka.' }
 ];
 
 const BILDER = [
@@ -96,17 +103,17 @@ const BILDER = [
     id: 'titel',
     typ: 'titel',
     rubrik: 'Förstå först, räkna sedan',
-    skiss: ['Input', 'Omvandling', 'Output'],
+    skiss: ['Indata', 'Omvandling', 'Utdata'],
     lead: 'Så har jag hanterat data som ekonom och controller: från indata, via omvandling, till rapporter för chefer, ledning och nämnd.'
   },
   {
     id: 'modellen',
     typ: 'modell',
-    rubrik: 'Input, omvandling, output',
+    rubrik: 'Indata, omvandling, utdata',
     zoner: [
-      { klass: 'in', etikett: '1 Input', rubrik: 'Jag förstår och validerar', text: 'Först tar jag reda på vad siffran betyder.' },
+      { klass: 'in', etikett: '1 Indata', rubrik: 'Jag förstår och validerar', text: 'Först tar jag reda på vad siffran betyder.' },
       { klass: 'mitten', etikett: '2 Omvandling', rubrik: 'Jag jobbar verksamhetsnära', text: 'Här behandlas data, och här ser jag var rutiner, system och kunskap behöver utvecklas.' },
-      { klass: 'ut', etikett: '3 Output', rubrik: 'Jag anpassar till mottagaren', text: 'Samma data kan visas på många sätt.' }
+      { klass: 'ut', etikett: '3 Utdata', rubrik: 'Jag anpassar till mottagaren', text: 'Samma data kan visas på många sätt.' }
     ],
     ai: 'På senare tid tar jag också hjälp av AI-agenter i omvandlingen.',
     huvudlank: { text: 'Se hur: AI-projekt, en resa (Nr1)', href: BAS + 'AI-teknik/Presentationer/Nr1/' },
@@ -198,9 +205,10 @@ const BILDER = [
   },
   {
     id: 'mottagarna',
-    typ: 'trappa',
+    typ: 'nat',
     rubrik: 'Rätt form för rätt mottagare',
-    lead: 'Ju högre upp i trappan, desto mer helhet och desto färre detaljer.'
+    lead: 'Vem vill ha vad? Klicka på en form, en mottagare eller båda.',
+    namn: 'Diagram 2. Från data till mottagare'
   },
   {
     id: 'avslutning',
@@ -224,7 +232,7 @@ const BILDER = [
         text: 'IPO model',
         href: 'https://en.wikipedia.org/wiki/IPO_model',
         efter: ' (hämtad 2026-12-14).',
-        varfor: 'Förklarar modellen med input, bearbetning och output.'
+        varfor: 'Förklarar modellen, där stegen heter input, process och output.'
       }
     ]
   }

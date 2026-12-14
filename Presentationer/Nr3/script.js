@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: Indata, omvandling, utdata överallt; bild 9 är ett klickbart nät. Version 1.7.
  * UPPDATERING 2026-12-14: modellskiss på bild 1, vindkraft på bild 7. Version 1.6.
  * UPPDATERING 2026-12-14: bild 6 ordnad efter systemens fokus. Version 1.5.
  * UPPDATERING 2026-12-14: färger efter indata, omvandling, utdata. Version 1.4.
@@ -116,7 +117,7 @@ const BYGGARE = {
       kedjepil(),
       chip('mitten', 'Omvandling', k.omvandling),
       kedjepil(),
-      chip('ut', 'Rapporter', k.rapporter)
+      chip('ut', 'Utdata', k.rapporter)
     ]));
     return [el('p', { class: 'lead', text: b.lead }), el('div', { class: 'kedjor' }, rader)];
   },
@@ -145,7 +146,7 @@ const BYGGARE = {
         kedjepil(),
         chip('mitten', 'Omvandling', k.omvandling),
         kedjepil(),
-        chip('ut', 'Vem får resultatet', k.ut)
+        chip('ut', 'Utdata: vem får det', k.ut)
       ])
     ])))
   ],
@@ -166,12 +167,9 @@ const BYGGARE = {
     ];
   },
 
-  trappa: (b) => [
+  nat: (b) => [
     el('p', { class: 'lead', text: b.lead }),
-    el('ol', { class: 'trappa' }, MOTTAGARE.map((m) => el('li', {}, [
-      el('b', { text: m.vem }),
-      el('span', { text: m.behov })
-    ])))
+    byggNat(b.namn)
   ],
 
   avslutning: (b) => [
@@ -236,6 +234,131 @@ function resultatKurva() {
     el('figcaption', { id: 'Diagram1', text: 'Diagram 1. Som kurva: utvecklingen' }),
     bild,
     el('p', { class: 'forkl', text: 'Heldragen linje: utfall. Streckad linje: budget.' })
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+// Nätet på bild 9: data, form och mottagare
+// ---------------------------------------------------------------------------
+
+/* Enkla ikoner, ritade i en ruta på 40 × 30. */
+const IKONER = {
+  tabell: 'M2 2H38V28H2Z M2 11H38 M2 20H38 M14 2V28 M26 2V28',
+  diagram: 'M3 2V28H38 M7 21L15 10L21 19L28 7L36 14',
+  text: 'M3 5H37 M3 12H32 M3 19H36 M3 26H26'
+};
+
+/* Mitten av rad 1, 2 och 3 i linjernas koordinater (bredd 100, höjd 300). */
+const RADMITT = [50, 150, 250];
+
+function byggNat(namn) {
+  const val = { form: null, vem: null };
+
+  const ikon = (nyckel) => {
+    const bild = svg('svg', { viewBox: '0 0 40 30', class: 'ikon', 'aria-hidden': 'true' });
+    bild.append(svg('path', { d: IKONER[nyckel] }));
+    return bild;
+  };
+
+  const nod = (klass, barn, vidKlick) => {
+    const knapp = el('button', { type: 'button', class: 'natnod ' + klass, 'aria-pressed': 'false' }, barn);
+    knapp.addEventListener('click', vidKlick);
+    return knapp;
+  };
+
+  const linje = (fran, till, klass) => {
+    const d = 'M0 ' + fran + ' L100 ' + till;
+    return svg('path', { d: d, class: klass, 'vector-effect': 'non-scaling-stroke' });
+  };
+
+  const linjeyta = () => svg('svg', {
+    viewBox: '0 0 100 300', preserveAspectRatio: 'none', class: 'natlinjer', 'aria-hidden': 'true'
+  });
+
+  const formknappar = FORMER.map((f, i) => nod('form', [ikon(f.ikon), el('span', { text: f.namn })], () => {
+    val.form = val.form === i ? null : i;
+    rita();
+  }));
+
+  const vemknappar = MOTTAGARE.map((m, i) => nod('vem', [el('span', { text: m.vem })], () => {
+    val.vem = val.vem === i ? null : i;
+    rita();
+  }));
+
+  // Data till varje form (omvandlingen).
+  const vanster = linjeyta();
+  const fran = FORMER.map((f, i) => {
+    const l = linje(150, RADMITT[i], 'natlinje omvandling');
+    vanster.append(l);
+    return l;
+  });
+
+  // Varje form till varje mottagare. En bred, osynlig linje gör den lätt att klicka på.
+  const hoger = linjeyta();
+  const vagar = [];
+  FORMER.forEach((f, i) => {
+    MOTTAGARE.forEach((m, j) => {
+      const synlig = linje(RADMITT[i], RADMITT[j], 'natlinje');
+      const traff = linje(RADMITT[i], RADMITT[j], 'nattraff');
+      traff.addEventListener('click', () => {
+        const samma = val.form === i && val.vem === j;
+        val.form = samma ? null : i;
+        val.vem = samma ? null : j;
+        rita();
+      });
+      hoger.append(synlig, traff);
+      vagar.push({ form: i, vem: j, synlig: synlig });
+    });
+  });
+
+  const forklaring = el('p', { class: 'natforklaring', role: 'status' });
+  const allaKnapp = el('button', { type: 'button', class: 'natalla', text: 'Visa alla' });
+  allaKnapp.addEventListener('click', () => {
+    val.form = null;
+    val.vem = null;
+    rita();
+  });
+
+  function markera(element, vald, dampad) {
+    element.classList.toggle('vald', vald);
+    element.classList.toggle('dampad', dampad);
+    if (element.tagName === 'BUTTON') element.setAttribute('aria-pressed', String(vald));
+  }
+
+  function rita() {
+    const nagot = val.form !== null || val.vem !== null;
+    const formAktiv = (i) => val.form === null || val.form === i;
+    const vemAktiv = (j) => val.vem === null || val.vem === j;
+
+    formknappar.forEach((k, i) => markera(k, val.form === i, !formAktiv(i)));
+    vemknappar.forEach((k, j) => markera(k, val.vem === j, !vemAktiv(j)));
+    fran.forEach((l, i) => markera(l, nagot && formAktiv(i), nagot && !formAktiv(i)));
+    vagar.forEach((v) => {
+      const aktiv = formAktiv(v.form) && vemAktiv(v.vem);
+      markera(v.synlig, nagot && aktiv, nagot && !aktiv);
+      // Den framhävda linjen ritas sist, så att den hamnar överst.
+      if (nagot && aktiv) hoger.insertBefore(v.synlig, hoger.querySelector('.nattraff'));
+    });
+    allaKnapp.disabled = !nagot;
+
+    const delar = [];
+    if (val.form !== null) delar.push(FORMER[val.form].namn + ': ' + FORMER[val.form].ger);
+    if (val.vem !== null) delar.push(MOTTAGARE[val.vem].vem + ': ' + MOTTAGARE[val.vem].behov);
+    forklaring.textContent = delar.join(' ') || 'Alla former kan gå till alla mottagare.';
+  }
+
+  rita();
+
+  return el('figure', { class: 'natfigur' }, [
+    el('figcaption', { id: 'Diagram2', text: namn }),
+    el('div', { class: 'nat' }, [
+      el('div', { class: 'natkol ensam' }, [el('span', { class: 'natnod data', text: 'Data' })]),
+      vanster,
+      el('div', { class: 'natkol' }, formknappar),
+      hoger,
+      el('div', { class: 'natkol' }, vemknappar)
+    ]),
+    el('div', { class: 'natfot' }, [forklaring, allaKnapp])
   ]);
 }
 
