@@ -1,4 +1,4 @@
-/* Förstå först, räkna sedan. Version 1.12, 2026-12-14. */
+/* Förstå först, räkna sedan. Version 1.13, 2026-12-14. */
 
 :root {
   --text: #14212e;
@@ -399,6 +399,13 @@ a {
   font-size: 1.8em;
   line-height: 1;
   text-align: center;
+}
+
+.typ-probono .lardom {
+  margin-top: 1vh;
+  padding: 6px 16px;
+  line-height: 1.35;
+  font-size: clamp(0.95rem, 2.1vh, 1.25rem);
 }
 
 .typ-kedjor .lardom {

@@ -1,5 +1,6 @@
 /*
  * Allt innehåll i bildspelet.
+ * UPPDATERING 2026-12-14: lärdom om generativ AI och två länkar på bild 7. Version 1.13.
  * UPPDATERING 2026-12-14: allmännare exempel i lärdomen på bild 5. Version 1.12.
  * UPPDATERING 2026-12-14: lärdom om beslutsstöd på bild 5; vattenverket på bild 4. Version 1.11.
  * UPPDATERING 2026-12-14: tydligare bakgrund på bild 4. Version 1.10.
@@ -196,6 +197,10 @@ const BILDER = [
     typ: 'probono',
     rubrik: 'Samma kedja, pro bono',
     lead: 'Data går att följa upp även utanför arbetet.',
+    lardom: 'Lärdom: i pro bono-arbetet har det varit lättare att testa, leka och lära tillsammans med generativ AI ' +
+      'för att få fram bra rapporter, sammanställningar och diagram. Jag har kunnat följa hur mycket bättre ' +
+      'AI-modellerna har blivit det senaste året. En AI-modell analyserar lätt 8 760 datapunkter, alla timmar ' +
+      'på ett år, för att se när och varför elanvändningen är så hög, bland annat beroende på utetemperaturen.',
     kedjor: [
       {
         namn: 'Kalmar Nation, lekmannarevisor',
@@ -215,6 +220,8 @@ const BILDER = [
         lankar: [
           { text: 'Statistiken', href: BAS + 'foreningar/BjerredsSaltsjobad/' },
           { text: 'Elförbrukningen', href: BAS + 'Bjerred-el/index.html' },
+          { text: 'Öppettiderna och elkostnaden', href: BAS + 'Bjerred-el/oppettider/' },
+          { text: 'Utetemperaturen och elen', href: BAS + 'Bjerred-el/temperatur/' },
           { text: 'Bjerreds saltsjöbad', href: 'https://bjerredskallbadhus.se/' }
         ]
       },

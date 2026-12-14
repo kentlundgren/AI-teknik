@@ -1,5 +1,6 @@
 /*
  * Motorn: bygger bilderna av data.js och sköter bläddringen.
+ * UPPDATERING 2026-12-14: lärdomsruta på bild 7. Version 1.13.
  * UPPDATERING 2026-12-14: lärdomsruta på bild 5. Version 1.11.
  * UPPDATERING 2026-12-14: exempel på bild 2 som leder till bilderna. Version 1.9.
  * UPPDATERING 2026-12-14: bild 9 visar vald form med talen från bild 8. Version 1.8.
@@ -175,7 +176,8 @@ const BYGGARE = {
         kedjepil(),
         chip('ut', 'Utdata: vem får det', k.ut)
       ])
-    ])))
+    ]))),
+    el('p', { class: 'lardom', text: b.lardom })
   ],
 
   former: (b) => [

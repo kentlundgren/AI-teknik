@@ -1,6 +1,6 @@
 # PRD: Förstå först, räkna sedan (Nr3)
 
-Version 1.12 · 2026-12-14
+Version 1.13 · 2026-12-14
 
 ## Vad och för vem
 
@@ -24,7 +24,7 @@ Bildspel med tio bilder, bläddras för hand (pilar, tangenter, svep). Ingen aut
 | 4 | `#utomhusbad` | Utomhusbadet | A |
 | 5 | `#kedjan` | Fyra kedjor, fyra organisationer, med pilar som visar flödet och en lärdom om att beslutsstöd sällan används fullt ut | B |
 | 6 | `#ansvaret` | Systemen och mitt extra ansvar | B |
-| 7 | `#probono` | Samma kedja, pro bono: Kalmar Nation, Bjerreds saltsjöbad och vindkraft | B |
+| 7 | `#probono` | Samma kedja, pro bono: Kalmar Nation, Bjerreds saltsjöbad och vindkraft, med en lärdom om generativ AI | B |
 | 8 | `#formerna` | Samma data som text, tabell och kurva | C |
 | 9 | `#mottagarna` | Klickbart nät: data, form (tabeller, diagram, text) och mottagare (politisk nämnd, ledning, enhetschefer), med förhandsvisning av vald form | C |
 | 10 | `#avslutning` | Tillbaka till budskapet, länkar och källor | Avslutning |
