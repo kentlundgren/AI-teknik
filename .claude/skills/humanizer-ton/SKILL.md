@@ -11,7 +11,7 @@ description: >
   "AI-ton", "låter som AI", "/humanizer-ton".
 ---
 
-# humanizer-ton – procedur och röstguide (version 3, 2026-12-07)
+# humanizer-ton – procedur och röstguide (version 4, 2026-12-09)
 
 Versionsnumret står i rubriken och höjs vid varje ändring. claude.ai:s egen räknare ("v3" osv.) räknar bara sparningar och ska inte användas för att jämföra kopior. Ändringsloggen finns sist i filen.
 
@@ -214,6 +214,7 @@ vilket är en av de starkaste markörerna för mänskligt skrivande.
 Hitta "det beror på" och "bägge perspektiv är relevanta".
 Fråga: vad *tycker Kent* egentligen? Skriv det.
 Osäkerhet är ok: "Jag vet inte riktigt, men min bedömning är..."
+Stryk meningar som bara förklarar att något är en personlig iakttagelse ("det är min egen erfarenhet, inte en mätning"). Texten är redan i jag-form.
 
 *Varför:* AI hedgar fel – den visar "performed hesitancy" (ytlig tveksamhet)
 utan att kommunicera något reellt. Äkta ställningstaganden bryter mönstret.
@@ -274,7 +275,7 @@ Checklistan bygger på de 26 mönstren i [blader/humanizer](https://github.com/b
 6. **Tvingade triader.** Idéer grupperade tre och tre oavsett om innehållet har tre delar (se steg 3).
 7. **Upprepade meningsinledningar.** Flera meningar i rad som börjar med samma subjekt ("Kommunen ... Kommunen ... Kommunen ...").
 8. **Tankstrecket som universalbindeord.** Tankstreck (–, —) eller dubbla bindestreck vid varje satsgräns (se steg 2).
-9. **Staplade förbehåll** *(svagt)*. Lager på lager av reservationer som gör påståendet suddigare än belägget motiverar ("skulle möjligen kunna tänkas").
+9. **Staplade förbehåll** *(svagt)*. Lager på lager av reservationer som gör påståendet suddigare än belägget motiverar ("skulle möjligen kunna tänkas"). Hit hör också meningar som tar avstånd från det egna påståendet ("det är min egen iakttagelse, inte en mätning", "det är bara min uppfattning"). I jag-form är det självklart att det är Kents erfarenhet. Skriv vad han har sett och stryk meningen.
 10. **Onödiga bindestreckssammansättningar** *(svagt)*. Konstruerade sammansättningar med bindestreck där ett vanligt ord eller en omskrivning fungerar ("data-drivet beslutsfattande-perspektiv").
 11. **Passiv form och saknat subjekt** *(svagt)*. Meningar som döljer vem som gör något ("beslut fattades", "det har konstaterats"). Skriv vem: "kommunstyrelsen beslutade".
 
@@ -331,6 +332,7 @@ Checklistan bygger på de 26 mönstren i [blader/humanizer](https://github.com/b
 | robust                | (stryk – vad håller det för?)            |
 | sömlös                | (stryk – beskriv hur det faktiskt fungerar)|
 | inget facit           | (stryk – "så här gör jag just nu")       |
+| det är min egen iakttagelse, inte en mätning | (stryk – jag-formen säger det redan) |
 
 ---
 
@@ -424,3 +426,4 @@ Tillgänglig: [https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing](http
 - **v1, 2026-06-21:** Första versionen i kentlundgren/Ekonomi: röstprofil (Del 0), 7-stegs-procedur, snabbreferens och teoretisk bakgrund. Saknade versionsnummer i rubriken.
 - **v2, 2026-12-02:** Versionsnummer i rubriken (regel 19). Ny Del 1 med svensk anpassning av blader/humanizers 26 mönster. Nytt steg 0 (markera mönstren) och steg 8 (kontrollpass mot originalet). Leveransformat för granskning, fil och ren text. Avsnitt om användning i mobilen, Cowork och Claude Code. Huvudkopian flyttad till AI-teknik/.claude/skills/humanizer-ton/. Källorna omformaterade i Harvardstil med notion; blader-posten uppdaterad. Snabbreferensen utökad med *belyser* och *utgör / fungerar som*.
 - **v3, 2026-12-07:** Mönster 5 och snabbreferensen säger att reservationen "inget facit" aldrig skrivs. Ny punkt i Del 0 om jag-form.
+- **v4, 2026-12-09:** Mönster 9, steg 6 och snabbreferensen: stryk meningar som tar avstånd från det egna påståendet ("min egen iakttagelse, inte en mätning").

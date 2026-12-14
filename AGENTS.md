@@ -64,6 +64,15 @@ Skriver Kent nyckelordet **månadsrapport** (eventuellt med månad), eller fråg
 Harvardstil enligt Grok-skill:et `kent-referens` och Regel 3 i `RAG/WORKFLOW.md`.
 Synlig hel URL är standard. **Den utskrivna URL:en ska vara klickbar** — i HTML `<a href="URL">URL</a>`, i Markdown `[URL](URL)`. En adress som bara står som text är fel. Kontrollera att länken fungerar innan den publiceras. Relevansnot i kursiv parentes efter varje post. Noten säger vad källan innehåller och varför den är med, aldrig vad som är läst ("abstract läst", "sidan läst", "hela artikeln inte"); förbehåll om själva källan (förtryck, ingen metod redovisad) står kvar. Detaljer: punkt 15 i skillen `kent-referens-skill`.
 
+## Formaterad kod, inte minifierad (bekräftat 2026-12-09)
+
+Kent följer ändringar som diff i Cursor och läser koden.
+
+- Skriv HTML, CSS, JavaScript och JSON formaterat: ett element, stycke eller en tabellrad per rad, med tydliga avsnitt.
+- Gäller även kod som skript genererar: låt skriptet lägga in radbrytningar, och skriv JSON med `indent`.
+- Minifiera bara när Kent ber om det.
+- Kontrollera före leverans att filen inte har orimligt långa rader.
+
 ## Ton
 
 Pedagogisk, precist om status och osäkerhet, inga påhittade bibliotek eller citat.
@@ -75,3 +84,4 @@ inte chatt-tilltal – t.ex. ”en tumregel är …”, inte ”din tumregel …
 *Uppdaterad 2026-12-02: avsnittet «Text och prompt-lägen i det här repot» (när humanizer-ton och ai-prompt-modes ska läsas, utan att alltid ladda dem).*
 *Uppdaterad 2026-12-02: länk till pedagogiska sidan Agents/ och pekar-skills humanizer-ton och ai-prompt-modes.*
 *Uppdaterad 2026-12-02: ton för live-sidor (neutral adressering, hänvisning till horn-lankar-regeln).*
+*Uppdaterad 2026-12-09: formaterad kod, inte minifierad.*
