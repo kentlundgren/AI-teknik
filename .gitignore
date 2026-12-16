@@ -22,3 +22,6 @@ node_modules/
 # Pythons cachefiler (skapas när ett skript importeras)
 __pycache__/
 *.pyc
+
+# Byggda program (delas i GitHub Releases, committas aldrig)
+*.exe

@@ -56,6 +56,22 @@ Efter en ändring av `.ahk`-filen:
 - Repot är publikt. Lägg inga lösenord eller privata uppgifter i skriptet.
 - Skriptet laddar inte ned eller kör kod från internet.
 
+## Så hanteras .exe-filen
+
+`.exe`-filen byggs av `.ahk`-filen och delas i en [release](https://github.com/kentlundgren/AI-teknik/releases). Den läggs **inte** in i repot:
+
+- **I repot** ligger det som skrivs och ändras för hand (`.ahk`-filen och README). Ändringarna syns rad för rad.
+- **I en release** ligger det som byggs av de filerna (`.exe`-filen).
+- En binärfil i repot sparas i historiken för varje ny version, så att repot växer. Den kan inte jämföras rad för rad, och den kan börja skilja sig från filen i releasen.
+- Raden `*.exe` i [.gitignore](https://github.com/kentlundgren/AI-teknik/blob/main/.gitignore) gör att Git hoppar över programfiler i hela repot, så att de inte följer med i en commit av misstag.
+
+Ny version, steg för steg:
+
+1. Ändra `.ahk`-filen och höj versionen.
+2. Högerklicka på `.ahk`-filen och välj **Compile Script**, så byggs en ny `.exe`-fil.
+3. Skapa en [ny release](https://github.com/kentlundgren/AI-teknik/releases/new) med en ny tagg, till exempel `autohotkey-v1.4`, och bifoga `.exe`-filen.
+4. Ändra versionsnumret, datumet och länkarna i avsnittet "Prova utan att installera AutoHotkey" ovan.
+
 ## Källor
 
 GitHub (u.å.) *About releases*. Tillgänglig på: [https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) (hämtad 2026-12-16). *(GitHubs egen beskrivning av vad en release är och hur den hänger ihop med taggar.)*

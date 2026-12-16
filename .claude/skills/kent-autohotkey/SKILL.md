@@ -43,7 +43,7 @@ Båda ställena (rubriken och `SkriptVersion`) ska alltid stämma överens.
 
 ## Release med färdigt program (.exe)
 
-`.exe`-filen delas i en GitHub Release och committas inte. Skapa en release bara när Kent ber om det, eftersom den blir publik direkt.
+`.exe`-filen delas i en GitHub Release och committas inte (`*.exe` står i `.gitignore`). Skapa en release bara när Kent ber om det, eftersom den blir publik direkt.
 
 1. Kent kompilerar `.ahk`-filen till `kents_Autohotkey.exe`. Kontrollera att filen innehåller rätt `SkriptVersion`.
 2. Tagg `autohotkey-vX.Y` på `main`, titel "Kents AutoHotkey-skript X.Y", `.exe`-filen som bilaga.
