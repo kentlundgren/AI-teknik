@@ -31,6 +31,7 @@ Pedagogisk översikt om *vad* en skill är, *var* skills bor globalt kontra per 
 | [`langkatekesen-protokoll`](./langkatekesen-protokoll/) | v6 | Uppgiftsskill: protokollembryo vid kallelse och granskning före justering (referensexempel ovan) | [ja](./langkatekesen-protokoll/README.md) |
 | [`kent-jobbsok-sortering`](./kent-jobbsok-sortering/) | v0.3 | Agent under uppbyggnad: tre jobbförslag per runda, människan väljer och skickar själv | [ja](./kent-jobbsok-sortering/README.md) |
 | [`kent-ai-arbetssatt`](./kent-ai-arbetssatt/) | v4 | Bekräftat arbetssätt med generativ AI (verktyg, PRD, verifiering, samma ämne i flera medier) | — |
+| [`kent-autohotkey`](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/kent-autohotkey/SKILL.md) | v1.0 | Ändra AutoHotkey-skriptet: nytt kommando, versionsrutin, påminnelse om omladdning, felsökning | — |
 | [`kent-hitta-projekt`](./kent-hitta-projekt/) | — | Bred sökning i kända platser efter tidigare AI-projekt («sök:», «var har jag gjort X») | — |
 | [`kent-interaktiv-rangordning`](./kent-interaktiv-rangordning/) | v1.3 | Rangordning på webbsida med valfritt namn och Supabase (referens: `AI_anvandning/NF`) | — |
 | [`kent-manadsrapport`](./kent-manadsrapport/) | v1.4 | Topplista över månadens projekt via Git-historik (`manadsrapport.py` + skill) | — |
@@ -45,7 +46,7 @@ Skills som bara gäller **en del av repot** kan ligga närmare innehållet, till
 | Grupp | Skills |
 | --- | --- |
 | Agentiskt arbete | `kent-agentiska-arbetsfloden`, `langkatekesen-protokoll`, `kent-jobbsok-sortering` |
-| Arbetssätt och struktur | `kent-ai-arbetssatt`, `kent-projektstruktur`, `kent-paverka-ai-verktyg` |
+| Arbetssätt och struktur | `kent-ai-arbetssatt`, `kent-projektstruktur`, `kent-paverka-ai-verktyg`, `kent-autohotkey` |
 | Innehåll och webb | `kent-presentationer`, `kent-interaktiv-rangordning`, `humanizer-ton`, `ai-prompt-modes` |
 | Översikt och uppföljning | `kent-hitta-projekt`, `kent-manadsrapport` |
 

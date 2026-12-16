@@ -59,6 +59,16 @@ Här skedde en uppdatering 2026-12-02: avsnittet lades till.
 
 Skriver Kent nyckelordet **månadsrapport** (eventuellt med månad), eller frågar "vad har jag gjort den här månaden?": läs skillen [kent-manadsrapport](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/kent-manadsrapport/SKILL.md) och följ den. Den räknar projekt över alla Kents repon och kräver att du kan köra Python och Git på hans dator. Färdiga rapporter finns i [Manadsrapport/](https://github.com/kentlundgren/AI-teknik/blob/main/Manadsrapport/README.md). Lokalt ligger skillen i `C:\Users\kentl\OneDrive\AI\AI-teknik\.claude\skills\kent-manadsrapport`. Committa och pusha inte på eget initiativ.
 
+## AutoHotkey
+
+Master är [`IT/AutoHotkey/kents_Autohotkey.ahk`](https://github.com/kentlundgren/AI-teknik/blob/main/IT/AutoHotkey/kents_Autohotkey.ahk) (lokalt `C:\Users\kentl\OneDrive\AI\AI-teknik\IT\AutoHotkey\`). Läs skillen [kent-autohotkey](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/kent-autohotkey/SKILL.md) innan filen ändras.
+
+**Påminn alltid om omladdning.** Varje svar där `.ahk`-filen har ändrats slutar med: tryck **Ctrl+Alt+R** och kontrollera med **Ctrl+Alt+K** att rubriken visar det nya versionsnumret (skriv ut numret). Utan omladdning kör AutoHotkey den gamla versionen.
+
+Repot är publikt: inga lösenord, personnamn bara som initialer.
+
+Här skedde en uppdatering 2026-12-16: avsnittet lades till.
+
 ## Källor
 
 Harvardstil enligt Grok-skill:et `kent-referens` och Regel 3 i `RAG/WORKFLOW.md`.
@@ -85,3 +95,4 @@ inte chatt-tilltal – t.ex. ”en tumregel är …”, inte ”din tumregel …
 *Uppdaterad 2026-12-02: länk till pedagogiska sidan Agents/ och pekar-skills humanizer-ton och ai-prompt-modes.*
 *Uppdaterad 2026-12-02: ton för live-sidor (neutral adressering, hänvisning till horn-lankar-regeln).*
 *Uppdaterad 2026-12-09: formaterad kod, inte minifierad.*
+*Uppdaterad 2026-12-16: avsnittet «AutoHotkey» (master, skillen kent-autohotkey och påminnelsen om omladdning).*
