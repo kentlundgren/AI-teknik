@@ -1,0 +1,211 @@
+; =====================================================
+; kents_Autohotkey.ahk  –  Kents AutoHotkey-skript (master)
+; =====================================================
+; Vad filen gör:
+;   * Korta kommandon (hotstrings) som --short, --www, --swe m.fl.
+;     Skriv kommandot + mellanslag/Enter så ersätts det av en färdig text.
+;   * Längre promptgenvägar (--fraga, --fakta, --kk, --allt m.fl.)
+;     som klistras in via urklippet.
+;   * Snabbtangenter: Ctrl+Alt+C (Claude), Ctrl+Alt+G (ChatGPT),
+;     Ctrl+Alt+K (visa lista), Ctrl+Alt+R (ladda om skriptet).
+;
+; Så här används filen:
+;   Det här är MASTER-filen. Den ligger i Git-repot och ska inte kopieras.
+;   Skrivbordet har bara en genväg (.lnk) till den här filen, eller en
+;   startfil med en enda rad:
+;       #Include "C:\Users\kentl\OneDrive\AI\AI-teknik\IT\AutoHotkey\kents_Autohotkey.ahk"
+;   Efter ändringar (t.ex. git pull): tryck Ctrl+Alt+R för att ladda om.
+;
+; Teckenkodning: spara som UTF-8 så att å, ä och ö blir rätt.
+; =====================================================
+
+; Kräver AutoHotkey version 2. Startar man med v1 visas ett fel.
+#Requires AutoHotkey v2.0
+; Bara en instans av skriptet åt gången. En ny start ersätter den gamla.
+#SingleInstance Force
+
+; =====================================================
+; Hjälpfunktion: klistrar in text via urklippet
+; (radbrytningar skickar inte meddelandet i en chatt)
+; =====================================================
+KlistraIn(text) {
+    sparat := ClipboardAll()   ; 1. Spara urklippets nuvarande innehåll
+    A_Clipboard := text        ; 2. Lägg texten som ska klistras in i urklippet
+    ClipWait(1)                ; 3. Vänta högst 1 s tills urklippet är klart
+    Send("^v")                 ; 4. Skicka Ctrl+V = klistra in
+    Sleep(200)                 ; 5. Ge programmet tid att hinna klistra in
+    A_Clipboard := sparat      ; 6. Återställ det ursprungliga urklippet
+}
+
+; =====================================================
+; Textbitar: skrivs en gång och används av flera genvägar
+; =====================================================
+TxtFraga := "
+(LTrim
+Innan du börjar: ställ de frågor du behöver för att göra rätt, högst fem. Vänta på mina svar. Gissa inte.
+)"
+
+TxtFakta := "
+(LTrim
+Hitta inte på fakta, siffror, källor eller citat. Skilj på tre saker: det som är verifierat, det som är din tolkning och det som är okänt. Saknas ett svar, skriv att det saknas.
+)"
+
+TxtForklara := "
+(LTrim
+Förklara förkortningar, facktermer och egennamn första gången de förekommer, i en kort parentes. Hämta förklaringen ur källan. Gissa inte. Finns ingen förklaring, skriv det.
+)"
+
+TxtTon := "
+(LTrim
+Skriv naturlig svenska med korrekt å, ä och ö. Rubriker skrivs med gemener utom första ordet, egennamn och förkortningar. Undvik typiska AI-mönster: onödiga förbehåll, tillägg av typen 'det är X, inte Y', avslutande sammanfattningar som upprepar texten och fraser som 'det är viktigt att komma ihåg'.
+)"
+
+TxtGranska := "
+(LTrim
+Granska min text som en kritisk läsare. Säg vad som är oklart, vad som saknar stöd och var argumentationen brister. Skriv inte om texten, utan lista vad jag bör ändra och varför.
+)"
+
+TxtKK := "
+(LTrim
+Följ Kents källstandard (skillen kent-referens) för alla källor:
+1. Harvardform i löptext: (författare/organisation, år, s. X) sist i meningen. Aldrig en etikett som PM, rapporten eller källan.
+2. Länka första hänvisningen till varje källa, och länka till rätt sida i PDF med #page=N.
+3. Öppna och verifiera varje källa och länk innan du använder den. Hitta aldrig på metadata, sidnummer, DOI eller år.
+4. Avsluta med en alfabetisk och osiffrad referenslista. Varje källa är en egen post.
+5. Skriv ut hela webbadressen efter varje post, som en klickbar länk. DOI skrivs som https://doi.org/...
+6. Ange hämtdatum för webbkällor som kan ändras.
+7. Efter varje post: en kort kursiv parentes som säger vad källan innehåller och varför den är med. Skriv inte vad du har läst eller vad källan saknar.
+8. Behöver du fler detaljer: läs den fullständiga standarden. I Claude Code finns den i skillen kent-referens-skill (~/.claude/skills/kent-referens-skill/SKILL.md). I claude.ai och Cowork heter skillen kent-referens. Finns ingen av dem i den här miljön: be mig klistra in standarden.
+)"
+
+; =====================================================
+; Korta kommandon (vanliga textgenvägar)
+; Skriv kommandot och tryck mellanslag eller Enter
+; =====================================================
+::--short::Svara med högst en kort mening.
+::--www::Sök på flera tillförlitliga webbplatser och ange källänk i svaret.
+::--swe::Översätt till svenska.
+::--eng::Översätt till engelska.
+::--cot::Resonera steg för steg och avsluta med en slutsats.
+::--q::Citera ordagrant ur källan som du hämtar uppgifterna från.
+::--tell::Berätta vad som ska ändras i texten. Skriv inte ut den igen.
+::--table::Visa svaret som en tabell.
+::--ul::Använd en punktlista i svaret.
+::--kle::Du känner till Kent Lundgrens bakgrund.
+::--laa::Du känner till LA:s bakgrund.
+
+; Dagens datum, till exempel 2026-12-15
+::--datum::
+{
+    SendText(FormatTime(, "yyyy-MM-dd"))
+}
+
+; =====================================================
+; Längre promptgenvägar, var för sig
+; =====================================================
+::--fraga::
+{
+    KlistraIn(TxtFraga)
+}
+
+::--fakta::
+{
+    KlistraIn(TxtFakta)
+}
+
+::--forklara::
+{
+    KlistraIn(TxtForklara)
+}
+
+::--ton::
+{
+    KlistraIn(TxtTon)
+}
+
+::--granska::
+{
+    KlistraIn(TxtGranska)
+}
+
+::--kk::
+{
+    KlistraIn(TxtKK)
+}
+
+; =====================================================
+; Kombination: fråga, fakta, förklara och ton på en gång
+; Vill du ha med källstandarden: lägg till  "`n`n" TxtKK
+; =====================================================
+::--allt::
+{
+    KlistraIn(TxtFraga "`n`n" TxtFakta "`n`n" TxtForklara "`n`n" TxtTon)
+}
+
+; =====================================================
+; Hela källskillen från en textfil (ändra sökvägen vid behov)
+; =====================================================
+::--kkfull::
+{
+    fil := A_MyDocuments "\kent-referens.txt"
+    if !FileExist(fil) {
+        MsgBox("Hittar inte filen: " fil)
+        return
+    }
+    KlistraIn(FileRead(fil, "UTF-8"))
+}
+
+; =====================================================
+; Visa alla kommandon i en ruta
+; Skriv --kommandon  eller tryck Ctrl+Alt+K
+; =====================================================
+VisaKommandon() {
+    lista := "
+    (LTrim
+    KORTA KOMMANDON
+    --short    högst en kort mening
+    --www      sök på flera webbplatser, med källänk
+    --swe      översätt till svenska
+    --eng      översätt till engelska
+    --cot      resonera steg för steg
+    --q        citera ordagrant ur källan
+    --tell     säg vad som ska ändras
+    --table    visa som tabell
+    --ul       punktlista
+    --kle      Kents bakgrund
+    --laa      LA:s bakgrund
+    --datum    dagens datum
+
+    LÄNGRE PROMPTAR
+    --fraga    ställ frågor först
+    --fakta    inga påhittade uppgifter
+    --forklara förklara termer
+    --ton      naturlig svenska
+    --granska  kritisk granskning av min text
+    --kk       källstandarden, kort
+    --kkfull   källstandarden, hela filen
+    --allt     fraga + fakta + forklara + ton
+
+    GENVÄGAR
+    Ctrl+Alt+C  öppna Claude
+    Ctrl+Alt+G  öppna ChatGPT
+    Ctrl+Alt+K  visa den här listan
+    Ctrl+Alt+R  ladda om skriptet
+    )"
+    MsgBox(lista, "Mina kommandon")
+}
+
+::--kommandon::
+{
+    VisaKommandon()
+}
+
+
+; =====================================================
+; Genvägar (hotkeys)
+; ^ = Ctrl, ! = Alt
+; =====================================================
+^!c::Run("https://claude.ai")        ; Ctrl+Alt+C öppnar Claude
+^!g::Run("https://chatgpt.com")      ; Ctrl+Alt+G öppnar ChatGPT
+^!r::Reload()                        ; Ctrl+Alt+R laddar om skriptet
+^!k::VisaKommandon()                 ; Ctrl+Alt+K visar alla kommandon
