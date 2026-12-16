@@ -1,13 +1,14 @@
 ; =====================================================
 ; kents_Autohotkey.ahk  –  Kents AutoHotkey-skript (master)
 ; =====================================================
-; VERSION:        1.2
+; VERSION:        1.3
 ; SENAST ÄNDRAD:  2026-12-16
-; SENASTE ÄNDRING: Versionsrad och ändringslogg överst. Versionen visas
-;                  nu också i rubriken på kommandolistan (Ctrl+Alt+K).
+; SENASTE ÄNDRING: Nytt länkkommando --aiforchefer som öppnar kursen
+;                  "AI för chefer" i Chrome.
 ;
 ; Ändringslogg (nyast överst). Uppdatera versionen här OCH på raden
 ; SkriptVersion nedan varje gång filen ändras:
+;   1.3  2026-12-16  Länkkommando: --aiforchefer (kursen AI för chefer).
 ;   1.2  2026-12-16  Versionsrad och ändringslogg överst.
 ;   1.1  2026-12-16  Länkkommandon: --vindkraft (två Chrome-flikar) och --ahk.
 ;   1.0  2026-12-16  Första versionen i repot, hämtad från fakta.ahk.
@@ -18,7 +19,8 @@
 ;     Skriv kommandot + mellanslag/Enter så ersätts det av en färdig text.
 ;   * Längre promptgenvägar (--fraga, --fakta, --kk, --allt m.fl.)
 ;     som klistras in via urklippet.
-;   * Länkkommandon (--vindkraft, --ahk) som öppnar webbsidor i Chrome.
+;   * Länkkommandon (--vindkraft, --ahk, --aiforchefer) som öppnar
+;     webbsidor i Chrome.
 ;   * Snabbtangenter: Ctrl+Alt+C (Claude), Ctrl+Alt+G (ChatGPT),
 ;     Ctrl+Alt+K (visa lista), Ctrl+Alt+R (ladda om skriptet).
 ;
@@ -39,7 +41,7 @@
 
 ; Versionen som visas i rubriken på kommandolistan.
 ; Ska stämma med VERSION och SENAST ÄNDRAD i rubriken överst.
-SkriptVersion := "1.2 (2026-12-16)"
+SkriptVersion := "1.3 (2026-12-16)"
 
 ; =====================================================
 ; Hjälpfunktion: klistrar in text via urklippet
@@ -208,6 +210,22 @@ Följ Kents källstandard (skillen kent-referens) för alla källor:
     OppnaIChrome("https://github.com/kentlundgren/AI-teknik/tree/main/IT/AutoHotkey")
 }
 
+; Kursen "AI för chefer" (mappen i Kents repo Studier på GitHub)
+; Så här går det till:
+;   1. Du skriver --aiforchefer följt av mellanslag, Enter eller ett annat
+;      avslutande tecken. Först då reagerar AutoHotkey.
+;   2. AutoHotkey raderar det du skrev, så att inget blir kvar i texten.
+;   3. Koden mellan klamrarna { } körs. Den anropar hjälpfunktionen
+;      OppnaIChrome (längre upp i filen) med en enda adress.
+;   4. OppnaIChrome startar chrome.exe med adressen som ny flik. Körs
+;      Chrome redan hamnar fliken i det öppna fönstret. Går Chrome inte
+;      att starta öppnas adressen i standardwebbläsaren i stället.
+; Skriptet hämtar ingenting självt, det ber bara webbläsaren visa sidan.
+::--aiforchefer::
+{
+    OppnaIChrome("https://github.com/kentlundgren/Studier/tree/main/2026_host/AI_for_chefer")
+}
+
 ; =====================================================
 ; Visa alla kommandon i en ruta
 ; Skriv --kommandon  eller tryck Ctrl+Alt+K
@@ -242,6 +260,7 @@ VisaKommandon() {
     LÄNKAR (öppnas i Chrome)
     --vindkraft vindkraftskalkyl + Länsstyrelsens karta
     --ahk      AutoHotkey-mappen på GitHub
+    --aiforchefer kursen AI för chefer på GitHub
 
     GENVÄGAR
     Ctrl+Alt+C  öppna Claude

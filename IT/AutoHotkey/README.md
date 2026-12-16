@@ -6,7 +6,7 @@ Kents AutoHotkey-skript (version 2). Filen [`kents_Autohotkey.ahk`](./kents_Auto
 
 | Fil | Vad den gör |
 | --- | ----------- |
-| `kents_Autohotkey.ahk` | Korta kommandon (`--short`, `--www`, `--swe` m.fl.), längre promptgenvägar (`--fraga`, `--fakta`, `--kk`, `--allt` m.fl.), länkkommandon som öppnar webbsidor i Chrome (`--vindkraft`, `--ahk`) och snabbtangenter (Ctrl+Alt+C/G/K/R) |
+| [`kents_Autohotkey.ahk`](https://github.com/kentlundgren/AI-teknik/blob/main/IT/AutoHotkey/kents_Autohotkey.ahk) | Korta kommandon (`--short`, `--www`, `--swe` m.fl.), längre promptgenvägar (`--fraga`, `--fakta`, `--kk`, `--allt` m.fl.), länkkommandon som öppnar webbsidor i Chrome (`--vindkraft`, `--ahk`, `--aiforchefer`) och snabbtangenter (Ctrl+Alt+C/G/K/R) |
 
 ## Så här används den på Kents dator
 
