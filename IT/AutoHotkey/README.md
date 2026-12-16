@@ -1,6 +1,6 @@
 # AutoHotkey
 
-Kents AutoHotkey-skript (version 2). Filen [`kents_Autohotkey.ahk`](./kents_Autohotkey.ahk) är **master**: den ligger i repot och ska inte kopieras till andra platser.
+Kents AutoHotkey-skript. Filen [`kents_Autohotkey.ahk`](./kents_Autohotkey.ahk) är **master**: den ligger i repot och ska inte kopieras till andra platser.
 
 ## Innehåll
 
@@ -20,9 +20,25 @@ Kents AutoHotkey-skript (version 2). Filen [`kents_Autohotkey.ahk`](./kents_Auto
 3. Vill du att skriptet startar med Windows: lägg genvägen i startmappen (Win+R, skriv `shell:startup`).
 4. Efter varje ändring: tryck **Ctrl+Alt+R** för att ladda om skriptet.
 
+## Ändra skriptet i en ny session
+
+Starta sessionen med repot `AI-teknik` och skriv vad som ska ändras, till exempel "lägg till ett länkkommando `--namn` som öppnar den här adressen". Två filer beskriver rutinen:
+
+- [AGENTS.md](https://github.com/kentlundgren/AI-teknik/blob/main/AGENTS.md), avsnittet "AutoHotkey": var master ligger och påminnelsen om omladdning.
+- Skillen [kent-autohotkey](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/kent-autohotkey/SKILL.md): hur ett kommando läggs till, versionsrutinen, provning och felsökning.
+
+Efter en ändring av `.ahk`-filen:
+
+1. Kör `git pull`, om ändringen har pushats från en annan miljö än den egna datorn.
+2. Tryck **Ctrl+Alt+R**. Utan omladdning kör AutoHotkey den gamla versionen.
+3. Tryck **Ctrl+Alt+K** och kontrollera att rubriken visar det nya versionsnumret.
+4. Prova det nya kommandot.
+
 ## Observera
 
-- Kräver AutoHotkey v2.0. Filen börjar med `#Requires AutoHotkey v2.0`.
+- Två olika versionsnummer:
+  - **Programmet** AutoHotkey måste vara version 2.0 eller senare. Därför börjar filen med `#Requires AutoHotkey v2.0`.
+  - **Skriptet** har ett eget versionsnummer, till exempel 1.3. Det står överst i `.ahk`-filen och i rubriken på kommandolistan (Ctrl+Alt+K), och höjs vid varje ändring.
 - Spara filen som UTF-8 så att å, ä och ö blir rätt.
 - Repot är publikt. Lägg inga lösenord eller privata uppgifter i skriptet.
 - Skriptet laddar inte ned eller kör kod från internet.
