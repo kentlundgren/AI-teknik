@@ -2,6 +2,17 @@
 
 Kents AutoHotkey-skript. Filen [`kents_Autohotkey.ahk`](./kents_Autohotkey.ahk) är **master**: den ligger i repot och ska inte kopieras till andra platser.
 
+## Prova utan att installera AutoHotkey
+
+Skriptet finns också som ett färdigt program för Windows.
+
+1. Ladda ner [kents_Autohotkey.exe](https://github.com/kentlundgren/AI-teknik/releases/latest/download/kents_Autohotkey.exe).
+2. Dubbelklicka på filen. Windows kan varna, eftersom programmet inte är signerat. Välj då **Mer information** och **Kör ändå**, om du litar på avsändaren. Källkoden finns i [kents_Autohotkey.ahk](https://github.com/kentlundgren/AI-teknik/blob/main/IT/AutoHotkey/kents_Autohotkey.ahk).
+3. Skriv `--datum` följt av mellanslag i till exempel Anteckningar. Kommandot byts mot dagens datum.
+4. Tryck **Ctrl+Alt+K** för att se alla kommandon.
+
+Programmet avslutas genom att högerklicka på den gröna ikonen med ett H nere vid klockan och välja **Exit**.
+
 ## Innehåll
 
 | Fil | Vad den gör |
