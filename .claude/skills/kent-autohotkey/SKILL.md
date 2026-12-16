@@ -41,6 +41,15 @@ Höj versionen vid varje ändring av filen (1.3 blir 1.4) och sätt dagens datum
 
 Båda ställena (rubriken och `SkriptVersion`) ska alltid stämma överens.
 
+## Release med färdigt program (.exe)
+
+`.exe`-filen delas i en GitHub Release och committas inte. Skapa en release bara när Kent ber om det, eftersom den blir publik direkt.
+
+1. Kent kompilerar `.ahk`-filen till `kents_Autohotkey.exe`. Kontrollera att filen innehåller rätt `SkriptVersion`.
+2. Tagg `autohotkey-vX.Y` på `main`, titel "Kents AutoHotkey-skript X.Y", `.exe`-filen som bilaga.
+3. Testa nedladdningslänken.
+4. Uppdatera avsnittet "Prova utan att installera AutoHotkey" i README.md: versionsnummer, datum, länken till releasen och nedladdningslänken.
+
 ## Regler
 
 - Repot är publikt: inga lösenord, och personnamn bara som initialer.

@@ -4,9 +4,11 @@ Kents AutoHotkey-skript. Filen [`kents_Autohotkey.ahk`](./kents_Autohotkey.ahk) 
 
 ## Prova utan att installera AutoHotkey
 
-Skriptet finns också som ett färdigt program för Windows.
+Skriptet finns också som ett färdigt program för Windows. **Just nu kan version 1.3 (2026-12-16) laddas ner**, från releasen [Kents AutoHotkey-skript 1.3](https://github.com/kentlundgren/AI-teknik/releases/tag/autohotkey-v1.3).
 
-1. Ladda ner [kents_Autohotkey.exe](https://github.com/kentlundgren/AI-teknik/releases/latest/download/kents_Autohotkey.exe).
+En release är en namngiven version med en färdig fil att ladda ner ([GitHub, u.å.](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)). Den uppdateras inte av sig själv: `.ahk`-filen i repot kan vara nyare än programmet i releasen. Alla versioner som har släppts finns under [Releases](https://github.com/kentlundgren/AI-teknik/releases).
+
+1. Ladda ner [kents_Autohotkey.exe, version 1.3](https://github.com/kentlundgren/AI-teknik/releases/download/autohotkey-v1.3/kents_Autohotkey.exe).
 2. Dubbelklicka på filen. Windows kan varna, eftersom programmet inte är signerat. Välj då **Mer information** och **Kör ändå**, om du litar på avsändaren. Källkoden finns i [kents_Autohotkey.ahk](https://github.com/kentlundgren/AI-teknik/blob/main/IT/AutoHotkey/kents_Autohotkey.ahk).
 3. Skriv `--datum` följt av mellanslag i till exempel Anteckningar. Kommandot byts mot dagens datum.
 4. Tryck **Ctrl+Alt+K** för att se alla kommandon.
@@ -53,6 +55,10 @@ Efter en ändring av `.ahk`-filen:
 - Spara filen som UTF-8 så att å, ä och ö blir rätt.
 - Repot är publikt. Lägg inga lösenord eller privata uppgifter i skriptet.
 - Skriptet laddar inte ned eller kör kod från internet.
+
+## Källor
+
+GitHub (u.å.) *About releases*. Tillgänglig på: [https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) (hämtad 2026-12-16). *(GitHubs egen beskrivning av vad en release är och hur den hänger ihop med taggar.)*
 
 ## Repo
 
