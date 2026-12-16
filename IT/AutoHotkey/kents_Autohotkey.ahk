@@ -6,6 +6,7 @@
 ;     Skriv kommandot + mellanslag/Enter så ersätts det av en färdig text.
 ;   * Längre promptgenvägar (--fraga, --fakta, --kk, --allt m.fl.)
 ;     som klistras in via urklippet.
+;   * Länkkommandon (--vindkraft, --ahk) som öppnar webbsidor i Chrome.
 ;   * Snabbtangenter: Ctrl+Alt+C (Claude), Ctrl+Alt+G (ChatGPT),
 ;     Ctrl+Alt+K (visa lista), Ctrl+Alt+R (ladda om skriptet).
 ;
@@ -35,6 +36,24 @@ KlistraIn(text) {
     Send("^v")                 ; 4. Skicka Ctrl+V = klistra in
     Sleep(200)                 ; 5. Ge programmet tid att hinna klistra in
     A_Clipboard := sparat      ; 6. Återställ det ursprungliga urklippet
+}
+
+; =====================================================
+; Hjälpfunktion: öppnar en eller flera webbadresser i Chrome
+; Varje adress blir en egen flik. Chrome öppnas om det inte redan körs.
+; Använd:  OppnaIChrome("https://adress1", "https://adress2")
+; =====================================================
+OppnaIChrome(adresser*) {                  ; * = tar emot valfritt antal adresser
+    kommando := "chrome.exe"               ; Windows hittar Chrome via sitt registrerade namn
+    for adress in adresser                 ; Gå igenom varje adress
+        kommando .= ' "' adress '"'        ; Lägg till adressen inom citattecken
+    try {
+        Run(kommando)                      ; Starta Chrome med alla adresser som flikar
+    } catch {
+        ; Hittas inte Chrome: öppna adresserna i standardwebbläsaren i stället
+        for adress in adresser
+            Run(adress)
+    }
 }
 
 ; =====================================================
@@ -156,6 +175,24 @@ Följ Kents källstandard (skillen kent-referens) för alla källor:
 }
 
 ; =====================================================
+; Länkar: skriv kommandot och tryck mellanslag eller Enter
+; Kommandot raderas och webbsidorna öppnas i Chrome
+; =====================================================
+
+; Vindkraftskalkylen i en flik och Länsstyrelsens vindbrukskarta i en annan
+::--vindkraft::
+{
+    OppnaIChrome("https://kentlundgren.github.io/Vindkraft/vindkraftskalkyl/"
+               , "https://ext-webbgis.lansstyrelsen.se/vbk/")
+}
+
+; AutoHotkey-mappen i Kents repo på GitHub
+::--ahk::
+{
+    OppnaIChrome("https://github.com/kentlundgren/AI-teknik/tree/main/IT/AutoHotkey")
+}
+
+; =====================================================
 ; Visa alla kommandon i en ruta
 ; Skriv --kommandon  eller tryck Ctrl+Alt+K
 ; =====================================================
@@ -185,6 +222,10 @@ VisaKommandon() {
     --kk       källstandarden, kort
     --kkfull   källstandarden, hela filen
     --allt     fraga + fakta + forklara + ton
+
+    LÄNKAR (öppnas i Chrome)
+    --vindkraft vindkraftskalkyl + Länsstyrelsens karta
+    --ahk      AutoHotkey-mappen på GitHub
 
     GENVÄGAR
     Ctrl+Alt+C  öppna Claude
