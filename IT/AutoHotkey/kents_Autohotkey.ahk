@@ -1,6 +1,18 @@
 ; =====================================================
 ; kents_Autohotkey.ahk  –  Kents AutoHotkey-skript (master)
 ; =====================================================
+; VERSION:        1.2
+; SENAST ÄNDRAD:  2026-12-16
+; SENASTE ÄNDRING: Versionsrad och ändringslogg överst. Versionen visas
+;                  nu också i rubriken på kommandolistan (Ctrl+Alt+K).
+;
+; Ändringslogg (nyast överst). Uppdatera versionen här OCH på raden
+; SkriptVersion nedan varje gång filen ändras:
+;   1.2  2026-12-16  Versionsrad och ändringslogg överst.
+;   1.1  2026-12-16  Länkkommandon: --vindkraft (två Chrome-flikar) och --ahk.
+;   1.0  2026-12-16  Första versionen i repot, hämtad från fakta.ahk.
+;                    Personnamn ersatt med initialer (LA).
+; =====================================================
 ; Vad filen gör:
 ;   * Korta kommandon (hotstrings) som --short, --www, --swe m.fl.
 ;     Skriv kommandot + mellanslag/Enter så ersätts det av en färdig text.
@@ -24,6 +36,10 @@
 #Requires AutoHotkey v2.0
 ; Bara en instans av skriptet åt gången. En ny start ersätter den gamla.
 #SingleInstance Force
+
+; Versionen som visas i rubriken på kommandolistan.
+; Ska stämma med VERSION och SENAST ÄNDRAD i rubriken överst.
+SkriptVersion := "1.2 (2026-12-16)"
 
 ; =====================================================
 ; Hjälpfunktion: klistrar in text via urklippet
@@ -233,7 +249,7 @@ VisaKommandon() {
     Ctrl+Alt+K  visa den här listan
     Ctrl+Alt+R  ladda om skriptet
     )"
-    MsgBox(lista, "Mina kommandon")
+    MsgBox(lista, "Mina kommandon - version " SkriptVersion)
 }
 
 ::--kommandon::
