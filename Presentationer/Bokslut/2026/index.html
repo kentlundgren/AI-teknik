@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<meta name="description" content="Ditt 2026 med ChatGPT – en bildrik årsberättelse om AI, teknik, ekonomi, vindkraft, miljö och Kalmar.">
+<meta name="author" content="Kent Lundgren">
+<title>Ditt 2026 med ChatGPT – Kent Lundgren</title>
+<style>
+:root{color-scheme:dark;--bg:#101b2b;--panel:#17263a;--ink:#f4f1e9;--muted:#b9c5d3;--accent:#e6b866;--line:#35465c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#f2ca83}.top{position:fixed;inset:0 0 auto;height:5px;background:#26384d;z-index:5}.top span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+header{min-height:90vh;display:grid;align-items:end;padding:clamp(28px,7vw,100px);background:linear-gradient(90deg,rgba(8,17,29,.92),rgba(8,17,29,.42)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover}
+.kicker{text-transform:uppercase;letter-spacing:.18em;color:var(--accent);font-size:.78rem;font-weight:700}h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.98;max-width:950px;margin:.25em 0}header p{font-size:clamp(1.1rem,2.4vw,1.6rem);max-width:720px;color:#e2e8ef}.byline{color:var(--muted);margin-top:2rem}
+nav{position:sticky;top:5px;z-index:4;background:rgba(16,27,43,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow:auto;padding:10px clamp(14px,4vw,56px);white-space:nowrap}nav a{text-decoration:none;color:var(--muted);font-size:.86rem;padding:7px 10px;border-radius:20px}nav a:hover,nav a:focus{background:#30445d;color:white}
+main{max-width:1180px;margin:auto;padding:30px clamp(18px,5vw,64px) 90px}.intro{font-size:1.2rem;color:#dce4ec;max-width:850px;padding:35px 0 55px}
+section{padding:55px 0;border-top:1px solid var(--line);scroll-margin-top:85px}.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:24px}.num{font-size:.85rem;color:var(--accent);letter-spacing:.15em;font-weight:700}h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;margin:0}h3{font-size:1.25rem;margin:0 0 10px}p{max-width:850px;color:#d7e0e9}.lead{font-size:1.2rem;color:#f3f0e9}.hero-image{width:100%;height:clamp(220px,43vw,480px);object-fit:cover;border-radius:18px;margin:12px 0 28px;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card p{margin-bottom:0}.tag{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}.quote{font-size:clamp(1.5rem,4vw,2.7rem);line-height:1.25;border-left:3px solid var(--accent);padding:10px 0 10px 24px;max-width:900px;margin:35px 0}.pill{display:inline-block;border:1px solid #61748a;border-radius:99px;padding:5px 12px;color:#d5dfeb;font-size:.85rem;margin:4px 5px 4px 0}
+footer{padding:55px clamp(20px,5vw,64px);background:#0b1421;color:var(--muted)}footer strong{color:var(--ink)}.controls{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:6}.controls button{border:1px solid #60748b;background:#1a2a40;color:white;border-radius:50%;width:46px;height:46px;font-size:1.15rem;cursor:pointer}.controls button:hover{background:#334a66}.backtop{display:inline-block;margin-top:18px}
+@media(max-width:600px){header{min-height:82vh}.intro{padding:25px 0 38px}section{padding:40px 0}.controls{right:10px;bottom:10px}.controls button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{nav,.controls,.top{display:none}body{background:white;color:#111}header{min-height:65vh;print-color-adjust:exact}section{break-inside:avoid}p{color:#222}.card{background:#f2f4f7;color:#111}}
+</style>
+</head>
+<body>
+<div class="top" aria-hidden="true"><span id="progress"></span></div>
+<header id="start">
+<div>
+<div class="kicker">Årsberättelse · 2026</div>
+<h1>Ditt 2026<br>med ChatGPT</h1>
+<p>Ett år av teknik, ekonomi, vindkraft, AI – och en och annan nostalgisk utflykt till Kalmar.</p>
+<div class="byline">Kent Lundgren · December 2026</div>
+</div>
+</header>
+<nav aria-label="Presentationens avsnitt">
+<a href="#oversikt">Överblick</a><a href="#pascal">Pascal → AI</a><a href="#kompassen">Claude-kompassen</a><a href="#vindkraft">Vindkraft</a><a href="#studier">AI-studier</a><a href="#sakerhet">Säkerhet</a><a href="#ekonomi">Controlling</a><a href="#kalmar">Kalmar</a><a href="#miljo">Miljö</a><a href="#lardomar">Lärdomar</a><a href="#2027">2027</a>
+</nav>
+<main>
+<div class="intro" id="oversikt">
+<p class="lead">Det finns en talande detalj i årets historik: du började programmera i Pascal 1987 – och 2026 ville du förstå hur AI kan förändra programmering, säkerhet och själva sättet vi arbetar på.</p>
+<p>Det är nästan 40 år mellan de två hållpunkterna. Men en röd tråd finns kvar: nyfikenheten på hur teknik fungerar och hur den kan användas i praktiken.</p>
+<div class="grid">
+<div class="card"><div class="tag">Teknik</div><h3>Från Pascal till agenter</h3><p>Generativ AI, verktyg, kod och nya arbetssätt.</p></div>
+<div class="card"><div class="tag">Arbetsmetod</div><h3>Claude-kompassen</h3><p>Lokala filer, granskning, versionskontroll och ansvar.</p></div>
+<div class="card"><div class="tag">Samhälle</div><h3>Vindkraft och miljö</h3><p>Ekonomi, energiomställning och lokal förankring.</p></div>
+</div>
+</div>
+<section id="pascal">
+<div class="section-head"><span class="num">01 / TEKNIK</span><h2>Från Pascal till agentisk AI</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85" alt="Elektronik och kretskort, som symbol för teknikintresset" loading="lazy">
+<p class="lead">Du började programmera i Pascal 1987. Under 2026 fick teknikintresset en ny dimension.</p>
+<div class="grid">
+<div class="card"><h3>Generativ AI</h3><p>Du har jämfört och arbetat med ChatGPT, Claude och Grok – och undersökt vad som skiljer modellerna åt.</p></div>
+<div class="card"><h3>Agentiska arbetssätt</h3><p>Fokus har flyttats från att få ett svar till att låta AI genomföra sammanhängande arbetsflöden.</p></div>
+<div class="card"><h3>Utvecklingsmiljöer</h3><p>Cursor, GitHub, instruktionsfiler, skills och kvalitetssäkring har blivit delar av verktygslådan.</p></div>
+</div>
+<p class="quote">Från att använda AI – till att utforma hur AI ska arbeta.</p>
+</section>
+<section id="kompassen">
+<div class="section-head"><span class="num">02 / ARBETSMETOD</span><h2>Claude-kompassen</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85" alt="Arbetsplats med dator och kod på skärmen" loading="lazy">
+<p class="lead">En egen arbetsmodell för kontrollerat samarbete mellan människa och AI.</p>
+<div class="grid">
+<div class="card"><div class="tag">1 · Utgångspunkt</div><h3>Lokala projektfiler</h3><p>Arbetet börjar i de lokala filerna när åtkomst finns.</p></div>
+<div class="card"><div class="tag">2 · Analys</div><h3>AI föreslår</h3><p>Assistenten läser, analyserar och föreslår ändringar.</p></div>
+<div class="card"><div class="tag">3 · Granskning</div><h3>Cursor</h3><p>Du granskar ändringarna innan de förs vidare.</p></div>
+<div class="card"><div class="tag">4 · Publicering</div><h3>Du bestämmer</h3><p>Du ansvarar för commit och push till GitHub, om inget annat uttryckligen avtalats.</p></div>
+</div>
+<p>Du arbetar på två nivåer: uppgiftsnivån – att lösa det konkreta problemet – och metanivån – att förbättra själva samarbetet med AI.</p>
+</section>
+<section id="vindkraft">
+<div class="section-head"><span class="num">03 / ENERGI</span><h2>Vindkraft – ekonomi, miljö och samhälle</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=85" alt="Vindkraftverk i landskap" loading="lazy">
+<p class="lead">Vindkraftsfrågorna har rört sig mellan kalkyler, naturvärden och människors acceptans.</p>
+<div class="grid">
+<div class="card"><h3>Ekonomi</h3><p>Lönsamhetskalkyler, antaganden och ekonomiska konsekvenser.</p></div>
+<div class="card"><h3>Miljö</h3><p>Energiomställning, landskap, natur och lokala intressen.</p></div>
+<div class="card"><h3>Samhälle</h3><p>Dialog, acceptans och villkor för människor som bor nära vindkraft.</p></div>
+</div>
+<p>En central tanke i bloggarbetet <em>Besked före beslut</em> är att ekonomiska besked och tydliga villkor behöver komma före beslut – inte först i efterhand.</p>
+</section>
+<section id="studier">
+<div class="section-head"><span class="num">04 / LÄRANDE</span><h2>AI för chefer och ledare</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1600&q=85" alt="Anteckningsbok och studiematerial på skrivbord" loading="lazy">
+<p class="lead">Under hösten blev AI ett mer systematiskt studieområde genom kursen AI för chefer och ledare, AI101A, vid Högskolan Kristianstad.</p>
+<div class="grid">
+<div class="card"><h3>Organisation</h3><p>Inventering av AI-användning och praktiska tillämpningar.</p></div>
+<div class="card"><h3>Ansvar</h3><p>EU:s AI-förordning och ansvarsfull AI-användning.</p></div>
+<div class="card"><h3>Kvalitet</h3><p>Granskning av AI-genererat material och relevansen i automatiska varningar.</p></div>
+</div>
+<p>Arbetet med uppgiftsbeskrivningar, betygsmatriser och flera dokumentversioner har varit en del av själva lärandet.</p>
+</section>
+<section id="sakerhet">
+<div class="section-head"><span class="num">05 / CYBERSÄKERHET</span><h2>RSA, BankID och säkerhet</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=85" alt="Digitalt nätverk och säkerhet" loading="lazy">
+<p class="lead">I december ville du förstå vad RSA 2048 betyder – och vad som kan förändra säkerhetsläget framöver.</p>
+<p>Frågorna gick från publik och privat nyckel till vardaglig användning av säker digital kommunikation, BankID, kvantdatorer och hur man undersöker nätverk och portar.</p>
+<p>Det typiska mönstret: förstå principen, mekanismen och därefter konsekvenserna i praktiken.</p>
+</section>
+<section id="ekonomi">
+<div class="section-head"><span class="num">06 / EKONOMI</span><h2>Controlling – siffrorna i verksamheten</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85" alt="Analysdashboard med diagram på datorskärm" loading="lazy">
+<p class="lead">Ekonomi har varit en genomgående tråd – särskilt sambandet mellan ekonomi, verksamhet och beslut.</p>
+<div class="grid">
+<div class="card"><h3>Styrning</h3><p>Budget, prognos och ekonomisk uppföljning.</p></div>
+<div class="card"><h3>Analys</h3><p>Nyckeltal, verksamhetsanalys och BI-verktyg som Power BI.</p></div>
+<div class="card"><h3>Förbättring</h3><p>Effektivare processer och begripliga beslutsunderlag.</p></div>
+</div>
+<p>En välformaterad rapport är inte automatiskt ett bra beslutsunderlag. Verksamhetsförståelsen är fortfarande central.</p>
+</section>
+<section id="kalmar">
+<div class="section-head"><span class="num">07 / RÖTTER</span><h2>Kalmar – historia och fotboll</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85" alt="Svensk stadsmiljö i kvällsljus" loading="lazy">
+<p class="lead">Mitt i teknik- och ekonomifrågorna fanns också nyfikenheten på Kalmar.</p>
+<p>Du undersökte tändsticksfabrikens historia och frågan om en äldre träbro vid Kalmar Västra – möjligen Suckarnas bro. Kalmar FF har också återkommit med intresse för resultat, spelare, tabelläge och kommande matcher.</p>
+</section>
+<section id="miljo">
+<div class="section-head"><span class="num">08 / NÄRMILJÖ</span><h2>Natur, energi och lokala frågor</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85" alt="Grönt landskap i mjukt morgonljus" loading="lazy">
+<p class="lead">Miljöintresset har en tydlig lokal förankring.</p>
+<p>Revingefältet, Höje å och Källby, Storkriket, Skrylle, Södra Sandby, VA SYD:s Maxima och solenergi är exempel på frågor där natur, kultur, teknik, ekonomi och samhällsplanering möts.</p>
+</section>
+<section id="lardomar">
+<div class="section-head"><span class="num">09 / REFLEKTION</span><h2>Vad säger historiken?</h2></div>
+<div class="grid">
+<div class="card"><div class="tag">Nyfikenhet</div><h3>Förstå hur det fungerar</h3><p>Inte bara vad saker heter.</p></div>
+<div class="card"><div class="tag">Systematik</div><h3>Skapa struktur</h3><p>Versioner, arbetsprocesser och tydliga beslut.</p></div>
+<div class="card"><div class="tag">Praktik</div><h3>Omsätta kunskap</h3><p>Verkliga arbetsuppgifter och konkreta exempel.</p></div>
+<div class="card"><div class="tag">Tvärvetenskap</div><h3>Se helheten</h3><p>Ekonomi, teknik, miljö och samhälle.</p></div>
+<div class="card"><div class="tag">Källkritik</div><h3>Kontrollera</h3><p>Följa upp påståenden och granska resultat.</p></div>
+</div>
+<p class="quote">Från att använda AI som en smart frågelåda till att utveckla AI som en samarbetspartner i ett strukturerat kunskaps- och analysarbete.</p>
+</section>
+<section id="2027">
+<div class="section-head"><span class="num">10 / FRAMÅTBLICK</span><h2>Vad väntar 2027?</h2></div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=85" alt="Robot och människa som symbol för framtidens AI" loading="lazy">
+<div class="grid">
+<div class="card"><h3>Personliga AI-agenter</h3><p>Mer sammanhängande arbetsuppgifter – inte bara enstaka frågor och svar.</p></div>
+<div class="card"><h3>AI och ekonomistyrning</h3><p>Prognoser, uppföljning och bättre beslutsunderlag.</p></div>
+<div class="card"><h3>AI, energi och miljö</h3><p>Vindkraft, kalkyler, energisystem och samhällsacceptans.</p></div>
+</div>
+<p class="quote">Den viktigaste utvecklingen blir förmodligen inte vilken AI-modell du använder. Det blir hur du lär dig att arbeta tillsammans med den.</p>
+<p class="lead">Och Pascal från 1987 får förstås följa med in i 2027.</p>
+</section>
+</main>
+<footer><strong>Ditt 2026 med ChatGPT</strong><br>En årsberättelse av Kent Lundgren · Innehållet är en kvalitativ sammanfattning av tillgänglig ChatGPT-historik från 2026.<br><a class="backtop" href="#start">Till presentationens början ↑</a><p style="font-size:.8rem">Fotografier hämtas från Unsplash och kräver internetanslutning. Presentationen fungerar även utan bilderna.</p></footer>
+<div class="controls" aria-label="Snabbnavigering"><button type="button" id="prev" aria-label="Föregående avsnitt">↑</button><button type="button" id="next" aria-label="Nästa avsnitt">↓</button></div>
+<script>
+const sections=[...document.querySelectorAll('header[id],main section')];
+let current=0;
+function go(delta){const y=window.scrollY;let i=sections.reduce((best,s,n)=>Math.abs(s.offsetTop-y-80)<Math.abs(sections[best].offsetTop-y-80)?n:best,0);i=Math.max(0,Math.min(sections.length-1,i+delta));sections[i].scrollIntoView({behavior:'smooth'});}
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';},{passive:true});
+document.addEventListener('keydown',e=>{if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+</script>
+</body></html>
