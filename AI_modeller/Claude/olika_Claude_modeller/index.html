@@ -1,5 +1,6 @@
 <!doctype html>
 <!-- UPPDATERING 2026-12-21 (version 1.1): nytt avsnitt #kedjan om kodprocessen, PRD-kortet börjar med grillningen, två källor från Pocock, rättad direktlänkning till avsnitt. -->
+<!-- UPPDATERING 2026-12-21 (version 1.2): osiffrad källförteckning och ingen rullning i sidled på mobil. -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -80,7 +81,7 @@
 
   .detail{
     margin-top:1rem; background:var(--panel); border:1px solid var(--line); border-radius:12px;
-    padding:1.1rem 1.2rem; display:none;
+    padding:1.1rem 1.2rem; display:none; overflow-wrap:anywhere;
   }
   .detail.show{display:block;}
   .detail img{max-width:100%; border-radius:8px; border:1px solid var(--line); display:block; margin:.7rem 0;}
@@ -144,8 +145,11 @@
     position:absolute; top:.9rem; right:1rem; background:none; border:none;
     font-size:1.3rem; cursor:pointer; color:var(--muted); line-height:1;
   }
-  .modal ol{padding-left:1.2rem;}
   .modal li{margin-bottom:.8rem; font-size:.92rem;}
+
+  /* Källförteckningen är osiffrad; långa adresser får brytas så att sidan inte rullar i sidled */
+  .sources{list-style:none; margin:0; padding:0; font-size:.9rem; line-height:1.7; overflow-wrap:anywhere;}
+  .sources li{margin-bottom:.8rem;}
 
   /* Tooltip-wrapper för kort som har hoover-förklaring */
   .card-tip-wrap{position:relative;}
@@ -288,19 +292,19 @@
     <span class="tag step">Källor</span>
     <h2><a class="anchor-heading" href="#kallor" title="Länk till detta avsnitt">Tidigare texter i ämnet och andra källor</a></h2>
     <p style="font-size:.9rem; color:var(--muted); margin-bottom:.8rem;">Harvardformat. Länkarna verifierade innan de togs med.</p>
-    <ol id="sources-list-bottom" style="font-size:.9rem; line-height:1.7; padding-left:1.2rem;"></ol>
+    <ul class="sources" id="sources-list-bottom"></ul>
   </section>
 
 </main>
 
-<footer>Kent Lundgren · Version 1.1 · 2026-12-21</footer>
+<footer>Kent Lundgren · Version 1.2 · 2026-12-21</footer>
 
 <div class="modal-overlay" id="sources-modal" onclick="if(event.target===this) this.classList.remove('show')">
   <div class="modal">
     <button class="modal-close" aria-label="Stäng" onclick="document.getElementById('sources-modal').classList.remove('show')">×</button>
     <h2>Tidigare texter i ämnet och andra källor</h2>
     <p>Harvardformat, länkarna verifierade innan de togs med.</p>
-    <ol id="sources-list-modal"></ol>
+    <ul class="sources" id="sources-list-modal"></ul>
   </div>
 </div>
 
