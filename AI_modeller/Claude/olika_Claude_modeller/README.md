@@ -1,4 +1,4 @@
-# Claudes ekosystem – fyra faser, Cursor och GitHub
+# Claudes ekosystem – fem steg, Cursor och GitHub
 
 En **bloggtext och ett interaktivt verktyg** om att hitta rätt bland Claudes olika
 ytor, verktyg och AI-modeller, och hur det kopplar vidare till Cursor, Git och
@@ -32,22 +32,19 @@ ska förstå Claude-kompassen snabbt och effektivt: **den här filen (README.md)
 ## Vad sidan tar upp
 
 Verktyget är uppbyggt i **sju sektioner** (klickbara kort, med direktlänkar `#kedjan`,
-`#fas0`, `#fas1`, `#fas2`, `#fas3`, `#sammanfattning`, `#kallor`):
+`#styrfiler`, `#ytor`, `#steg2`, `#steg4`, `#sammanfattning`, `#kallor`; de äldre
+länkarna `#fas0`–`#fas3` fungerar fortfarande):
 
-- **Kedjan — ordningen när jag kodar**: grilla, PRD med djupa moduler, kod,
-  Cursor och GitHub, och vid behov förbättrad arkitektur. Tillagd 21/12 2026.
-
-- **Fas 0 — kravdokumentet**: PRD (vad ska byggas, för vem, och vad som
-  uttryckligen är bortvalt) och, ibland, ett eget SPEC.md för
-  agent-specifikationer — steget som föregår allt annat, tillagt 31/7–2/8 2026.
-- **Fas 1 — filerna som styr**: CLAUDE.md, AGENTS.md och SKILL.md, inklusive ett
-  verifierat faktum (Claude Code läser bara sin egen CLAUDE.md, inte AGENTS.md)
-  och ett verkligt exempel på när samma skill legat på två nivåer samtidigt, osynkat.
-- **Fas 2 — ytorna**: claude.ai i webbläsaren, Claude-appen, kommandotolken och
-  Cursor — samma motor, olika kartor.
-- **Fas 3 — Cursor och Git (3a) → GitHub (3b)**: versionhantering och leverans
+- **Kedjan — de fem stegen när jag kodar**: 1 grilla, 2 PRD med djupa moduler,
+  3 kod, 4 Cursor och GitHub, 5 förbättrad arkitektur vid behov.
+- **Styrfiler (förutsättning)**: CLAUDE.md, AGENTS.md, SKILL.md, minne och RAG.
+- **Ytor (förutsättning)**: claude.ai i webbläsaren, Claude-appen, kommandotolken
+  och Cursor — samma motor, olika kartor.
+- **Steg 2 — kravdokumentet**: PRD (vad ska byggas, för vem, och vad som
+  uttryckligen är bortvalt) och, ibland, ett eget SPEC.md.
+- **Steg 4 — Cursor och Git (4a) → GitHub (4b)**: versionshantering och leverans
   till webben, med Kents egen, subjektiva motivering för att välja Cursor framför
-  Claude Code i den här fasen.
+  Claude Code i det här steget.
 - **Sammanfattning**: hur sidan själv blev till, med en tidslinje.
 - **Källor**: en egen sektion med en Harvard-formaterad, alfabetisk och
   annoterad källförteckning för allt som refereras.

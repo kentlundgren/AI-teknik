@@ -18,23 +18,17 @@ konkret visa att alla tre nivåerna kan förekomma i samma projekt samtidigt.
 
 ## Struktur i index.html
 
-- Sju sektioner, i ordning: **Kedjan** (`id="kedjan"`, ordningen när Kent
-  kodar, fem kort i `chainData`, tillagd 21/12 2026), **Fas 0** (`id="fas0"`, PRD och SPEC.md —
-  kravdokument och (ibland) agent-specifikation som föregår allt annat,
-  PRD-kortet tillagt 31/7 2026, SPEC.md-kortet tillagt 2/8 2026, se
-  `PRD/PRD_spec.md`), **Fas 1** (`id="fas1"`, styrfiler
-  CLAUDE.md/AGENTS.md/SKILL.md), **Fas 2** (`id="fas2"`, ytor), **Fas 3**
-  (`id="fas3"`, Cursor/Git/GitHub, uppdelat i 3a och 3b), **Sammanfattning**
-  (`id="sammanfattning"`, processen bakom sidan), och **Källor** (`id="kallor"`,
-  källförteckning längst ner). Sektions-id:na döptes om (30/7) just för att kunna
-  länkas direkt: `#fas0`, `#fas1`, `#fas2`, `#fas3`, `#sammanfattning`, `#kallor`
-  används redan i bloggtexten och i verktygets introtext. Behåll dessa exakta
-  id:n — de är ett publikt kontrakt, inte bara interna namn. Denna ordning och
-  namngivning är medvetet vald av Kent — ändra den inte utan att fråga. Fas 0
-  har ett eget färgpar i CSS-variablerna (`--pre`/`--pre-soft`, en dämpad
-  skiffer-indigo), tydligt skilt från Fas 1:s rost (`--accent`) och Fas 2/3:s
-  grönt (`--step`) — samma mönster med en tredje `.tag`-variant (`.tag.pre`)
-  ska följas om ytterligare en fas läggs till i framtiden.
+- Sju sektioner, i ordning: **Kedjan** (`id="kedjan"`, de fem stegen, `chainData`),
+  **Styrfiler** (`id="styrfiler"`) och **Ytor** (`id="ytor"`), båda onumrerade
+  förutsättningar, **Steg 2** (`id="steg2"`, PRD och SPEC.md), **Steg 4**
+  (`id="steg4"`, Cursor/Git/GitHub, uppdelat i 4a och 4b), **Sammanfattning**
+  (`id="sammanfattning"`) och **Källor** (`id="kallor"`).
+- Det finns en enda numrering: stegen i kedjan. Steg 1, 3 och 5 har inga egna
+  avsnitt utan förklaras i korten.
+- Id:na är ett publikt kontrakt. `fas0`–`fas3` finns kvar som alias (tomma `span`
+  överst i respektive avsnitt), eftersom äldre texter länkar dit. Ta inte bort dem.
+  Ordning och namn är valda av Kent, ändra dem inte utan att fråga.
+- Färger: `.tag` för förutsättningar, `.tag.pre` för steg 2, `.tag.step` för steg 4.
 - **Allmän ankarlänksregel (gäller alla sektioner i index.html):** varje `<section>`
   ska ha ett `id`-attribut med ett kort, läsbart svenskt ord (utan å/ä/ö, utan
   mellanslag). Det gör att sektionen kan nås direkt via URL-fragment, t.ex.
@@ -49,15 +43,16 @@ konkret visa att alla tre nivåerna kan förekomma i samma projekt samtidigt.
   om att rubriken är klickbar/länkbar. Mönstret gör att besökaren enkelt kan "få fatt
   i" rätt URL för ett avsnitt och dela den med någon annan. Lägg alltid till detta
   mönster för `<h2>` i nya sektioner. Befintliga rubriker med detta mönster (31/7
-  2026): `#fas0`, `#fas1`, `#fas2`, `#fas3`, `#sammanfattning`, `#kallor`.
+  2026): `#kedjan`, `#styrfiler`, `#ytor`, `#steg2`, `#steg4`, `#sammanfattning`,
+  `#kallor`.
 - Varje sektion använder samma mönster: en `.cards`-rad med klickbara knappar och
   en `.detail`-panel under som fylls via JavaScript (`showPrd`, `showSteer`,
   `showSurface`, `showPipeline`). Nya kort ska följa exakt detta mönster, inte
   uppfinna ett nytt — det gäller även när en sektion bara har ett enda kort
-  (t.ex. Fas 0 fram till 2/8 2026, då den fick sitt andra kort, SPEC.md): samma
+  (t.ex. steg 2 fram till 2/8 2026, då den fick sitt andra kort, SPEC.md): samma
   `.cards`-grid + klickbar `.card-btn` + auto-visad `.detail` vid sidladdning
   (första kortet i arrayen), inte ett specialfall utan klick-interaktion. Ett
-  nytt kort i en befintlig sektion (som SPEC.md i Fas 0) läggs helt enkelt till
+  nytt kort i en befintlig sektion (som SPEC.md i steg 2) läggs helt enkelt till
   som ett nytt objekt i samma data-array (t.ex. `prdData`) — ingen ny
   JS-funktion eller ny sektion-`id` krävs, `renderPrd`/`showPrd` hanterar det
   redan generiskt.

@@ -1,6 +1,8 @@
 <!doctype html>
 <!-- UPPDATERING 2026-12-21 (version 1.1): nytt avsnitt #kedjan om kodprocessen, PRD-kortet börjar med grillningen, två källor från Pocock, rättad direktlänkning till avsnitt. -->
 <!-- UPPDATERING 2026-12-21 (version 1.2): osiffrad källförteckning och ingen rullning i sidled på mobil. -->
+<!-- UPPDATERING 2026-12-21 (version 2.0): en numrering. Faserna ersatta av stegen i kedjan, styrfiler och ytor är onumrerade förutsättningar och ligger före steg 2. Gamla ankare #fas0–#fas3 finns kvar. -->
+<!-- UPPDATERING 2026-12-21 (version 2.1): källan Pocock codebase-design tillagd, övriga Pocock-källor omlitterade till b och c. -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -205,13 +207,13 @@
     <!-- Här skedde en uppdatering 18 november 2026: förtydligat att arbetssättet gäller oavsett AI-modell och även för rapporter. -->
     <p>Kompassen heter Claude-kompassen därför att jag arbetar mest med Claude. Arbetssättet följer jag ändå oavsett vilken AI-modell jag använder, och på samma sätt när jag skriver en rapport som när jag bygger en kalkyl eller en sida. Jag arbetar också i Grok (Grok Build), ChatGPT och Gemini, över tid, och kör ibland samma uppdrag i flera verktyg för att lära känna dem. Hur jag använder just de verktygens egna ytor är inte beskrivet här än. Sidan är en bild av hur det ser ut just nu, inte ett facit.</p>
     <!-- Här skedde en uppdatering 25 november 2026: arbetssättet i praktiken sammanfattat i en mening, med länk till var skills bor. -->
-    <p><strong>I praktiken:</strong> jag arbetar med en AI-modell, oftast Claude, i chatten, Cowork eller Claude Code. Det som ska sparas hamnar som filer i min lokala mapp, och där granskar jag ändringarna i Cursor och committar och pushar själv till Git och GitHub (<a href="#fas3">Fas 3</a>). Kompassen förutsätter alltså att filerna skrivs i min lokala mapp. I Claude Code, lokalt, sker det direkt. Cowork är ett annat arbetssätt: det arbetar i molnet i en kopia och når min mapp bara när det är anslutet till datorn, vilket syns som en grön prick vid datorikonen i skrivbordsappen (orange betyder att kopplingen är bruten). Samma skillnad avgör vilka skills Claude har tillgång till – på min dator eller i molnet. Det beskriver jag på <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delA" target="_blank" rel="noopener">Skills-sidan, Del A</a> och <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delD" target="_blank" rel="noopener">Del D</a>.</p>
+    <p><strong>I praktiken:</strong> jag arbetar med en AI-modell, oftast Claude, i chatten, Cowork eller Claude Code. Det som ska sparas hamnar som filer i min lokala mapp, och där granskar jag ändringarna i Cursor och committar och pushar själv till Git och GitHub (<a href="#steg4">steg 4</a>). Kompassen förutsätter alltså att filerna skrivs i min lokala mapp. I Claude Code, lokalt, sker det direkt. Cowork är ett annat arbetssätt: det arbetar i molnet i en kopia och når min mapp bara när det är anslutet till datorn, vilket syns som en grön prick vid datorikonen i skrivbordsappen (orange betyder att kopplingen är bruten). Samma skillnad avgör vilka skills Claude har tillgång till – på min dator eller i molnet. Det beskriver jag på <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delA" target="_blank" rel="noopener">Skills-sidan, Del A</a> och <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delD" target="_blank" rel="noopener">Del D</a>.</p>
     <button class="btn-link" onclick="document.getElementById('sources-modal').classList.add('show')">Tidigare texter i ämnet och andra källor →</button>
-    <p style="margin-top:1.3rem;">Så är sidan uppbyggd: den börjar med <strong><a href="#fas0">Fas 0</a></strong> — kravdokumentet (PRD), och ibland en agent-orienterad specifikation (SPEC.md), som föregår allt annat — sedan tre faser: <strong><a href="#fas1">Fas 1</a></strong> — filerna som redan <strong>styr</strong> samarbetet innan man ens börjar. <strong><a href="#fas2">Fas 2</a></strong> — vilken <strong>yta</strong> man väljer att jobba i, med sina egna verktyg och modeller. <strong><a href="#fas3">Fas 3</a></strong> — versionhantering i Cursor och Git (3a), och leverans till GitHub där filerna blir levande sidor vem som helst kan nå via en URL (3b). Längst ner: <a href="#sammanfattning">en sammanfattning</a> av hur den här sidan själv blev till. Före faserna visar <strong><a href="#kedjan">kedjan</a></strong> i vilken ordning jag gör sakerna när jag kodar. Klicka på en ruta nedan.</p>
+    <p style="margin-top:1.3rem;">Så är sidan uppbyggd: först <strong><a href="#kedjan">kedjan</a></strong>, de fem stegen i den ordning jag gör dem när jag kodar. Sedan två förutsättningar som gäller hela vägen: <strong><a href="#styrfiler">styrfilerna</a></strong>, som påverkar hur AI:n arbetar, och <strong><a href="#ytor">ytorna</a></strong>, där jag väljer att arbeta. Därefter de två steg som har egna avsnitt: <strong><a href="#steg2">steg 2</a></strong>, kravdokumentet (PRD) och ibland en SPEC.md, och <strong><a href="#steg4">steg 4</a></strong>, versionshantering i Cursor och Git och leverans till GitHub. Steg 1, 3 och 5 förklaras i korten i kedjan. Längst ner finns <a href="#sammanfattning">en sammanfattning</a> av hur den här sidan själv blev till. Klicka på en ruta nedan.</p>
 
     <div class="detail show" style="margin-top:1.3rem;">
       <img src="Bilder/Claude_kompassens_tre_faser_260802.jpg" alt="Claude-kompassen som ett lagrat diagram: Fas 0 (PRD, ibland SPEC.md) i kärnan, med Fas 1 (levande styrfiler), Fas 2 (val av yta) och Fas 3 (Cursor, Git, GitHub Pages) som lager utåt, och 'Claude-kompassen' märkt som kompassnålen överst">
-      <div class="cap">Hela kompassen i ett diagram, tillagt 2/8 2026 — samma fyra lager som sektionerna nedan.</div>
+      <div class="cap">Kompassen i ett diagram från 2 augusti 2026. Bilden visar den tidigare indelningen i faser: Fas 0 är i dag steg 2, Fas 3 är steg 4, och Fas 1 och 2 är förutsättningarna.</div>
     </div>
   </section>
 
@@ -223,30 +225,34 @@
     <div class="detail" id="chain-detail"></div>
   </section>
 
-  <section id="fas0">
-    <span class="tag pre">Fas 0</span>
-    <h2><a class="anchor-heading" href="#fas0" title="Länk till detta avsnitt">PRD (och ibland SPEC.md) — innan man ens skriver CLAUDE.md</a></h2>
-    <div class="cards" id="prd-cards"></div>
-    <div class="detail" id="prd-detail"></div>
-  </section>
-
-  <section id="fas1">
-    <span class="tag">Fas 1</span>
-    <h2><a class="anchor-heading" href="#fas1" title="Länk till detta avsnitt">Filerna som styr samarbetet — innan man börjar</a></h2>
+  <section id="styrfiler">
+    <span id="fas1"></span>
+    <span class="tag">Förutsättning</span>
+    <h2><a class="anchor-heading" href="#styrfiler" title="Länk till detta avsnitt">Filerna som styr samarbetet — innan man börjar</a></h2>
     <div class="cards" id="steer-cards"></div>
     <div class="detail" id="steer-detail"></div>
   </section>
 
-  <section id="fas2">
-    <span class="tag">Fas 2</span>
-    <h2><a class="anchor-heading" href="#fas2" title="Länk till detta avsnitt">Ytor (surfaces) — var man väljer att jobba</a></h2>
+  <section id="ytor">
+    <span id="fas2"></span>
+    <span class="tag">Förutsättning</span>
+    <h2><a class="anchor-heading" href="#ytor" title="Länk till detta avsnitt">Ytor (surfaces) — var man väljer att jobba</a></h2>
     <div class="cards" id="surface-cards"></div>
     <div class="detail" id="surface-detail"></div>
   </section>
 
-  <section id="fas3">
-    <span class="tag step">Fas 3</span>
-    <h2><a class="anchor-heading" href="#fas3" title="Länk till detta avsnitt">Cursor och Git (3a) → GitHub (3b)</a></h2>
+  <section id="steg2">
+    <span id="fas0"></span>
+    <span class="tag pre">Steg 2</span>
+    <h2><a class="anchor-heading" href="#steg2" title="Länk till detta avsnitt">PRD (och ibland SPEC.md) — innan koden skrivs</a></h2>
+    <div class="cards" id="prd-cards"></div>
+    <div class="detail" id="prd-detail"></div>
+  </section>
+
+  <section id="steg4">
+    <span id="fas3"></span>
+    <span class="tag step">Steg 4</span>
+    <h2><a class="anchor-heading" href="#steg4" title="Länk till detta avsnitt">Cursor och Git (4a) → GitHub (4b)</a></h2>
     <div class="pipeline" id="pipeline-cards"></div>
     <div class="detail" id="pipeline-detail"></div>
   </section>
@@ -282,9 +288,9 @@
     </div>
 
     <div class="detail show" style="margin-top:1rem;">
-      <p><strong>Varför Fas 0 finns, i bildform:</strong> tre steg tog mig från att koda på ren känsla till att alltid ta fram ett kravdokument (PRD) tillsammans med Claude — ibland även en teknisk specifikation.</p>
+      <p><strong>Varför steg 2 finns, i bildform:</strong> tre steg tog mig från att koda på ren känsla till att alltid ta fram ett kravdokument (PRD) tillsammans med Claude — ibland även en teknisk specifikation.</p>
       <img src="Bilder/Claude_kompassens_fas0_260802.jpg" alt="Tre steg: 1) Fråga hellre en gång för mycket, 2) Riktigt samtal innan kod, 3) Formell PRD (Fas 0) plus ibland SPEC">
-      <div class="cap">Från <a href="https://www.linkedin.com/pulse/min-samvaro-med-claude-kent-lundgren-gdjee/" target="_blank" rel="noopener">Min "samvaro" med Claude</a> (LinkedIn, 2/8 2026).</div>
+      <div class="cap">Från <a href="https://www.linkedin.com/pulse/min-samvaro-med-claude-kent-lundgren-gdjee/" target="_blank" rel="noopener">Min "samvaro" med Claude</a> (LinkedIn, 2/8 2026). ”Fas 0” i bilden är i dag steg 2.</div>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
 
 </main>
 
-<footer>Kent Lundgren · Version 1.2 · 2026-12-21</footer>
+<footer>Kent Lundgren · Version 2.1 · 2026-12-21</footer>
 
 <div class="modal-overlay" id="sources-modal" onclick="if(event.target===this) this.classList.remove('show')">
   <div class="modal">
@@ -370,7 +376,7 @@
    utan annotation ändras inte retroaktivt.
    Här skedde en uppdatering 15 september 2026: fyra källor tillagda
    (Lundgren 2026l, Next.js 2026, Vercel 2026a–b) för Vercel-tilläggen
-   i Fas 1, Fas 2 och Fas 3b.
+   under Styrfiler, Ytor och steg 4b.
 --------------------------------------------------------------- */
 const sourcesData = [
   { ref: 'agents.md (2026)', title: 'AGENTS.md — open format for guiding coding agents.', type: '[Webbsida]', pub: '', url: 'https://agents.md/', urlLabel: 'agents.md' },
@@ -380,7 +386,7 @@ const sourcesData = [
   /* Här skedde en uppdatering 25 november 2026: två källor om var skills läses, och Skills-sidan. */
   { ref: 'Anthropic (2026c)', title: 'Desktop application – Claude Code Docs.', type: '[Webbsida]', pub: 'Anthropic, hämtad 25/11 2026', url: 'https://code.claude.com/docs/en/desktop', urlLabel: 'code.claude.com/docs/en/desktop', annotation: 'Att Code-fliken i skrivbordsappen kör lokala sessioner med åtkomst till filerna och molnsessioner som läser kontots skills.' },
   { ref: 'Anthropic (2026d)', title: 'Extend Claude with skills – Claude Code Docs.', type: '[Webbsida]', pub: 'Anthropic, hämtad 25/11 2026', url: 'https://code.claude.com/docs/en/skills', urlLabel: 'code.claude.com/docs/en/skills', annotation: 'Var skills ligger, att Cowork och molnsessioner bara läser kontots skills och att synkningen från kontot går åt ett håll.' },
-  { ref: 'Delimarsky, D. (2025)', title: 'Spec-driven development with AI: Get started with a new open source toolkit.', type: '[Blogginlägg]', pub: 'GitHub Blog, 2/9 2025', url: 'https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/', urlLabel: 'github.blog/ai-and-ml/generative-ai', annotation: 'Officiell GitHub-annonsering av verktyget Spec-Kit och arbetsflödet Specify → Plan → Tasks → Implement — en av källorna bakom SPEC.md-kortet i Fas 0.' },
+  { ref: 'Delimarsky, D. (2025)', title: 'Spec-driven development with AI: Get started with a new open source toolkit.', type: '[Blogginlägg]', pub: 'GitHub Blog, 2/9 2025', url: 'https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/', urlLabel: 'github.blog/ai-and-ml/generative-ai', annotation: 'Officiell GitHub-annonsering av verktyget Spec-Kit och arbetsflödet Specify → Plan → Tasks → Implement — en av källorna bakom SPEC.md-kortet i steg 2.' },
   { ref: 'Gao, Y. m.fl. (2023)', title: 'Retrieval-Augmented Generation for Large Language Models: A Survey.', type: '[Forskningsöversikt]', pub: 'arXiv:2312.10997', url: 'https://arxiv.org/abs/2312.10997', urlLabel: 'arxiv.org/abs/2312.10997', annotation: 'Delar RAG i Naive, Advanced och Modular RAG — den vetenskapliga grunden för min egen Classic/Advanced-indelning.' },
   { ref: 'Kiro (2026)', title: 'Specs.', type: '[Produktdokumentation]', pub: 'Kiro Docs, Amazon Web Services, uppdaterad 22/7 2026', url: 'https://kiro.dev/docs/specs/', urlLabel: 'kiro.dev/docs/specs', annotation: 'AWS produktdokumentation som visar ett alternativt spec-mönster — tre separata filer i stället för en enda SPEC.md.' },
   { ref: 'Lewis, P. m.fl. (2020)', title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.', type: '[Konferenspapper]', pub: 'NeurIPS 2020', url: 'https://arxiv.org/abs/2005.11401', urlLabel: 'arxiv.org/abs/2005.11401', annotation: 'Originalpappret som myntade termen RAG — historisk startpunkt för hela tekniken.' },
@@ -393,15 +399,16 @@ const sourcesData = [
   { ref: 'Lundgren, K. (2026f)', title: 'Vilken är din Claude favorit.', type: '[LinkedIn-artikel]', pub: 'LinkedIn, 30/7 2026', url: 'https://www.linkedin.com/pulse/vilken-%C3%A4r-din-claude-favorit-kent-lundgren-atqye/', urlLabel: 'linkedin.com/pulse/vilken-är-din-claude-favorit' },
   { ref: 'Lundgren, K. (2026g)', title: 'PRD först – sedan CLAUDE.md.', type: '[Blogginlägg]', pub: 'klel.wordpress.com, 31/7 2026', url: 'https://klel.wordpress.com/2026/07/31/prd-forst-sedan-claude-md/', urlLabel: 'klel.wordpress.com/2026/07/31' },
   { ref: 'Lundgren, K. (2026h)', title: 'Vet du ens var vi är?', type: '[Blogginlägg]', pub: 'klel.wordpress.com, 31/7 2026', url: 'https://klel.wordpress.com/2026/07/31/vet-du-ens-var-vi-ar/', urlLabel: 'klel.wordpress.com/2026/07/31' },
-  { ref: 'Lundgren, K. (2026i)', title: 'Sluta gissa – ragga i stället.', type: '[Blogginlägg]', pub: 'klel.wordpress.com, 1/8 2026', url: 'https://klel.wordpress.com/2026/08/01/sluta-gissa-ragga-i-stallet/', urlLabel: 'klel.wordpress.com/2026/08/01', annotation: 'Blogginlägget bakom RAG-kortet i Fas 1 — hela resonemanget om Classic/Advanced RAG, Frans G. Bengtsson-exemplet och spridnings-episoden.' },
-  { ref: 'Lundgren, K. (2026j)', title: 'Behöver jag en spec.md?', type: '[Blogginlägg]', pub: 'klel.wordpress.com, 2/8 2026', url: 'https://klel.wordpress.com/2026/08/02/behover-jag-en-spec-md/', urlLabel: 'klel.wordpress.com/2026/08/02', annotation: 'Blogginlägget bakom SPEC.md-kortet i Fas 0 — hela resonemanget om PRD_spec.md, det negativa exemplet och multiagent-idén jag valde bort.' },
-  { ref: 'Lundgren, K. (2026k)', title: 'Min "samvaro" med Claude.', type: '[LinkedIn-artikel]', pub: 'LinkedIn, 2/8 2026', url: 'https://www.linkedin.com/pulse/min-samvaro-med-claude-kent-lundgren-gdjee/', urlLabel: 'linkedin.com/pulse/min-samvaro-med-claude', annotation: 'Min egen tre-stegs-resa mot bättre samspel med AI — fråga alltid, samtal innan kodning, formell PRD — samma resonemang som ligger bakom SPEC.md-kortet i Fas 0.' },
+  { ref: 'Lundgren, K. (2026i)', title: 'Sluta gissa – ragga i stället.', type: '[Blogginlägg]', pub: 'klel.wordpress.com, 1/8 2026', url: 'https://klel.wordpress.com/2026/08/01/sluta-gissa-ragga-i-stallet/', urlLabel: 'klel.wordpress.com/2026/08/01', annotation: 'Blogginlägget bakom RAG-kortet under Styrfiler — hela resonemanget om Classic/Advanced RAG, Frans G. Bengtsson-exemplet och spridnings-episoden.' },
+  { ref: 'Lundgren, K. (2026j)', title: 'Behöver jag en spec.md?', type: '[Blogginlägg]', pub: 'klel.wordpress.com, 2/8 2026', url: 'https://klel.wordpress.com/2026/08/02/behover-jag-en-spec-md/', urlLabel: 'klel.wordpress.com/2026/08/02', annotation: 'Blogginlägget bakom SPEC.md-kortet i steg 2 — hela resonemanget om PRD_spec.md, det negativa exemplet och multiagent-idén jag valde bort.' },
+  { ref: 'Lundgren, K. (2026k)', title: 'Min "samvaro" med Claude.', type: '[LinkedIn-artikel]', pub: 'LinkedIn, 2/8 2026', url: 'https://www.linkedin.com/pulse/min-samvaro-med-claude-kent-lundgren-gdjee/', urlLabel: 'linkedin.com/pulse/min-samvaro-med-claude', annotation: 'Min egen tre-stegs-resa mot bättre samspel med AI — fråga alltid, samtal innan kodning, formell PRD — samma resonemang som ligger bakom SPEC.md-kortet i steg 2.' },
   { ref: 'Lundgren, K. (2026l)', title: 'Vercel-teknik-ver2.md.', type: '[Teknikbeskrivning]', pub: 'GitHub, september 2026, hämtad 15/9 2026', url: 'https://github.com/kentlundgren/Vindkraft/blob/main/vindkraftskalkyl_Vercel_ver2/Vercel-teknik-ver2.md', urlLabel: 'https://github.com/kentlundgren/Vindkraft/blob/main/vindkraftskalkyl_Vercel_ver2/Vercel-teknik-ver2.md', annotation: 'Min egen redogörelse för första Vercel-kalkylen: HTML + två Functions, preset Other.' },
   { ref: 'Lundgren, K. (2026m)', title: 'Skills – hur de skapas, var de bor och hur de läses.', type: '[Webbsida]', pub: 'GitHub Pages, version 1.2, 25/11 2026', url: 'https://kentlundgren.github.io/AI-teknik/Skills/', urlLabel: 'https://kentlundgren.github.io/AI-teknik/Skills/', annotation: 'Min lärosida om skills: var de bor (Del A) och varför samma förmåga kan behöva finnas på olika ställen (Del D).' },
   { ref: 'Next.js (2026)', title: 'llms.txt.', type: '[Webbsida]', pub: 'Next.js Docs, hämtad 15/9 2026', url: 'https://nextjs.org/docs/llms.txt', urlLabel: 'https://nextjs.org/docs/llms.txt', annotation: 'Versionsstämplad agentindex för Next.js-dokumentationen, App Router — karta till levande docs, inte en tutorial.' },
   { ref: 'Osmani, A. (2026)', title: 'How to write a good spec for AI agents.', type: '[Blogginlägg]', pub: 'addyosmani.com, 13/1 2026', url: 'https://addyosmani.com/blog/good-spec/', urlLabel: 'addyosmani.com/blog/good-spec', annotation: 'Den mest direkt relevanta källan — namnger uttryckligen SPEC.md som en beständig fil mellan AI-sessioner.' },
-  { ref: 'Pocock, M. (2026a)', title: 'grilling.', type: '[Skill]', pub: 'GitHub, mattpocock/skills, hämtad 21/12 2026', url: 'https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md', urlLabel: 'github.com/mattpocock/skills – grilling', annotation: 'Frågemetoden som min skill grilla-mig bygger på, första steget i kedjan.' },
-  { ref: 'Pocock, M. (2026b)', title: 'improve-codebase-architecture.', type: '[Skill]', pub: 'GitHub, mattpocock/skills, hämtad 21/12 2026', url: 'https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md', urlLabel: 'github.com/mattpocock/skills – improve-codebase-architecture', annotation: 'Sista steget i kedjan: letar efter grunda moduler i befintlig kod och föreslår hur de kan göras djupare.' },
+  { ref: 'Pocock, M. (2026a)', title: 'codebase-design.', type: '[Skill]', pub: 'GitHub, mattpocock/skills, hämtad 21/12 2026', url: 'https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md', urlLabel: 'github.com/mattpocock/skills – codebase-design', annotation: 'Begreppen och principerna för djupa moduler som min skill djupa-moduler-prd bygger på.' },
+  { ref: 'Pocock, M. (2026b)', title: 'grilling.', type: '[Skill]', pub: 'GitHub, mattpocock/skills, hämtad 21/12 2026', url: 'https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md', urlLabel: 'github.com/mattpocock/skills – grilling', annotation: 'Frågemetoden som min skill grilla-mig bygger på, första steget i kedjan.' },
+  { ref: 'Pocock, M. (2026c)', title: 'improve-codebase-architecture.', type: '[Skill]', pub: 'GitHub, mattpocock/skills, hämtad 21/12 2026', url: 'https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md', urlLabel: 'github.com/mattpocock/skills – improve-codebase-architecture', annotation: 'Sista steget i kedjan: letar efter grunda moduler i befintlig kod och föreslår hur de kan göras djupare.' },
   { ref: 'Vercel (2026a)', title: 'Documentation.', type: '[Webbsida]', pub: 'Vercel, hämtad 15/9 2026', url: 'https://vercel.com/docs', urlLabel: 'https://vercel.com/docs', annotation: 'Officiell docs-ingång för plattformen. Inte startsidan vercel.com.' },
   { ref: 'Vercel (2026b)', title: 'Vercel Functions.', type: '[Webbsida]', pub: 'Vercel, hämtad 15/9 2026', url: 'https://vercel.com/docs/functions', urlLabel: 'https://vercel.com/docs/functions', annotation: 'Servernivån GitHub Pages saknar: kod som körs på begäran utan att nycklar ligger i klienten.' },
   { ref: '', title: 'Repot för det här projektet, med hela historiken bakom den här sidan.', type: '', pub: '', url: 'https://github.com/kentlundgren/AI-teknik/tree/main/AI_modeller/Claude/olika_Claude_modeller', urlLabel: 'github.com/kentlundgren/AI-teknik' }
@@ -423,7 +430,7 @@ renderSources();
 const prdData = [
   {
     id:'prd', name:'PRD', sub:'Kravdokument, inte styrfil',
-    intro:`Product Requirements Document — svarar på en annan fråga än CLAUDE.md. Som jag skrev i <a href="https://klel.wordpress.com/2026/07/31/prd-forst-sedan-claude-md/" target="_blank" rel="noopener">PRD först – sedan CLAUDE.md</a>: "CLAUDE.md är utmärkt på att tala om <em>hur</em> något ska byggas... Men den svarar inte på den mer grundläggande frågan: <em>Vad</em> är det egentligen vi ska bygga – och varför?" En PRD tvingar fram klarhet kring vilket problem som löses, målgrupp, måste-ha-funktioner, kan-vänta-funktioner och vad som uttryckligen exkluderas. Till skillnad från CLAUDE.md/AGENTS.md/SKILL.md — som är ständigt aktiva styrfiler (se <a href="#fas1">Fas 1</a>) — är PRD:n tidsbegränsad och funktionsspecifik: skriven för en enskild leverans, och sedan fryst innan kodningen börjar.`,
+    intro:`Product Requirements Document — svarar på en annan fråga än CLAUDE.md. Som jag skrev i <a href="https://klel.wordpress.com/2026/07/31/prd-forst-sedan-claude-md/" target="_blank" rel="noopener">PRD först – sedan CLAUDE.md</a>: "CLAUDE.md är utmärkt på att tala om <em>hur</em> något ska byggas... Men den svarar inte på den mer grundläggande frågan: <em>Vad</em> är det egentligen vi ska bygga – och varför?" En PRD tvingar fram klarhet kring vilket problem som löses, målgrupp, måste-ha-funktioner, kan-vänta-funktioner och vad som uttryckligen exkluderas. Till skillnad från CLAUDE.md/AGENTS.md/SKILL.md — som är ständigt aktiva styrfiler (se <a href="#styrfiler">Styrfiler</a>) — är PRD:n tidsbegränsad och funktionsspecifik: skriven för en enskild leverans, och sedan fryst innan kodningen börjar.`,
     steps:[
       'Låt Claude grilla mig: frågor i omgångar med föreslagna svar',
       'Skriv PRD:n, med krav på djupa moduler',
@@ -431,7 +438,7 @@ const prdData = [
       'Uppdatera eller skapa CLAUDE.md med tekniska guardrails för denna leverans',
       'Börja kodningen'
     ],
-    fact:`<strong>Ett andra, skarpt exempel, samma dag:</strong> när den här Fas 0-sektionen redan fanns användes processen på ett ämne som direkt påverkar den här sidan: mappkontroll — hur Claude säkerställer att den arbetar i rätt mapp, rätt repo, rätt nivå. PRD:n växte från ett enda exempel till tre separata insikter under frågor-steget, innan den frystes. Läs dokumentet: <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AI_modeller/Claude/olika_Claude_modeller/PRD/PRD_mappkontroll.md" target="_blank" rel="noopener">PRD_mappkontroll.md →</a>, eller hela historien: <a href="https://klel.wordpress.com/2026/07/31/vet-du-ens-var-vi-ar/" target="_blank" rel="noopener">Vet du ens var vi är?</a> (klel.wordpress.com, 31/7 2026).`,
+    fact:`<strong>Ett andra, skarpt exempel, samma dag:</strong> när det här PRD-avsnittet redan fanns användes processen på ett ämne som direkt påverkar den här sidan: mappkontroll — hur Claude säkerställer att den arbetar i rätt mapp, rätt repo, rätt nivå. PRD:n växte från ett enda exempel till tre separata insikter under frågor-steget, innan den frystes. Läs dokumentet: <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AI_modeller/Claude/olika_Claude_modeller/PRD/PRD_mappkontroll.md" target="_blank" rel="noopener">PRD_mappkontroll.md →</a>, eller hela historien: <a href="https://klel.wordpress.com/2026/07/31/vet-du-ens-var-vi-ar/" target="_blank" rel="noopener">Vet du ens var vi är?</a> (klel.wordpress.com, 31/7 2026).`,
     note:`Källa: <a href="https://klel.wordpress.com/2026/07/31/prd-forst-sedan-claude-md/" target="_blank" rel="noopener">PRD först – sedan CLAUDE.md</a> (klel.wordpress.com, 31/7 2026). Mallen jag själv följer: <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AI_modeller/Claude/olika_Claude_modeller/PRD/PRD_generell.md" target="_blank" rel="noopener">PRD_generell.md →</a> (hur en PRD struktureras, avsnitt för avsnitt). Verkligt exempel: <a href="https://github.com/kentlundgren/Ovrigt/blob/main/Fritid/ol_Tyskland/PRD_slap.md" target="_blank" rel="noopener">PRD_slap.md →</a> (från ett annat projekt).`
   },
   {
@@ -444,7 +451,7 @@ const prdData = [
       'Uppdatera eller skapa CLAUDE.md med tekniska guardrails',
       'Börja kodningen'
     ],
-    fact:`<strong>Ett negativt exempel, på det här kortet självt:</strong> behövde just den här leveransen — att lägga till ett kort i Fas 0 — ett eget SPEC.md innan den kodades? Nej. Det är textarbete i en redan etablerad kortmall, inget som kräver exakta gränsfall eller tekniska begränsningar. Hela resonemanget, inklusive en idé jag valde bort (spec-filer uppdelade per specialiserad AI-agentroll — design, research, språk, kritiker), finns i <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AI_modeller/Claude/olika_Claude_modeller/PRD/PRD_spec.md" target="_blank" rel="noopener">PRD_spec.md →</a>.`,
+    fact:`<strong>Ett negativt exempel, på det här kortet självt:</strong> behövde just den här leveransen — att lägga till ett kort i PRD-avsnittet — ett eget SPEC.md innan den kodades? Nej. Det är textarbete i en redan etablerad kortmall, inget som kräver exakta gränsfall eller tekniska begränsningar. Hela resonemanget, inklusive en idé jag valde bort (spec-filer uppdelade per specialiserad AI-agentroll — design, research, språk, kritiker), finns i <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AI_modeller/Claude/olika_Claude_modeller/PRD/PRD_spec.md" target="_blank" rel="noopener">PRD_spec.md →</a>.`,
     note:`Källa: <a href="https://klel.wordpress.com/2026/08/02/behover-jag-en-spec-md/" target="_blank" rel="noopener">Behöver jag en spec.md?</a> (klel.wordpress.com, 2/8 2026). Se <a href="#kallor">Källor</a> för Delimarsky (2025), Kiro (2026), Liu (2025) och Osmani (2026) — de fyra källorna resonemanget bygger på.`
   }
 ];
@@ -475,27 +482,27 @@ const chainData = [
   {
     id:'grilla', name:'1. Grilla', sub:'Frågor tills besluten är tagna', tone:'step-in',
     text:`Claude frågar ut mig i omgångar och ger ett föreslaget svar till varje fråga. Fakta tar Claude reda på själv, besluten är mina. Inget byggs förrän jag har bekräftat dem.`,
-    note:`Skillen <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/grilla-mig/SKILL.md" target="_blank" rel="noopener">grilla-mig</a> bygger på Matt Pococks grilling (<a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md" target="_blank" rel="noopener">Pocock, 2026a</a>).`
+    note:`Skillen <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/grilla-mig/SKILL.md" target="_blank" rel="noopener">grilla-mig</a> bygger på Matt Pococks grilling (<a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md" target="_blank" rel="noopener">Pocock, 2026b</a>).`
   },
   {
     id:'prdsteg', name:'2. PRD', sub:'Med krav på djupa moduler', tone:'step-work',
     text:`Besluten skrivs in i en PRD. Redan där kräver jag djupa moduler: mycket blir gjort bakom ett litet gränssnitt, och det är genom gränssnittet koden testas.`,
-    note:`Skillen <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/djupa-moduler-prd/SKILL.md" target="_blank" rel="noopener">djupa-moduler-prd</a>. Mer om själva dokumentet i <a href="#fas0">Fas 0</a>.`
+    note:`Skillen <a href="https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/djupa-moduler-prd/SKILL.md" target="_blank" rel="noopener">djupa-moduler-prd</a> hämtar begreppen från Pococks codebase-design (<a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md" target="_blank" rel="noopener">Pocock, 2026a</a>). Mer om själva dokumentet under <a href="#steg2">steg 2</a> längre ned.`
   },
   {
     id:'kod', name:'3. Kod', sub:'Utifrån PRD:n', tone:'step-work',
     text:`Claude bygger det som står i PRD:n, med <code>CLAUDE.md</code> som regler för hur.`,
-    note:`Styrfilerna beskrivs i <a href="#fas1">Fas 1</a>.`
+    note:`Styrfilerna beskrivs under <a href="#styrfiler">Styrfiler</a>.`
   },
   {
     id:'leverans', name:'4. Cursor och GitHub', sub:'Granska, committa, publicera', tone:'step-out',
     text:`Jag granskar ändringarna i Cursor, committar och pushar själv till Git och GitHub. Där blir filerna levande sidor.`,
-    note:`Hela steget beskrivs i <a href="#fas3">Fas 3</a>.`
+    note:`Hela steget beskrivs under <a href="#steg4">steg 4</a> längre ned.`
   },
   {
     id:'arkitektur', name:'5. Arkitektur', sub:'Vid behov, på befintlig kod', tone:'step-opt',
     text:`Pococks improve-codebase-architecture letar efter moduler vars gränssnitt är nästan lika krångligt som innehållet, och föreslår hur de kan göras djupare. Det här steget har jag inte prövat än.`,
-    note:`Källa: <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md" target="_blank" rel="noopener">Pocock, 2026b</a>.`
+    note:`Källa: <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md" target="_blank" rel="noopener">Pocock, 2026c</a>.`
   }
 ];
 
@@ -563,7 +570,7 @@ description: Projektspecifika konventioner för att vidareutveckla just
 ---
 
 ## Struktur i index.html
-- Fyra sektioner, i ordning: Fas 1, Fas 2, Fas 3 (3a/3b), Sammanfattning.
+- Ordning: Kedjan, Styrfiler, Ytor, Steg 2, Steg 4 (4a/4b), Sammanfattning.
   Denna ordning är medvetet vald av Kent — ändra den inte utan att fråga.
 - Skärmdumparna refereras med sina exakta filnamn (t.ex. "Clalude..." —
   en äkta stavning i originalfilnamnet, rätta den inte).`,
@@ -628,7 +635,7 @@ miljöer.`,
     fact:`<strong>Classic RAG kontra Advanced RAG:</strong> Classic är en rak kedja (fråga → embedding → sökning → topp-träffar → svar), bra för enkla frågor. Advanced lägger till hybrid-sökning, reranking och källkritik, för komplexa eller faktakänsliga frågor — samma tvådelning <a href="https://arxiv.org/abs/2312.10997" target="_blank" rel="noopener">Gao et al. (2023)</a> beskriver i sin RAG-översikt, fast med en tredje nivå (Modular) jag inte använder här. Jag har byggt ett konkret exempel som visar båda sida vid sida: en biografisida om författaren Frans G. Bengtsson, med en öppen <em>Retrieval Summary</em> som redovisar vilken teknik som användes och varför — se <a href="https://kentlundgren.github.io/AI-teknik/RAG/Frans-G-Bengtsson/" target="_blank" rel="noopener">live-sidan</a> och hela <a href="https://klel.wordpress.com/2026/08/01/sluta-gissa-ragga-i-stallet/" target="_blank" rel="noopener">resonemanget i bloggen</a>.<br><br>
 <strong>Testa det själv, med en prompt:</strong> "Använd Advanced RAG enligt <a href="https://github.com/kentlundgren/AI-teknik/blob/main/RAG/agents.md" target="_blank" rel="noopener">agents.md</a> och <a href="https://github.com/kentlundgren/AI-teknik/blob/main/RAG/skills.md" target="_blank" rel="noopener">skills.md</a> på det här: verifiera varje sakpåstående mot minst två oberoende källor, rangordna källorna efter tillförlitlighet, och avsluta med en Retrieval Summary (teknik, källor, reranking, varför)."<br><br>
 Har du redan min globala skill <code>kent-advanced-rag</code> laddad (se <a href="https://github.com/kentlundgren/AI-teknik/blob/main/AI_modeller/Claude/olika_Claude_modeller/.claude/skills/kent-advanced-rag/SKILL.md" target="_blank" rel="noopener">kopian i det här repot</a>) räcker en kortare påminnelse: "Kör det här i Advanced RAG-läge." Men en ärlig brasklapp: det här är <em>inte</em> riktig teknisk RAG — ingen vektordatabas, inga embeddings. Samma krav och samma ärlighet, tillämpade manuellt av en AI-agent med vanliga sökverktyg.`,
-    note:'Jag testade den här policyn på arbetet med det här kortet självt — bad Claude verifiera sina källor mot minst två oberoende ställen innan något skrevs, precis som jag kräver i Frans G. Bengtsson-exemplet. Det kändes som ett naturligt sätt att avsluta Fas 1 på: inte bara beskriva RAG, utan faktiskt använda det.'
+    note:'Jag testade den här policyn på arbetet med det här kortet självt — bad Claude verifiera sina källor mot minst två oberoende ställen innan något skrevs, precis som jag kräver i Frans G. Bengtsson-exemplet. Det kändes som ett naturligt sätt att avsluta avsnittet om styrfiler på: inte bara beskriva RAG, utan faktiskt använda det.'
   }
 ];
 
@@ -671,7 +678,7 @@ const surfaces = [
 const afterClaude = [
   {
     id:'cursor2', name:'Cursor', sub:'Redigering, diff, commit',
-    note:'Här väljer jag aktivt Cursor, inte Claude Code. Jag ser filerna i projektet, har kontroll på versionshanteringen, kan granska allt i en webbläsare, och för över filer och program till Git och GitHub på ett sätt jag litar på. Claude Code känns i den här fasen helt värdelöst för mig — att hantera filer, versionshantering och överföring till webben. Det kan bero på att jag jobbat länge med Cursor och är van vid plattformen, inte på att Claude Code faktiskt saknar förmågan. Men det är så jag upplever det, och det är den upplevelsen som styr mitt val.'
+    note:'Här väljer jag aktivt Cursor, inte Claude Code. Jag ser filerna i projektet, har kontroll på versionshanteringen, kan granska allt i en webbläsare, och för över filer och program till Git och GitHub på ett sätt jag litar på. Claude Code känns i det här steget helt värdelöst för mig — att hantera filer, versionshantering och överföring till webben. Det kan bero på att jag jobbat länge med Cursor och är van vid plattformen, inte på att Claude Code faktiskt saknar förmågan. Men det är så jag upplever det, och det är den upplevelsen som styr mitt val.'
   },
   {
     id:'git', name:'Git (lokalt)', sub:'Historik på din disk',
@@ -684,7 +691,7 @@ const afterClaude = [
   },
   {
     id:'cursor3', name:'Cursor', sub:'Väljer vad som förs över',
-    note:'Precis som i 3a är det Cursor som gör jobbet — men här väljer jag dessutom <em>vad</em> som förs över: hela mappen, eller bara en delmängd av filerna jag jobbar med lokalt. Jag har själv beskrivit hur man gör det senare, med en orphan-gren och en pre-push-hook, i <a href="https://klel.wordpress.com/2026/07/28/namnet-main-betyder-inte-alltid-main/" target="_blank" rel="noopener">Namnet \'main\' betyder inte alltid main</a>.'
+    note:'Precis som i 4a är det Cursor som gör jobbet — men här väljer jag dessutom <em>vad</em> som förs över: hela mappen, eller bara en delmängd av filerna jag jobbar med lokalt. Jag har själv beskrivit hur man gör det senare, med en orphan-gren och en pre-push-hook, i <a href="https://klel.wordpress.com/2026/07/28/namnet-main-betyder-inte-alltid-main/" target="_blank" rel="noopener">Namnet \'main\' betyder inte alltid main</a>.'
   },
   {
     id:'gh', name:'GitHub', sub:'Överföring till webben',
@@ -755,9 +762,9 @@ function showSteer(id, opts){
   d.classList.add('show');
   if(s.subLevels) showSkillSub(s.subLevels, s.subLevels[0].id);
   /* Direktlänk: URL#claude, URL#agents, URL#skill, URL#rag, URL#minne — uppdaterar hash utan att lägga till ett nytt historikläge.
-     Vid sidladdning skrivs hashen inte om, så att avsnittslänkar som #kedjan och #fas3 står kvar. */
+     Vid sidladdning skrivs hashen inte om, så att avsnittslänkar som #kedjan och #steg4 står kvar. */
   if(!(opts && opts.keepHash) && history.replaceState) history.replaceState(null, '', '#'+id);
-  if(opts && opts.scroll) document.getElementById('fas1').scrollIntoView({behavior:'smooth', block:'start'});
+  if(opts && opts.scroll) document.getElementById('styrfiler').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 /* Direktlänk vid sidladdning: URL#minne öppnar Minne-kortet direkt i stället för standardkortet CLAUDE.md */
@@ -815,7 +822,7 @@ function showSurface(id){
   d.classList.add('show');
 }
 
-const subPhase = {cursor2:'3a', git:'3a', cursor3:'3b', gh:'3b'};
+const subPhase = {cursor2:'4a', git:'4a', cursor3:'4b', gh:'4b'};
 
 function renderPipeline(){
   const wrap = document.getElementById('pipeline-cards');
@@ -824,7 +831,7 @@ function renderPipeline(){
     if(isFirstOfPhase){
       const t = document.createElement('span');
       t.className='tag'; t.style.flexBasis='100%';
-      t.textContent = 'Fas ' + subPhase[s.id];
+      t.textContent = 'Steg ' + subPhase[s.id];
       wrap.appendChild(t);
     }
     const b = document.createElement('button');
