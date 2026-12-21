@@ -20,7 +20,7 @@ Om du är en AI-modell (t.ex. en ny Claude-session utan tidigare kontext) som
 ska förstå Claude-kompassen snabbt och effektivt: **den här filen (README.md)
 är den avsedda startpunkten**, inte `index.html` och inte `PRD/`-mappen.
 
-- Läs README:n (den här filen) för en komplett sammanfattning av alla sex
+- Läs README:n (den här filen) för en komplett sammanfattning av alla sju
   sektioner — det räcker i de flesta fall.
 - Gå vidare till Live Page-länken ovan bara om du behöver den fulla,
   interaktiva detaljen. Kortens brödtext i `index.html` skrivs in i sidan via
@@ -31,8 +31,11 @@ ska förstå Claude-kompassen snabbt och effektivt: **den här filen (README.md)
 
 ## Vad sidan tar upp
 
-Verktyget är uppbyggt i **sex sektioner** (klickbara kort, med direktlänkar `#fas0`,
-`#fas1`, `#fas2`, `#fas3`, `#sammanfattning`, `#kallor`):
+Verktyget är uppbyggt i **sju sektioner** (klickbara kort, med direktlänkar `#kedjan`,
+`#fas0`, `#fas1`, `#fas2`, `#fas3`, `#sammanfattning`, `#kallor`):
+
+- **Kedjan — ordningen när jag kodar**: grilla, PRD med djupa moduler, kod,
+  Cursor och GitHub, och vid behov förbättrad arkitektur. Tillagd 21/12 2026.
 
 - **Fas 0 — kravdokumentet**: PRD (vad ska byggas, för vem, och vad som
   uttryckligen är bortvalt) och, ibland, ett eget SPEC.md för

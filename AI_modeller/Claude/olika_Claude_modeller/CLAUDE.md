@@ -67,8 +67,10 @@ publicerade. Filer och länkar:
   (29/7 2026, disposition "B" — speglar verktygets Fas-struktur).
 - `index.html` — Claude-kompassen, publicerad live via GitHub Pages på
   https://kentlundgren.github.io/AI-teknik/AI_modeller/Claude/olika_Claude_modeller/
-  Sex sektioner med ankarlänkar: `#fas0`, `#fas1`, `#fas2`, `#fas3`,
-  `#sammanfattning`, `#kallor`.
+  Sju sektioner med ankarlänkar: `#kedjan`, `#fas0`, `#fas1`, `#fas2`, `#fas3`,
+  `#sammanfattning`, `#kallor`. `#kedjan` (21/12 2026) visar ordningen när Kent
+  kodar: grilla, PRD med djupa moduler, kod, Cursor och GitHub, och vid behov
+  förbättrad arkitektur.
 - LinkedIn: [Vilken är din Claude favorit](https://www.linkedin.com/pulse/vilken-%C3%A4r-din-claude-favorit-kent-lundgren-atqye/)
   (30/7 2026, Kents egen slutredigering).
 - `README.md` (denna mapp), `../README.md` (Claude-mappen) och repots rot-`README.md`

@@ -18,7 +18,8 @@ konkret visa att alla tre nivåerna kan förekomma i samma projekt samtidigt.
 
 ## Struktur i index.html
 
-- Sex sektioner, i ordning: **Fas 0** (`id="fas0"`, PRD och SPEC.md —
+- Sju sektioner, i ordning: **Kedjan** (`id="kedjan"`, ordningen när Kent
+  kodar, fem kort i `chainData`, tillagd 21/12 2026), **Fas 0** (`id="fas0"`, PRD och SPEC.md —
   kravdokument och (ibland) agent-specifikation som föregår allt annat,
   PRD-kortet tillagt 31/7 2026, SPEC.md-kortet tillagt 2/8 2026, se
   `PRD/PRD_spec.md`), **Fas 1** (`id="fas1"`, styrfiler
