@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Delningsbilder för Claude-kompassen, tre förslag</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Iowan Old Style', serif; color: #1f1d1b; }
+  .bild { width: 1200px; height: 630px; background: #faf9f7; position: relative; overflow: hidden; display: none; }
+  .bild.visa { display: block; }
+  h1 { font-size: 76px; line-height: 1.1; }
+  p { font-size: 34px; color: #6b6560; line-height: 1.35; }
+  svg { display: block; font-family: Georgia, serif; }
+
+  /* A: kompassen */
+  #a .text { position: absolute; left: 70px; top: 190px; width: 500px; }
+  #a p { margin-top: 24px; }
+  #a svg { position: absolute; left: 570px; top: 15px; }
+
+  /* B: kedjan */
+  #b { padding: 80px 60px; }
+  #b .steg { display: flex; gap: 18px; margin-top: 75px; }
+  #b .kort { width: 201px; height: 230px; border-radius: 18px; border: 2px solid #e4ddd3; padding: 24px 16px; font-size: 32px; line-height: 1.2; }
+  #b .kort b { display: block; font-size: 66px; color: #b5502e; margin-bottom: 14px; }
+  #b p { margin-top: 14px; }
+
+  /* C: frågan */
+  #c { background: #3d5a4c; color: #fff; padding: 72px 80px; }
+  #c h1 { font-size: 82px; max-width: 760px; }
+  #c p { color: #e2ece6; margin-top: 30px; max-width: 700px; }
+  #c .namn { position: absolute; left: 80px; bottom: 44px; font-size: 30px; }
+  #c svg { position: absolute; right: 70px; top: 150px; }
+</style>
+</head>
+<body>
+
+<div class="bild" id="a">
+  <div class="text">
+    <h1>Claude-<br>kompassen</h1>
+    <p>Fem steg när jag kodar med AI, i Claude, Cursor och GitHub</p>
+  </div>
+  <svg width="600" height="600" viewBox="-300 -300 600 600">
+    <circle r="205" fill="none" stroke="#e4ddd3" stroke-width="3"/>
+    <circle r="140" fill="none" stroke="#e4ddd3" stroke-width="2" stroke-dasharray="6 8"/>
+    <path d="M0 -130 L28 0 L-28 0 Z" fill="#b5502e"/>
+    <path d="M0 130 L28 0 L-28 0 Z" fill="#c9c1b6"/>
+    <circle r="12" fill="#1f1d1b"/>
+    <g font-size="28" text-anchor="middle">
+      <g transform="translate(0 -205)"><circle r="68" fill="#fdf6d8" stroke="#e4ddd3"/><text y="10">1 Grilla</text></g>
+      <g transform="translate(195 -63)"><circle r="68" fill="#e6eef9" stroke="#e4ddd3"/><text y="10">2 PRD</text></g>
+      <g transform="translate(120 166)"><circle r="68" fill="#e6eef9" stroke="#e4ddd3"/><text y="10">3 Kod</text></g>
+      <g transform="translate(-120 166)"><circle r="68" fill="#e2ece6" stroke="#e4ddd3"/><text y="10">4 GitHub</text></g>
+      <g transform="translate(-195 -63)"><circle r="68" fill="#efedea" stroke="#c9c1b6" stroke-dasharray="6 6"/><text y="-6" font-size="28">5</text><text y="24" font-size="23">Arkitektur</text></g>
+    </g>
+  </svg>
+</div>
+
+<div class="bild" id="b">
+  <h1>Så går det till när jag kodar</h1>
+  <p>Claude-kompassen, av Kent Lundgren</p>
+  <div class="steg">
+    <div class="kort" style="background:#fdf6d8"><b>1</b>Grilla</div>
+    <div class="kort" style="background:#e6eef9"><b>2</b>PRD</div>
+    <div class="kort" style="background:#e6eef9"><b>3</b>Kod</div>
+    <div class="kort" style="background:#e2ece6"><b>4</b>Cursor och GitHub</div>
+    <div class="kort" style="background:#efedea;border-style:dashed"><b>5</b>Arki&shy;tektur</div>
+  </div>
+</div>
+
+<div class="bild" id="c">
+  <h1>Var börjar man när AI:n ska koda?</h1>
+  <p>Jag ritade upp mina fem steg, från första frågan till publicerad sida.</p>
+  <div class="namn">Claude-kompassen · Kent Lundgren</div>
+  <svg width="300" height="300" viewBox="-150 -150 300 300">
+    <circle r="140" fill="none" stroke="#e2ece6" stroke-width="5"/>
+    <path d="M0 -112 L30 0 L-30 0 Z" fill="#e0845f" transform="rotate(35)"/>
+    <path d="M0 112 L30 0 L-30 0 Z" fill="#e2ece6" transform="rotate(35)"/>
+    <circle r="12" fill="#3d5a4c" stroke="#fff" stroke-width="4"/>
+  </svg>
+</div>
+
+<script>
+  var val = location.hash.slice(1) || 'a';
+  document.getElementById(val).classList.add('visa');
+</script>
+</body>
+</html>

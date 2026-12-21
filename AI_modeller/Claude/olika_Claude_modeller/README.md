@@ -57,6 +57,7 @@ länkarna `#fas0`–`#fas3` fungerar fortfarande):
 | `index.html` | Claude-kompassen — hela verktyget i en självbärande fil |
 | `CLAUDE.md` | Projektkontext + arbetsregler för Claude Code i det här projektet |
 | `README.md` | Denna fil |
+| `og-bild.jpg` | Delningsbilden (1200 × 630 px) som visas när länken delas. Ritad från `Bilder/og_forslag/og-kalla.html`, förslag A |
 | `PRD/` | Kravdokument bakom projektets olika delar: mappkontroll, RAG, SPEC.md-processen och den generella PRD-processen |
 | `Bilder/` | Skärmdumpar och illustrationer som bloggtexterna och verktyget bygger på (flyttade hit från projektroten 2/8 2026) |
 | `Omdomen/` | Ett fristående begriplighetstest av sidan, gjort av en kontextlös Claude Code-session (1/8 2026) |
