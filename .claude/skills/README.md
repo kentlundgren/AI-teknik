@@ -26,6 +26,7 @@ Pedagogisk översikt om *vad* en skill är, *var* skills bor globalt kontra per 
 | Skill | Version | Kort om vad den gör | Egen README |
 | --- | --- | --- | --- |
 | [`ai-prompt-modes`](./ai-prompt-modes/) | v1.0 | Prompt-lägen och prefix (L99, OODA, /ghost m.fl.), proaktiva påminnelser och koppling till humanizer-ton | [ja](./ai-prompt-modes/README.md) |
+| [`djupa-moduler-prd`](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/djupa-moduler-prd/SKILL.md) | v1.0 | Kräver redan i PRD eller designunderlag djupa moduler med litet gränssnitt som går att testa | — |
 | [`humanizer-ton`](./humanizer-ton/) | v2 | Granskar och skriver om text till Kents röst; 26 AI-mönster och åtta steg utan att ändra fakta | [ja](./humanizer-ton/README.md) |
 | [`kent-agentiska-arbetsfloden`](./kent-agentiska-arbetsfloden/) | v7.3 | Metaskill / playbook: designa återkommande flöden med connectorer, riskklassning och tio faser | [ja](./kent-agentiska-arbetsfloden/README.md) |
 | [`langkatekesen-protokoll`](./langkatekesen-protokoll/) | v6 | Uppgiftsskill: protokollembryo vid kallelse och granskning före justering (referensexempel ovan) | [ja](./langkatekesen-protokoll/README.md) |
@@ -46,7 +47,7 @@ Skills som bara gäller **en del av repot** kan ligga närmare innehållet, till
 | Grupp | Skills |
 | --- | --- |
 | Agentiskt arbete | `kent-agentiska-arbetsfloden`, `langkatekesen-protokoll`, `kent-jobbsok-sortering` |
-| Arbetssätt och struktur | `kent-ai-arbetssatt`, `kent-projektstruktur`, `kent-paverka-ai-verktyg`, `kent-autohotkey` |
+| Arbetssätt och struktur | `kent-ai-arbetssatt`, `kent-projektstruktur`, `kent-paverka-ai-verktyg`, `kent-autohotkey`, `djupa-moduler-prd` |
 | Innehåll och webb | `kent-presentationer`, `kent-interaktiv-rangordning`, `humanizer-ton`, `ai-prompt-modes` |
 | Översikt och uppföljning | `kent-hitta-projekt`, `kent-manadsrapport` |
 
@@ -65,6 +66,7 @@ Master ligger här; på datorn finns tunna kopior under `C:\Users\kentl\.claude\
 | --- | --- | --- |
 | `humanizer-ton` | [`humanizer-ton/`](./humanizer-ton/) | `~/.claude/skills/humanizer-ton/` |
 | `ai-prompt-modes` | [`ai-prompt-modes/`](./ai-prompt-modes/) | `~/.claude/skills/ai-prompt-modes/` |
+| `djupa-moduler-prd` | [`djupa-moduler-prd/`](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/djupa-moduler-prd/SKILL.md) | `~/.claude/skills/djupa-moduler-prd/` |
 | `kent-ai-arbetssatt` m.fl. | respektive mapp | pekare enligt samma mönster |
 
 Legacy: `humanizer_ton` (underscore) är avvecklad och ska inte konkurrera med `humanizer-ton`.
