@@ -45,6 +45,12 @@ Skills ligger direkt under repots rot, i `.claude/skills/<namn>/`. Det läses av
 
 Här skedde en uppdatering 2026-10-02: avsnittet lades till.
 
+## Grilla före planering
+
+Före en PRD, spec, design-doc eller större kodändring: läs och följ skillen [grilla-mig](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/grilla-mig/SKILL.md) (frågor i omgångar med föreslagna svar, inget byggs före bekräftelse). När PRD:n skrivs gäller [djupa-moduler-prd](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/djupa-moduler-prd/SKILL.md). Gäller inte små rättelser.
+
+Här skedde en uppdatering 2026-12-21: avsnittet lades till.
+
 ## Text och prompt-lägen i det här repot
 
 `AGENTS.md` ska förbli kort: **läs inte in hela skill-filer i varje session**. Ladda full [`SKILL.md`](./.claude/skills/) först när uppgiften kräver det.
@@ -96,3 +102,4 @@ inte chatt-tilltal – t.ex. ”en tumregel är …”, inte ”din tumregel …
 *Uppdaterad 2026-12-02: ton för live-sidor (neutral adressering, hänvisning till horn-lankar-regeln).*
 *Uppdaterad 2026-12-09: formaterad kod, inte minifierad.*
 *Uppdaterad 2026-12-16: avsnittet «AutoHotkey» (master, skillen kent-autohotkey och påminnelsen om omladdning).*
+*Uppdaterad 2026-12-21: avsnittet «Grilla före planering» (skillsen grilla-mig och djupa-moduler-prd).*
