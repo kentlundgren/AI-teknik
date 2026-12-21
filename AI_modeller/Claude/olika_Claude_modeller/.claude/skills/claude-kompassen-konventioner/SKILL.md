@@ -18,17 +18,18 @@ konkret visa att alla tre nivåerna kan förekomma i samma projekt samtidigt.
 
 ## Struktur i index.html
 
-- Sju sektioner, i ordning: **Kedjan** (`id="kedjan"`, de fem stegen, `chainData`),
+- Åtta sektioner, i ordning: **Kedjan** (`id="kedjan"`, de fem stegen, `chainData`),
   **Styrfiler** (`id="styrfiler"`) och **Ytor** (`id="ytor"`), båda onumrerade
-  förutsättningar, **Steg 2** (`id="steg2"`, PRD och SPEC.md), **Steg 4**
+  förutsättningar, **Steg 2** (`id="steg2"`, PRD och SPEC.md), **Steg 3** (`id="steg3"`, kod,
+  `codeData`), **Steg 4**
   (`id="steg4"`, Cursor/Git/GitHub, uppdelat i 4a och 4b), **Sammanfattning**
   (`id="sammanfattning"`) och **Källor** (`id="kallor"`).
-- Det finns en enda numrering: stegen i kedjan. Steg 1, 3 och 5 har inga egna
+- Det finns en enda numrering: stegen i kedjan. Steg 1 och 5 har inga egna
   avsnitt utan förklaras i korten.
 - Id:na är ett publikt kontrakt. `fas0`–`fas3` finns kvar som alias (tomma `span`
   överst i respektive avsnitt), eftersom äldre texter länkar dit. Ta inte bort dem.
   Ordning och namn är valda av Kent, ändra dem inte utan att fråga.
-- Färger: `.tag` för förutsättningar, `.tag.pre` för steg 2, `.tag.step` för steg 4.
+- Färger: `.tag` för förutsättningar, `.tag.pre` för steg 2 och 3, `.tag.step` för steg 4.
 - **Allmän ankarlänksregel (gäller alla sektioner i index.html):** varje `<section>`
   ska ha ett `id`-attribut med ett kort, läsbart svenskt ord (utan å/ä/ö, utan
   mellanslag). Det gör att sektionen kan nås direkt via URL-fragment, t.ex.

@@ -20,7 +20,7 @@ Om du är en AI-modell (t.ex. en ny Claude-session utan tidigare kontext) som
 ska förstå Claude-kompassen snabbt och effektivt: **den här filen (README.md)
 är den avsedda startpunkten**, inte `index.html` och inte `PRD/`-mappen.
 
-- Läs README:n (den här filen) för en komplett sammanfattning av alla sju
+- Läs README:n (den här filen) för en komplett sammanfattning av alla åtta
   sektioner — det räcker i de flesta fall.
 - Gå vidare till Live Page-länken ovan bara om du behöver den fulla,
   interaktiva detaljen. Kortens brödtext i `index.html` skrivs in i sidan via
@@ -31,8 +31,8 @@ ska förstå Claude-kompassen snabbt och effektivt: **den här filen (README.md)
 
 ## Vad sidan tar upp
 
-Verktyget är uppbyggt i **sju sektioner** (klickbara kort, med direktlänkar `#kedjan`,
-`#styrfiler`, `#ytor`, `#steg2`, `#steg4`, `#sammanfattning`, `#kallor`; de äldre
+Verktyget är uppbyggt i **åtta sektioner** (klickbara kort, med direktlänkar `#kedjan`,
+`#styrfiler`, `#ytor`, `#steg2`, `#steg3`, `#steg4`, `#sammanfattning`, `#kallor`; de äldre
 länkarna `#fas0`–`#fas3` fungerar fortfarande):
 
 - **Kedjan — de fem stegen när jag kodar**: 1 grilla, 2 PRD med djupa moduler,
@@ -42,6 +42,7 @@ länkarna `#fas0`–`#fas3` fungerar fortfarande):
   och Cursor — samma motor, olika kartor.
 - **Steg 2 — kravdokumentet**: PRD (vad ska byggas, för vem, och vad som
   uttryckligen är bortvalt) och, ibland, ett eget SPEC.md.
+- **Steg 3 — kod**: det som står i PRD:n byggs, styrt av styrfilerna.
 - **Steg 4 — Cursor och Git (4a) → GitHub (4b)**: versionshantering och leverans
   till webben, med Kents egen, subjektiva motivering för att välja Cursor framför
   Claude Code i det här steget.

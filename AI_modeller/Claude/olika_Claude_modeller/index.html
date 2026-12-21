@@ -4,6 +4,7 @@
 <!-- UPPDATERING 2026-12-21 (version 2.0): en numrering. Faserna ersatta av stegen i kedjan, styrfiler och ytor är onumrerade förutsättningar och ligger före steg 2. Gamla ankare #fas0–#fas3 finns kvar. -->
 <!-- UPPDATERING 2026-12-21 (version 2.1): källan Pocock codebase-design tillagd, övriga Pocock-källor omlitterade till b och c. -->
 <!-- UPPDATERING 2026-12-21 (version 2.2): citatet ur projektskillen på SKILL.md-kortet återger åter originalet. -->
+<!-- UPPDATERING 2026-12-21 (version 2.3): nytt avsnitt #steg3 om kodningen. -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -210,7 +211,7 @@
     <!-- Här skedde en uppdatering 25 november 2026: arbetssättet i praktiken sammanfattat i en mening, med länk till var skills bor. -->
     <p><strong>I praktiken:</strong> jag arbetar med en AI-modell, oftast Claude, i chatten, Cowork eller Claude Code. Det som ska sparas hamnar som filer i min lokala mapp, och där granskar jag ändringarna i Cursor och committar och pushar själv till Git och GitHub (<a href="#steg4">steg 4</a>). Kompassen förutsätter alltså att filerna skrivs i min lokala mapp. I Claude Code, lokalt, sker det direkt. Cowork är ett annat arbetssätt: det arbetar i molnet i en kopia och når min mapp bara när det är anslutet till datorn, vilket syns som en grön prick vid datorikonen i skrivbordsappen (orange betyder att kopplingen är bruten). Samma skillnad avgör vilka skills Claude har tillgång till – på min dator eller i molnet. Det beskriver jag på <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delA" target="_blank" rel="noopener">Skills-sidan, Del A</a> och <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delD" target="_blank" rel="noopener">Del D</a>.</p>
     <button class="btn-link" onclick="document.getElementById('sources-modal').classList.add('show')">Tidigare texter i ämnet och andra källor →</button>
-    <p style="margin-top:1.3rem;">Så är sidan uppbyggd: först <strong><a href="#kedjan">kedjan</a></strong>, de fem stegen i den ordning jag gör dem när jag kodar. Sedan två förutsättningar som gäller hela vägen: <strong><a href="#styrfiler">styrfilerna</a></strong>, som påverkar hur AI:n arbetar, och <strong><a href="#ytor">ytorna</a></strong>, där jag väljer att arbeta. Därefter de två steg som har egna avsnitt: <strong><a href="#steg2">steg 2</a></strong>, kravdokumentet (PRD) och ibland en SPEC.md, och <strong><a href="#steg4">steg 4</a></strong>, versionshantering i Cursor och Git och leverans till GitHub. Steg 1, 3 och 5 förklaras i korten i kedjan. Längst ner finns <a href="#sammanfattning">en sammanfattning</a> av hur den här sidan själv blev till. Klicka på en ruta nedan.</p>
+    <p style="margin-top:1.3rem;">Så är sidan uppbyggd: först <strong><a href="#kedjan">kedjan</a></strong>, de fem stegen i den ordning jag gör dem när jag kodar. Sedan två förutsättningar som gäller hela vägen: <strong><a href="#styrfiler">styrfilerna</a></strong>, som påverkar hur AI:n arbetar, och <strong><a href="#ytor">ytorna</a></strong>, där jag väljer att arbeta. Därefter de tre steg som har egna avsnitt: <strong><a href="#steg2">steg 2</a></strong>, kravdokumentet (PRD) och ibland en SPEC.md, <strong><a href="#steg3">steg 3</a></strong>, där koden skrivs, och <strong><a href="#steg4">steg 4</a></strong>, versionshantering i Cursor och Git och leverans till GitHub. Steg 1 och 5 förklaras i korten i kedjan. Längst ner finns <a href="#sammanfattning">en sammanfattning</a> av hur den här sidan själv blev till. Klicka på en ruta nedan.</p>
 
     <div class="detail show" style="margin-top:1.3rem;">
       <img src="Bilder/Claude_kompassens_tre_faser_260802.jpg" alt="Claude-kompassen som ett lagrat diagram: Fas 0 (PRD, ibland SPEC.md) i kärnan, med Fas 1 (levande styrfiler), Fas 2 (val av yta) och Fas 3 (Cursor, Git, GitHub Pages) som lager utåt, och 'Claude-kompassen' märkt som kompassnålen överst">
@@ -248,6 +249,13 @@
     <h2><a class="anchor-heading" href="#steg2" title="Länk till detta avsnitt">PRD (och ibland SPEC.md) — innan koden skrivs</a></h2>
     <div class="cards" id="prd-cards"></div>
     <div class="detail" id="prd-detail"></div>
+  </section>
+
+  <section id="steg3">
+    <span class="tag pre">Steg 3</span>
+    <h2><a class="anchor-heading" href="#steg3" title="Länk till detta avsnitt">Kod — det som står i PRD:n byggs</a></h2>
+    <div class="cards" id="code-cards"></div>
+    <div class="detail" id="code-detail"></div>
   </section>
 
   <section id="steg4">
@@ -304,7 +312,7 @@
 
 </main>
 
-<footer>Kent Lundgren · Version 2.2 · 2026-12-21</footer>
+<footer>Kent Lundgren · Version 2.3 · 2026-12-21</footer>
 
 <div class="modal-overlay" id="sources-modal" onclick="if(event.target===this) this.classList.remove('show')">
   <div class="modal">
@@ -493,7 +501,7 @@ const chainData = [
   {
     id:'kod', name:'3. Kod', sub:'Utifrån PRD:n', tone:'step-work',
     text:`Claude bygger det som står i PRD:n, med <code>CLAUDE.md</code> som regler för hur.`,
-    note:`Styrfilerna beskrivs under <a href="#styrfiler">Styrfiler</a>.`
+    note:`Mer under <a href="#steg3">steg 3</a> längre ned.`
   },
   {
     id:'leverans', name:'4. Cursor och GitHub', sub:'Granska, committa, publicera', tone:'step-out',
@@ -506,6 +514,41 @@ const chainData = [
     note:`Källa: <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md" target="_blank" rel="noopener">Pocock, 2026c</a>.`
   }
 ];
+
+const codeData = [
+  {
+    id:'kod-claude', name:'Claude bygger', sub:'Utifrån PRD:n',
+    intro:`Claude bygger det som står i PRD:n. PRD:n säger <em>vad</em> som ska byggas, och <code>CLAUDE.md</code> och de andra <a href="#styrfiler">styrfilerna</a> säger <em>hur</em>.`,
+    steps:[
+      'Utgå från den frysta PRD:n (steg 2)',
+      'Claude skriver koden i min lokala mapp',
+      'Koden testas lokalt, genom det gränssnitt PRD:n beskriver, innan något lämnar datorn',
+      'Gå vidare till steg 4: jag granskar, committar och pushar'
+    ],
+    note:`En liten rättelse går direkt hit, utan grillning och PRD.`
+  }
+];
+
+function renderCode(){
+  const wrap = document.getElementById('code-cards');
+  codeData.forEach(s=>{
+    const b = document.createElement('button');
+    b.className='card-btn'; b.dataset.id=s.id;
+    b.innerHTML = `<strong>${s.name}</strong><span>${s.sub}</span>`;
+    b.onclick = ()=>showCode(s.id);
+    wrap.appendChild(b);
+  });
+}
+
+function showCode(id){
+  document.querySelectorAll('#code-cards .card-btn').forEach(b=>b.classList.toggle('active', b.dataset.id===id));
+  const s = codeData.find(x=>x.id===id);
+  const d = document.getElementById('code-detail');
+  d.innerHTML = `<p>${s.intro}</p>
+    <ol>${s.steps.map(st=>`<li>${st}</li>`).join('')}</ol>
+    <div class="note">${s.note}</div>`;
+  d.classList.add('show');
+}
 
 function renderChain(){
   const wrap = document.getElementById('chain-cards');
@@ -859,12 +902,14 @@ function showPipeline(id){
 }
 
 renderChain();
+renderCode();
 renderPrd();
 renderSteer();
 renderSurfaces();
 renderPipeline();
 showChain('grilla');
 showPrd('prd');
+showCode('kod-claude');
 const startHash = location.hash.replace('#','').toLowerCase();
 showSteer(initialSteerId(), {scroll: steerFiles.some(s=>s.id===startHash), keepHash: true});
 showSurface('web');
