@@ -5,6 +5,7 @@
 <!-- UPPDATERING 2026-12-21 (version 2.1): källan Pocock codebase-design tillagd, övriga Pocock-källor omlitterade till b och c. -->
 <!-- UPPDATERING 2026-12-21 (version 2.2): citatet ur projektskillen på SKILL.md-kortet återger åter originalet. -->
 <!-- UPPDATERING 2026-12-21 (version 2.3): nytt avsnitt #steg3 om kodningen. -->
+<!-- UPPDATERING 2026-12-21 (version 2.4): klick på ett steg i kedjan sätter #steg1–#steg5 i adressen. -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -312,7 +313,7 @@
 
 </main>
 
-<footer>Kent Lundgren · Version 2.3 · 2026-12-21</footer>
+<footer>Kent Lundgren · Version 2.4 · 2026-12-21</footer>
 
 <div class="modal-overlay" id="sources-modal" onclick="if(event.target===this) this.classList.remove('show')">
   <div class="modal">
@@ -529,6 +530,16 @@ const codeData = [
   }
 ];
 
+/* #steg1–#steg5 väljer motsvarande kort i kedjan. Steg utan eget avsnitt (1 och 5) visas i kedjan. */
+function openStep(){
+  const m = location.hash.toLowerCase().match(/^#steg([1-5])$/);
+  if(!m) return;
+  const id = 'steg'+m[1];
+  showChain(chainData[m[1]-1].id);
+  if(!document.getElementById(id)) document.getElementById('kedjan').scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange', openStep);
+
 function renderCode(){
   const wrap = document.getElementById('code-cards');
   codeData.forEach(s=>{
@@ -556,7 +567,11 @@ function renderChain(){
     const b = document.createElement('button');
     b.className='card-btn '+s.tone; b.dataset.id=s.id;
     b.innerHTML = `<strong>${s.name}</strong><span>${s.sub}</span>`;
-    b.onclick = ()=>showChain(s.id);
+    b.onclick = ()=>{
+      showChain(s.id);
+      /* Direktlänk: kortets nummer i adressen, #steg1–#steg5, utan att sidan hoppar */
+      if(history.replaceState) history.replaceState(null, '', '#steg'+(i+1));
+    };
     wrap.appendChild(b);
     /* Ingen pil till det sista steget: det körs bara vid behov */
     if(i < chainData.length-2){
@@ -917,6 +932,7 @@ showPipeline('gh');
 /* Korten fylls i efter att webbläsaren hoppat till ankaret, så hoppa en gång till */
 const startTarget = startHash && document.getElementById(startHash);
 if(startTarget) startTarget.scrollIntoView({behavior:'instant'});
+openStep();
 </script>
 </body>
 </html>
