@@ -1,0 +1,53 @@
+name: CI – Enkla kontroller
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kod
+        uses: actions/checkout@v4
+
+      - name: Sätt upp Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installera HTML-linter
+        run: npm install -g htmlhint
+
+      - name: Validera HTML
+        run: |
+          # Kör HTMLHint, men faila inte hårt i början (ta bort || true när du vill skärpa)
+          htmlhint "**/*.html" --format compact || true
+
+      - name: Kontrollera JS-syntax
+        run: |
+          set -e
+          found=0
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+            found=1
+          done < <(find . -name "*.js" -not -path "./node_modules/*" -print0)
+          if [ $found -eq 0 ]; then
+            echo "Inga JS-filer att kontrollera"
+          fi
+
+      - name: Kontrollera att viktiga README har live-länk
+        run: |
+          # Enkel kontroll för några kända sidor – utöka vid behov
+          echo "Kontrollerar live-länkar i README..."
+          # Exempel: RAG och Skills
+          if [ -f RAG/README.md ]; then
+            grep -q "kentlundgren.github.io/AI-teknik/RAG" RAG/README.md || echo "Varning: RAG/README.md saknar förväntad live-länk"
+          fi
+          if [ -f Skills/README.md ]; then
+            grep -q "kentlundgren.github.io/AI-teknik/Skills" Skills/README.md || echo "Varning: Skills/README.md saknar förväntad live-länk"
+          fi
+          echo "Klar med live-länkskontroll (varningar stoppar inte pipelinen)"
