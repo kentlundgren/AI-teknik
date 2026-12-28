@@ -78,6 +78,15 @@ Agentminne för hela repot: [`AGENTS.md`](./AGENTS.md).
 
 *Detta projekt är under aktiv uppbyggnad och uppdateras löpande.*
 
+## Automatiska kontroller (CI)
+
+Repot har två GitHub Actions-workflows som körs automatiskt:
+
+- **[CI – Enkla kontroller](.github/workflows/ci.yml)** — validerar HTML, kontrollerar JS-syntax och att vissa README-filer har live-länkar. Körs på push och pull request mot `main`. Har explicit `permissions: contents: read` (least privilege).
+- **[Headless Test Agent](.github/workflows/test-agent.yml)** — en Cursor-agent som analyserar ändringar och kör/rapporterar tester vid pull requests. Agenten får **inte** committa eller pusha – den följer samma princip som reglerna i `RAG/WORKFLOW.md`.
+
+Båda workflows har medvetet begränsade behörigheter. Resultat syns under [Actions](https://github.com/kentlundgren/AI-teknik/actions).
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/AI-teknik
