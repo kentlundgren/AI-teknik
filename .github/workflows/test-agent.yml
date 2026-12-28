@@ -1,0 +1,40 @@
+name: Headless Test Agent
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-agent:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read          # bara läsa – ingen skrivrättighet till repo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Cursor CLI
+        run: |
+          curl https://cursor.com/install -fsS | bash
+          echo "$HOME/.cursor/bin" >> $GITHUB_PATH
+
+      - name: Run headless test agent (no commit)
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: |
+          agent -p "
+          IMPORTANT: Do NOT commit, push, create branches, or modify .git in any way.
+          You may only read files and run commands.
+
+          Your task:
+          1. Look at the changes in this pull request.
+          2. Identify which tests exist (or should exist) for the changed code.
+          3. Run the relevant tests if they exist (e.g. npm test, pytest, or whatever is configured).
+          4. Report:
+             - Which tests passed/failed
+             - Any missing test coverage that looks important
+             - Concrete suggestions for new or improved tests
+          5. Write a clear summary of the test status.
+
+          Do not make any file changes that would be committed. Only analyze and report.
+          " --output-format text
