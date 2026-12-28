@@ -1,16 +1,29 @@
 name: CI – Enkla kontroller
 
+# Best practice: Sätt alltid explicit permissions.
+# Least privilege – ge bara det som behövs.
+# Här räcker det med att läsa innehållet (checkout).
+# Ge aldrig write om jobbet inte ska committa eller pusha.
+permissions:
+  contents: read
+
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
 
+# Best practice: Undvik pull_request_target om du inte har ett specifikt behov
+# och vet exakt vad du gör. pull_request är säkrare för otillitad kod.
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout kod
+        # Best practice: Pinna actions till commit-SHA istället för tag (@v4)
+        # när du vill ha maximal säkerhet. Taggar kan flyttas.
+        # Exempel: uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.2.2
         uses: actions/checkout@v4
 
       - name: Sätt upp Node.js
@@ -51,3 +64,10 @@ jobs:
             grep -q "kentlundgren.github.io/AI-teknik/Skills" Skills/README.md || echo "Varning: Skills/README.md saknar förväntad live-länk"
           fi
           echo "Klar med live-länkskontroll (varningar stoppar inte pipelinen)"
+
+# Best practice-kommentarer (sammanfattning):
+# - Explicit permissions (least privilege) – gjort ovan.
+# - Secrets via ${{ secrets.NAMN }} – aldrig hårdkodade nycklar i filen.
+# - Pinna tredjeparts-actions till full commit-SHA när möjligt.
+# - Använd pull_request (inte pull_request_target) för otillitad kod.
+# - Aktivera Secret scanning + Push protection i repo-inställningarna.
