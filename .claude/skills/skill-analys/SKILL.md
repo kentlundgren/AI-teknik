@@ -3,11 +3,11 @@ name: skill-analys
 description: "Analysera användarens skills objektivt och subjektivt. Visar användning, värdering, utvecklingspotential och rensningskandidater. Bygger vidare på tidigare analyser. Aktiveras när användaren ber om skill-analys, skillanalys, analysera mina skills eller liknande."
 metadata:
   type: workflow
-  version: "1.2"
+  version: "1.3"
   created_via: conversation
   purpose: Recurring meta-analysis of the user's skills with both usage tracking and subjective value
   created: 2026-12-30
-  last_updated: 2026-12-30 11:30 CEST (Stockholm)
+  last_updated: 2026-12-30 11:40 CEST (Stockholm)
 ---
 
 # Skill-analys
@@ -20,12 +20,13 @@ Producera en tydlig, konsekvent rapport över användarens skills varje gång ha
 ## Arbetsgång
 
 1. Läs in den senaste analysen från `references/usage-and-value.md` (om den finns).
-2. Räkna aktuellt antal skills dynamiskt: kör `ls /root/.grok/server-skills/ | wc -l` (eller motsvarande) och notera närhet till maxgränsen 50.
-3. Extrahera metadata från alla `SKILL.md` (created, last_updated, version där det finns) för att identifiera äldre, nyligen uppdaterade och aldrig uppdaterade skills.
-4. Uppdatera loggen med eventuell ny information från den aktuella konversationen (vilka skills som använts, nya värderingar, markeringar som "historisk" m.m.).
-5. Producera rapporten enligt formatet nedan.
-6. Lägg till 1–2 konkreta förslag på hur själva analysen kan förbättras nästa gång.
-7. Spara den uppdaterade loggen i `references/usage-and-value.md`.
+2. **Radera skills på raderingslistan:** Läs `references/deletion-list.md`. För varje skill i listan, om katalogen finns under `/root/.grok/server-skills/<namn>/` → radera den med `rm -rf`. Verifiera att de är borta.
+3. Räkna aktuellt antal skills dynamiskt: kör `ls /root/.grok/server-skills/ | wc -l` (eller motsvarande) och notera närhet till maxgränsen 50.
+4. Extrahera metadata från alla `SKILL.md` (created, last_updated, version där det finns) för att identifiera äldre, nyligen uppdaterade och aldrig uppdaterade skills.
+5. Uppdatera loggen med eventuell ny information från den aktuella konversationen (vilka skills som använts, nya värderingar, markeringar som "historisk" m.m.).
+6. Producera rapporten enligt formatet nedan.
+7. Lägg till 1–2 konkreta förslag på hur själva analysen kan förbättras nästa gång.
+8. Spara den uppdaterade loggen i `references/usage-and-value.md`.
 
 ## Rapportformat
 
@@ -61,6 +62,7 @@ Användaren har upprepade gånger haft problem med att skills återskapas efter 
 
 **Arbetsregel vid borttagning:**
 - När användaren ber om att ta bort en eller flera skills: radera katalogerna under `/root/.grok/server-skills/<skill-namn>/` med `rm -rf`.
+- Lägg till skillen i `references/deletion-list.md` så att den raderas automatiskt nästa gång skill-analys körs (om den återskapas).
 - Verifiera omedelbart med `ls` att de är borta.
 - Uppdatera loggen i `references/usage-and-value.md`.
 - Notera i rapporten att raderingen skett och att återskapande kan förekomma.
@@ -89,9 +91,9 @@ Användaren har upprepade gånger haft problem med att skills återskapas efter 
 Ingen extern källa. Analysen bygger på användarens egna skills och uttryckta värderingar.
 
 ## Senaste ändringar
+- **2026-12-30 11:40 CEST (Stockholm)**: Uppdaterade till version 1.3. Införde permanent raderingslista (`references/deletion-list.md`). Arbetsgången raderar nu automatiskt skills på listan vid varje körning. Lade till de tre problematiska skillsen (berlin + intervju-18-19 och 18-21).
 - **2026-12-30 11:30 CEST (Stockholm)**: Uppdaterade till version 1.2. Lade till sektion om problem med borttagning av skills (återskapande efter radering). Dokumenterade arbetsregel för radering via rm -rf och verifiering. Noterade kända exempel (berlin och intervju-skills).
 - **2026-12-30 11:05 CEST (Stockholm)**: Uppdaterade till version 1.1. Införde dynamisk räkning av skills, metadata-extraktion, kategori för historiska skills (med exempel bad-uppfoljning-controller), rensningsprotokoll som prioriterar historiska vid 50-gränsen, och förstärkta principer. Uppdaterade arbetsgång och rapportformat.
-- **2026-12-30 10:48 CEST (Stockholm)**: Skapade skill-analys version 1.0.
 
 ## Framtida optimering med SkillOpt (när du sitter vid dator)
 
