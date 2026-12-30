@@ -7,6 +7,7 @@
   sortering, utan DOM), script.js (ritar och tar emot klick).
 
   UPPDATERING 2026-12-30: första versionen, läsande (byggsteg 2). Version 1.0.
+  UPPDATERING 2026-12-30: rangordna, bedöma, importera och exportera (byggsteg 3). Version 1.1.
 -->
 <html lang="sv">
 <head>
@@ -47,11 +48,27 @@
         <label id="upphovFalt" hidden>Upphov
           <select id="upphov"></select>
         </label>
+        <label class="egetFalt" hidden>Status
+          <select id="filterStatus">
+            <option value="">Alla</option>
+            <option value="aktiv">Aktiv</option>
+            <option value="historisk">Historisk</option>
+            <option value="rensas">Rensas</option>
+          </select>
+        </label>
+        <label class="egetFalt" hidden>Publik
+          <select id="filterPublik">
+            <option value="">Alla</option>
+            <option value="ja">Ja</option>
+            <option value="nej">Nej</option>
+          </select>
+        </label>
         <label>Sortering
           <select id="sortering">
             <option value="ordning">Min ordning</option>
             <option value="namn">Namn</option>
             <option value="andrad">Senast ändrad</option>
+            <option value="varde" class="egetVal" hidden>Värde</option>
           </select>
         </label>
       </div>
@@ -60,21 +77,29 @@
     <section aria-labelledby="samlingen">
       <h2 id="samlingen"><a class="ankare" href="#samlingen">Samlingen</a></h2>
       <p id="status" role="status">Läser in …</p>
+      <div id="verktyg" class="verktyg" hidden>
+        <button type="button" id="exportera">Exportera mina omdömen</button>
+        <span id="sparlage" role="status"></span>
+        <p class="tips">Dra i <span aria-hidden="true">⠿</span> eller använd pilarna för att rangordna.
+          Spara den exporterade filen som <code>skills_privat.json</code> i sidans mapp.</p>
+      </div>
+      <datalist id="kategorier"></datalist>
       <ol id="kort" class="kort"></ol>
     </section>
 
     <section class="egen" aria-labelledby="egen-fil">
       <h2 id="egen-fil"><a class="ankare" href="#egen-fil">Öppna en egen katalogfil</a></h2>
-      <p>Välj en katalogfil från din dator, till exempel <code>katalog_privat.json</code>.
-        Filen läses bara i webbläsaren och skickas ingenstans.</p>
-      <label for="fil" class="dold">Katalogfil</label>
-      <input type="file" id="fil" accept=".json,application/json">
+      <p>Välj <code>katalog_privat.json</code> och, om den finns, <code>skills_privat.json</code>
+        (markera båda samtidigt). Filerna läses bara i webbläsaren och skickas ingenstans.
+        Ändringar sparas i webbläsaren tills du exporterar dem.</p>
+      <label for="fil" class="dold">Katalog- och omdömesfil</label>
+      <input type="file" id="fil" accept=".json,application/json" multiple>
       <p id="filfel" role="alert"></p>
     </section>
   </main>
 
   <footer class="ram">
-    <p class="versionsrad">Version 1.0 · 2026-12-30 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.1 · 2026-12-30 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Skills/samling"
@@ -97,7 +122,7 @@
         </div>
         <div class="tech-card">
           <h4>Ingen server</h4>
-          <p>Sidan skickar ingenting. En egen fil läses direkt i webbläsaren.</p>
+          <p>Sidan skickar ingenting. Egna filer läses i webbläsaren, och omdömen sparas där.</p>
         </div>
         <div class="tech-card">
           <h4>Text, aldrig HTML</h4>
@@ -112,7 +137,7 @@
         </div>
         <div class="tech-card">
           <h4>Små gränssnitt</h4>
-          <p>Filter och sortering ligger i en egen modul som testas för sig.</p>
+          <p>Rangordning, omdömen och filter ligger i en egen modul som testas för sig.</p>
         </div>
       </div>
     </div>

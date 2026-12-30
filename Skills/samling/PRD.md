@@ -1,6 +1,6 @@
 # PRD: Min skill-samling
 
-**Version 0.2 · 2026-12-30 · utkast, byggsteg 1 och 2 är byggda**
+**Version 0.3 · 2026-12-30 · utkast, byggsteg 1–3 är byggda**
 
 En sida som visar mina skills samlade, där jag kan rangordna och kommentera dem. Det jag tycker ska sedan kunna läsas av [skill-analys](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/skill-analys/SKILL.md) vid nästa körning.
 

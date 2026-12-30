@@ -2,13 +2,16 @@
 
 - **Live:** [https://kentlundgren.github.io/AI-teknik/Skills/samling/](https://kentlundgren.github.io/AI-teknik/Skills/samling/)
 
-De skills jag använder med mina AI-verktyg, samlade på en sida med sök, filter och sortering. Planen står i [PRD.md](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/PRD.md).
+De skills jag använder med mina AI-verktyg, samlade på en sida som jag kan rangordna och bedöma, med sök, filter och sortering. Planen står i [PRD.md](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/PRD.md).
 
 ## Så används den
 
 1. Kopiera [kallor.exempel.json](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/kallor.exempel.json) till `kallor_privat.json` och ange mapparna.
 2. Kör `python bygg_katalog.py` i mappen.
-3. Öppna sidan och välj `katalog_privat.json` längst ned för att se hela katalogen.
+3. Öppna sidan och välj `katalog_privat.json` längst ned, tillsammans med `skills_privat.json` om den finns.
+4. Rangordna, bedöm och markera vad som ska vara publikt.
+5. Exportera och spara filen som `skills_privat.json` i mappen.
+6. Kör `python bygg_katalog.py` igen, så att `skills.json` uppdateras.
 
 Filer som slutar på `_privat.json` ignoreras av Git.
 
@@ -18,7 +21,7 @@ Filer som slutar på `_privat.json` ignoreras av Git.
 | --- | --- |
 | [index.html](https://kentlundgren.github.io/AI-teknik/Skills/samling/) | Sidan |
 | [styles.css](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/styles.css) | Utseende |
-| [tillstand.js](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/tillstand.js) | Filter och sortering |
+| [tillstand.js](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/tillstand.js) | Rangordning, omdömen, filter och sortering |
 | [script.js](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/script.js) | Ritar korten |
 | [skills.json](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/skills.json) | De publika korten |
 | [bygg_katalog.py](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/bygg_katalog.py) | Bygger katalogen |

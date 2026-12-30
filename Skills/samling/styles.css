@@ -4,6 +4,7 @@
   Gult (#FFF9C4) används bara på inmatningsfälten.
 
   UPPDATERING 2026-12-30: första versionen. Version 1.0.
+  UPPDATERING 2026-12-30: rangordning och omdömen. Version 1.1.
 */
 :root {
   --bg: #0f172a;
@@ -118,7 +119,10 @@ a {
 }
 
 .reglage input,
-.reglage select {
+.reglage select,
+.omdomen select,
+.omdomen textarea,
+.omdomen input:not([type="checkbox"]) {
   width: 100%;
   padding: 0.45rem 0.6rem;
   border: 1px solid #d6cb7a;
@@ -191,6 +195,90 @@ a {
   margin: 0.5rem 0 0;
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* ---- Rangordning och omdömen ---- */
+.verktyg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tips {
+  width: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+button:not(.corner):not(.modal-close) {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.flytt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.flytt .plats {
+  margin-right: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.handtag {
+  padding: 0 0.3rem;
+  cursor: grab;
+  color: var(--muted);
+  user-select: none;
+}
+
+.kortet.mal {
+  border: 2px dashed var(--accent);
+}
+
+.omdomen {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.omdomen summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.omdomen label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.omdomen label.kryss {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.omdomen textarea {
+  resize: vertical;
 }
 
 .egen {

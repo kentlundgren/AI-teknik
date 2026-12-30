@@ -3,15 +3,24 @@
   Ritar korten och tar emot klick. Urvalet görs i tillstand.js.
 
   UPPDATERING 2026-12-30: första versionen. Version 1.0.
+  UPPDATERING 2026-12-30: rangordna, bedöma, importera och exportera. Redigeringen
+  visas bara när en egen katalogfil är öppnad. Version 1.1.
 */
 (function () {
   "use strict";
 
-  const samling = window.Samling.skapa();
+  let lagring = null;
+  try { lagring = window.localStorage; } catch (fel) { /* lagring avstängd */ }
+  // Två lägen: den publika vyn ser aldrig mina sparade omdömen.
+  const publikSamling = window.Samling.skapa();
+  const egenSamling = window.Samling.skapa(lagring);
+  let samling = publikSamling;
   const el = function (id) { return document.getElementById(id); };
-  const reglage = ["sok", "kalla", "kategori", "upphov", "sortering"];
+  const reglage = ["sok", "kalla", "kategori", "upphov", "filterStatus", "filterPublik", "sortering"];
   const BESKRIVNING_MAX = 180; // tecken som visas innan resten fälls ut
   let privat = false;
+  const oppna = new Set(); // vilka korts omdömen som är utfällda
+  let dras = null;
 
   function skapaElement(tagg, klass, text) {
     const nod = document.createElement(tagg);
@@ -28,7 +37,149 @@
     return detaljer;
   }
 
-  function ritaKort(k) {
+  function marken(k) {
+    const rad = skapaElement("p", "marken");
+    k.kallor.forEach(function (namn) { rad.append(skapaElement("span", "marke", namn)); });
+    if (k.kategori) { rad.append(skapaElement("span", "marke kategori", k.kategori)); }
+    if (k.upphov === "Anthropic") { rad.append(skapaElement("span", "marke", "från Anthropic")); }
+    if (k.skiljer_sig) { rad.append(skapaElement("span", "marke skiljer", "kopiorna skiljer sig åt")); }
+    if (privat) {
+      if (k.publik) { rad.append(skapaElement("span", "marke kategori", "publik")); }
+      if (k.varde) { rad.append(skapaElement("span", "marke", "värde " + k.varde)); }
+      if (k.status) { rad.append(skapaElement("span", "marke", k.status)); }
+      if (k.borttagen) { rad.append(skapaElement("span", "marke skiljer", "borttagen")); }
+    }
+    return rad;
+  }
+
+  function falt(etikett, reglaget) {
+    const omslag = skapaElement("label", "", etikett);
+    omslag.append(reglaget);
+    return omslag;
+  }
+
+  function lista(varden, valt) {
+    const nod = document.createElement("select");
+    varden.forEach(function (par) { nod.add(new Option(par[1], par[0])); });
+    nod.value = String(valt);
+    return nod;
+  }
+
+  function textruta(varde) {
+    const nod = document.createElement("textarea");
+    nod.rows = 3;
+    nod.value = varde;
+    return nod;
+  }
+
+  // Sparar ett fält och uppdaterar bara kortets märken, så att markören ligger kvar.
+  function bedom(k, namn, varde, rad) {
+    const andring = {};
+    andring[namn] = varde;
+    samling.bedom(k.id, andring);
+    const nytt = samling.visa().find(function (x) { return x.id === k.id; });
+    rad.querySelector(".marken").replaceWith(marken(nytt));
+    if (namn === "kategori") { fyllListor(); }
+    visaLage();
+  }
+
+  function omdomen(k, rad) {
+    const detaljer = skapaElement("details", "omdomen");
+    detaljer.open = oppna.has(k.id);
+    detaljer.addEventListener("toggle", function () {
+      if (detaljer.open) { oppna.add(k.id); } else { oppna.delete(k.id); }
+    });
+
+    const publik = document.createElement("input");
+    publik.type = "checkbox";
+    publik.checked = k.publik;
+    publik.addEventListener("change", function () { bedom(k, "publik", publik.checked, rad); });
+
+    const varde = lista([["", "–"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]], k.varde);
+    varde.addEventListener("change", function () {
+      bedom(k, "varde", varde.value ? Number(varde.value) : "", rad);
+    });
+
+    const status = lista([["", "–"], ["aktiv", "Aktiv"], ["historisk", "Historisk"], ["rensas", "Rensas"]], k.status);
+    status.addEventListener("change", function () { bedom(k, "status", status.value, rad); });
+
+    const kategori = document.createElement("input");
+    kategori.value = k.kategori;
+    kategori.setAttribute("list", "kategorier");
+    kategori.addEventListener("change", function () { bedom(k, "kategori", kategori.value.trim(), rad); });
+
+    const kommentar = textruta(k.kommentar);
+    kommentar.addEventListener("input", function () { bedom(k, "kommentar", kommentar.value, rad); });
+
+    const egen = textruta(k.egenBeskrivning);
+    egen.addEventListener("input", function () { bedom(k, "beskrivning", egen.value, rad); });
+
+    const publikRad = skapaElement("label", "kryss");
+    publikRad.append(publik, "Visa publikt");
+
+    detaljer.append(
+      skapaElement("summary", "", "Mina omdömen"),
+      publikRad,
+      falt("Värde 1–5", varde),
+      falt("Status", status),
+      falt("Kategori", kategori),
+      falt("Kommentar (privat)", kommentar),
+      falt("Publik beskrivning (ersätter originalet)", egen)
+    );
+    return detaljer;
+  }
+
+  function flytta(k, plats, knapp) {
+    samling.flytta(k.id, plats);
+    rita();
+    const rad = document.getElementById("skill-" + k.id).parentElement;
+    const mal = knapp && rad.querySelector('[data-knapp="' + knapp + '"]');
+    if (mal) { (mal.disabled ? rad.querySelector(".flytt button:not(:disabled)") : mal).focus(); }
+  }
+
+  // kort = det som syns, i rangordning. Pilarna byter plats med närmaste synliga granne.
+  function flyttrad(k, i, kort, rad) {
+    const nod = skapaElement("div", "flytt");
+    const knapp = function (namn, tecken, text, plats) {
+      const b = skapaElement("button", "", tecken);
+      b.type = "button";
+      b.dataset.knapp = namn;
+      b.setAttribute("aria-label", text + ": " + k.namn);
+      b.title = text;
+      b.disabled = plats === null;
+      b.addEventListener("click", function () { flytta(k, plats, namn); });
+      return b;
+    };
+    const handtag = skapaElement("span", "handtag", "⠿");
+    handtag.draggable = true;
+    handtag.title = "Dra för att flytta";
+    handtag.addEventListener("dragstart", function (h) {
+      dras = k;
+      h.dataTransfer.effectAllowed = "move";
+      h.dataTransfer.setData("text/plain", k.id);
+      h.dataTransfer.setDragImage(rad, 20, 20);
+    });
+    handtag.addEventListener("dragend", function () { dras = null; });
+    rad.addEventListener("dragover", function (h) {
+      if (dras && dras.id !== k.id) { h.preventDefault(); rad.classList.add("mal"); }
+    });
+    rad.addEventListener("dragleave", function () { rad.classList.remove("mal"); });
+    rad.addEventListener("drop", function (h) {
+      if (!dras) { return; }
+      h.preventDefault();
+      flytta(dras, k.plats);
+    });
+    nod.append(
+      handtag,
+      skapaElement("span", "plats", "Plats " + (k.plats + 1)),
+      knapp("topp", "⤒", "Flytta överst", i > 0 || k.plats > 0 ? 0 : null),
+      knapp("upp", "↑", "Flytta upp", i > 0 ? kort[i - 1].plats : null),
+      knapp("ner", "↓", "Flytta ner", i < kort.length - 1 ? kort[i + 1].plats : null)
+    );
+    return nod;
+  }
+
+  function ritaKort(k, i, kort) {
     const rad = skapaElement("li", "kortet");
     const ankare = "skill-" + k.id;
     const rubrik = skapaElement("h3");
@@ -37,19 +188,24 @@
     lank.href = "#" + ankare;
     rubrik.append(lank);
 
-    const marken = skapaElement("p", "marken");
-    k.kallor.forEach(function (namn) { marken.append(skapaElement("span", "marke", namn)); });
-    if (k.kategori) { marken.append(skapaElement("span", "marke kategori", k.kategori)); }
-    if (k.upphov === "Anthropic") { marken.append(skapaElement("span", "marke", "från Anthropic")); }
-    if (k.skiljer_sig) { marken.append(skapaElement("span", "marke skiljer", "kopiorna skiljer sig åt")); }
-
     const fakta = [];
     if (k.version) { fakta.push("version " + k.version); }
     if (k.andrad) { fakta.push("ändrad " + k.andrad); }
 
-    rad.append(rubrik, marken, beskrivning(k.beskrivning || ""));
+    if (privat && el("sortering").value === "ordning") { rad.append(flyttrad(k, i, kort, rad)); }
+    rad.append(rubrik, marken(k), beskrivning(k.beskrivning));
     if (fakta.length) { rad.append(skapaElement("p", "fakta", fakta.join(" · "))); }
+    if (privat) { rad.append(omdomen(k, rad)); }
     return rad;
+  }
+
+  function visaLage() {
+    const lage = samling.lage();
+    el("sparlage").textContent = lage.sparfel
+      ? "Webbläsaren kan inte spara. Exportera innan du stänger sidan."
+      : !lage.harOmdomen
+        ? "Inga omdömen inlästa. Har du en skills_privat.json, öppna den innan du exporterar."
+        : lage.osparat ? "Ändringar som inte är exporterade." : "Allt är exporterat.";
   }
 
   function rita() {
@@ -57,7 +213,9 @@
       sok: el("sok").value,
       kalla: el("kalla").value,
       kategori: el("kategori").value,
-      upphov: el("upphov").value
+      upphov: el("upphov").value,
+      status: privat ? el("filterStatus").value : "",
+      publik: privat ? el("filterPublik").value : ""
     };
     const kort = samling.visa(filter, el("sortering").value);
     const antal = samling.val().antal;
@@ -65,38 +223,77 @@
     el("status").textContent = antal === 0
       ? "Inga skills är publicerade än."
       : "Visar " + kort.length + " av " + antal + " skills" + (privat ? " ur din egen fil." : ".");
+    el("verktyg").hidden = !privat;
+    if (privat) { visaLage(); }
   }
 
   function fyllVal(id, varden) {
-    const lista = el(id);
-    lista.replaceChildren(new Option("Alla", ""));
-    varden.forEach(function (varde) { lista.add(new Option(varde, varde)); });
+    const nod = el(id);
+    const valt = nod.value;
+    nod.replaceChildren(new Option("Alla", ""));
+    varden.forEach(function (varde) { nod.add(new Option(varde, varde)); });
+    nod.value = varden.includes(valt) ? valt : "";
   }
 
-  function ladda(katalog) {
-    samling.ladda(katalog);
+  function fyllListor() {
     const val = samling.val();
     fyllVal("kalla", val.kalla);
     fyllVal("kategori", val.kategori);
     fyllVal("upphov", val.upphov);
     el("upphovFalt").hidden = val.upphov.length === 0;
+    el("kategorier").replaceChildren.apply(el("kategorier"),
+      val.kategori.map(function (namn) { return new Option(namn); }));
+  }
+
+  function ladda(katalog, nyaOmdomen) {
+    const vald = privat ? egenSamling : publikSamling;
+    vald.ladda(katalog, nyaOmdomen);
+    samling = vald;
+    document.querySelectorAll(".egetFalt, .egetVal").forEach(function (nod) { nod.hidden = !privat; });
+    fyllListor();
     rita();
   }
 
-  function oppnaFil() {
-    const fil = el("fil").files[0];
-    if (!fil) { return; }
+  let senasteKatalog = null;
+
+  // En lista är en katalog, ett objekt är en omdömesfil.
+  function oppnaFiler() {
+    const filer = Array.from(el("fil").files);
+    if (!filer.length) { return; }
     el("filfel").textContent = "";
-    fil.text()
-      .then(function (text) {
-        const katalog = JSON.parse(text);
+    Promise.all(filer.map(function (fil) { return fil.text().then(JSON.parse); }))
+      .then(function (innehall) {
+        const katalog = innehall.find(Array.isArray) || senasteKatalog;
+        const nya = innehall.find(function (data) { return !Array.isArray(data); });
+        if (!katalog) { throw new Error("Välj katalog_privat.json också."); }
+        if (nya && egenSamling.lage().osparat &&
+            !window.confirm("Ändringar i webbläsaren är inte exporterade. Ersätta dem med filen?")) {
+          return;
+        }
+        const varPrivat = privat;
         privat = true;
-        ladda(katalog);
+        try {
+          ladda(katalog, nya);
+        } catch (fel) {
+          privat = varPrivat;
+          throw fel;
+        }
+        senasteKatalog = katalog;
         el("samlingen").scrollIntoView();
       })
       .catch(function (fel) {
         el("filfel").textContent = "Filen kunde inte öppnas. " + fel.message;
       });
+    el("fil").value = ""; // samma fil ska gå att välja igen
+  }
+
+  function exportera() {
+    const lank = document.createElement("a");
+    lank.href = URL.createObjectURL(new Blob([samling.exportera()], { type: "application/json" }));
+    lank.download = "skills_privat.json";
+    lank.click();
+    setTimeout(function () { URL.revokeObjectURL(lank.href); }, 0);
+    visaLage();
   }
 
   function teknikrutan() {
@@ -128,7 +325,8 @@
   }
 
   reglage.forEach(function (id) { el(id).addEventListener("input", rita); });
-  el("fil").addEventListener("change", oppnaFil);
+  el("fil").addEventListener("change", oppnaFiler);
+  el("exportera").addEventListener("click", exportera);
   teknikrutan();
   ankarlankar();
 
