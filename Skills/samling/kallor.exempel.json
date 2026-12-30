@@ -1,0 +1,22 @@
+[
+  {
+    "typ": "mapp",
+    "etikett": "Claude-kontot",
+    "sokvag": "~/.claude/skills/synced"
+  },
+  {
+    "typ": "mapp",
+    "etikett": "Claude Code (globalt)",
+    "sokvag": "~/.claude/skills"
+  },
+  {
+    "typ": "mapp",
+    "etikett": "AI-teknik",
+    "sokvag": "../../.claude/skills"
+  },
+  {
+    "typ": "lista",
+    "etikett": "Grok i molnet",
+    "sokvag": "grok_lista_privat.json"
+  }
+]
