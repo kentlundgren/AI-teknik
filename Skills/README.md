@@ -86,6 +86,7 @@ version för version.
 
 ## Relaterat
 
+- Undersida: [Min skill-samling](https://kentlundgren.github.io/AI-teknik/Skills/samling/) visar mina egna skills, att söka, rangordna och bedöma. Mappen och dess [README](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/README.md) beskriver hur den byggs.
 - Systersida: [Agents](https://kentlundgren.github.io/AI-teknik/Agents/) – `AGENTS.md` och `CLAUDE.md` (styrfiler, alltid i kontext kontra skills vid behov).
 - Systersida: [Claude-kompassen](https://kentlundgren.github.io/AI-teknik/AI_modeller/Claude/olika_Claude_modeller/) beskriver arbetssättet (ytor, Cursor, Git och GitHub); den här sidan beskriver verktyget skills.
 - Projektets startsida: [`../README.md`](../README.md)

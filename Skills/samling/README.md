@@ -4,6 +4,8 @@
 
 De skills jag använder med mina AI-verktyg, samlade på en sida som jag kan rangordna och bedöma, med sök, filter och sortering. Planen står i [PRD.md](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/PRD.md).
 
+Sidan är en undersida till [Skills](https://kentlundgren.github.io/AI-teknik/Skills/), som förklarar hur skills fungerar (mappen beskrivs i [Skills README](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/README.md)).
+
 ## Så används den
 
 1. Kopiera [kallor.exempel.json](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/kallor.exempel.json) till `kallor_privat.json` och ange mapparna.
