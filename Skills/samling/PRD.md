@@ -1,6 +1,6 @@
 # PRD: Min skill-samling
 
-**Version 0.1 · 2026-12-30 · utkast, inget är byggt**
+**Version 0.2 · 2026-12-30 · utkast, byggsteg 1 och 2 är byggda**
 
 En sida som visar mina skills samlade, där jag kan rangordna och kommentera dem. Det jag tycker ska sedan kunna läsas av [skill-analys](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/skill-analys/SKILL.md) vid nästa körning.
 
@@ -110,7 +110,7 @@ Båda modulerna testas bara genom sina gränssnitt. Katalogbyggaren testas med p
 
 ## Sidan
 
-- `index.html`, `styles.css` och `script.js`, utan byggsteg och ramverk.
+- `index.html`, `styles.css`, `tillstand.js` (samlingens tillstånd) och `script.js`, utan byggsteg och ramverk.
 - Fungerar med mus, tangentbord och på mobil (375 px bredd). Varje kort kan flyttas också med knappar.
 - Kommentarer visas som ren text, aldrig som HTML.
 - Hörnlänkarna `{ } GitHub` och `</> teknik`, ankare på rubriker, versionsrad och README, enligt repots regler.

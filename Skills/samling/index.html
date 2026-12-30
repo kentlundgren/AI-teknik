@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  index.html
+  Min skill-samling: mina skills från flera ställen, samlade på en sida (se PRD.md).
+
+  Filer: index.html (struktur), styles.css (utseende), tillstand.js (filter och
+  sortering, utan DOM), script.js (ritar och tar emot klick).
+
+  UPPDATERING 2026-12-30: första versionen, läsande (byggsteg 2). Version 1.0.
+-->
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Min skill-samling</title>
+  <meta name="description" content="De skills jag använder med mina AI-verktyg, samlade på en sida med sök, filter och sortering.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="brodsmulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="../../">AI-teknik</a></li>
+      <li><a href="../">Skills</a></li>
+      <li aria-current="page">Min skill-samling</li>
+    </ol>
+  </nav>
+
+  <header class="ram">
+    <h1 id="min-skill-samling"><a class="ankare" href="#min-skill-samling">Min skill-samling</a></h1>
+    <p>En skill är en instruktion som ett AI-verktyg läser när uppgiften kräver det. Här har jag samlat mina,
+      för att se vad jag har och var de ligger. Hur skills fungerar står på <a href="../">Skills-sidan</a>.</p>
+  </header>
+
+  <main class="ram">
+    <section aria-labelledby="urval">
+      <h2 id="urval"><a class="ankare" href="#urval">Sök och sortera</a></h2>
+      <div class="reglage">
+        <label>Sök
+          <input type="search" id="sok" autocomplete="off">
+        </label>
+        <label>Källa
+          <select id="kalla"></select>
+        </label>
+        <label>Kategori
+          <select id="kategori"></select>
+        </label>
+        <label id="upphovFalt" hidden>Upphov
+          <select id="upphov"></select>
+        </label>
+        <label>Sortering
+          <select id="sortering">
+            <option value="ordning">Min ordning</option>
+            <option value="namn">Namn</option>
+            <option value="andrad">Senast ändrad</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section aria-labelledby="samlingen">
+      <h2 id="samlingen"><a class="ankare" href="#samlingen">Samlingen</a></h2>
+      <p id="status" role="status">Läser in …</p>
+      <ol id="kort" class="kort"></ol>
+    </section>
+
+    <section class="egen" aria-labelledby="egen-fil">
+      <h2 id="egen-fil"><a class="ankare" href="#egen-fil">Öppna en egen katalogfil</a></h2>
+      <p>Välj en katalogfil från din dator, till exempel <code>katalog_privat.json</code>.
+        Filen läses bara i webbläsaren och skickas ingenstans.</p>
+      <label for="fil" class="dold">Katalogfil</label>
+      <input type="file" id="fil" accept=".json,application/json">
+      <p id="filfel" role="alert"></p>
+    </section>
+  </main>
+
+  <footer class="ram">
+    <p class="versionsrad">Version 1.0 · 2026-12-30 · Kent Lundgren</p>
+  </footer>
+
+  <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Skills/samling"
+     target="_blank" rel="noopener">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Teknik och metod">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="techModal" role="dialog" aria-modal="true" aria-labelledby="techTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
+      <h2 id="techTitle">Hur sidan är byggd</h2>
+      <h3>Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Utan ramverk</h4>
+          <p>HTML, CSS och JavaScript. Inget byggsteg och inga bibliotek.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Data för sig</h4>
+          <p>Korten läses ur <code>skills.json</code>, som ett Python-skript bygger från mina skill-filer.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Ingen server</h4>
+          <p>Sidan skickar ingenting. En egen fil läses direkt i webbläsaren.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Text, aldrig HTML</h4>
+          <p>Allt som kommer ur filerna sätts in som ren text.</p>
+        </div>
+      </div>
+      <h3>Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Frågor före bygget</h4>
+          <p>Besluten togs genom frågor i omgångar och skrevs sedan ned i en PRD (ett kravdokument).</p>
+        </div>
+        <div class="tech-card">
+          <h4>Små gränssnitt</h4>
+          <p>Filter och sortering ligger i en egen modul som testas för sig.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tillstand.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

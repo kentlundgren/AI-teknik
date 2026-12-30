@@ -12,6 +12,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8793", "--directory", "C:/Users/kentl/OneDrive/AI/AI-teknik/Presentationer/Nr3"],
       "port": 8793
+    },
+    {
+      "name": "skill-samling",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8794", "--directory", "Skills/samling"],
+      "port": 8794
     }
   ]
 }
