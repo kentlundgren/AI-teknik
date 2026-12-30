@@ -3,16 +3,16 @@ name: skill-analys
 description: "Analysera användarens skills objektivt och subjektivt. Visar användning, värdering, utvecklingspotential och rensningskandidater. Bygger vidare på tidigare analyser. Aktiveras när användaren ber om skill-analys, skillanalys, analysera mina skills eller liknande."
 metadata:
   type: workflow
-  version: "1.0"
+  version: "1.1"
+  created_via: conversation
   purpose: Recurring meta-analysis of the user's skills with both usage tracking and subjective value
   created: 2026-12-30
+  last_updated: 2026-12-30 11:05 CEST (Stockholm)
 ---
 
 # Skill-analys
 
 Producera en tydlig, konsekvent rapport över användarens skills varje gång han ber om en "skill-analys".
-
-**Aktuellt antal skills (Grok):** 48 (efter att användaren tagit bort två skills för att komma under maxgränsen på 50).
 
 ## När du ska använda detta skill
 - Användaren skriver "skill-analys", "analysera mina skills", "vilka skills används mest/minst" eller liknande.
@@ -20,15 +20,17 @@ Producera en tydlig, konsekvent rapport över användarens skills varje gång ha
 ## Arbetsgång
 
 1. Läs in den senaste analysen från `references/usage-and-value.md` (om den finns).
-2. Uppdatera loggen med eventuell ny information från den aktuella konversationen (vilka skills som använts, nya värderingar användaren nämner).
-3. Producera rapporten enligt formatet nedan.
-4. Lägg till 1–2 konkreta förslag på hur själva analysen kan förbättras nästa gång.
-5. Spara den uppdaterade loggen i `references/usage-and-value.md`.
+2. Räkna aktuellt antal skills dynamiskt: kör `ls /root/.grok/server-skills/ | wc -l` (eller motsvarande) och notera närhet till maxgränsen 50.
+3. Extrahera metadata från alla `SKILL.md` (created, last_updated, version där det finns) för att identifiera äldre, nyligen uppdaterade och aldrig uppdaterade skills.
+4. Uppdatera loggen med eventuell ny information från den aktuella konversationen (vilka skills som använts, nya värderingar, markeringar som "historisk" m.m.).
+5. Producera rapporten enligt formatet nedan.
+6. Lägg till 1–2 konkreta förslag på hur själva analysen kan förbättras nästa gång.
+7. Spara den uppdaterade loggen i `references/usage-and-value.md`.
 
 ## Rapportformat
 
 ### Översikt
-Kort sammanfattning (antal skills, närmar vi oss 50-gränsen?).
+Kort sammanfattning (dynamiskt räknat antal skills, närmar vi oss 50-gränsen?).
 
 ### Skills med högt subjektivt värde
 Lista skills som användaren uttryckligen värderar högt, även om de används sällan.  
@@ -40,25 +42,52 @@ Topp 5 baserat på tillgänglig information och mönster.
 ### Minst använda + lågt värde
 Topp 5 kandidater för eventuell borttagning (låg användning + lågt uttryckt värde + inte uppdaterad på länge).
 
+### Historiska skills
+Skills som användaren markerat som enbart historiskt intressanta (t.ex. från tidigare jobb). Dessa kan ha pedagogiskt värde för att se hur man arbetade, men prioriteras för borttagning om gränsen på 50 nås och utrymme behövs. Exempel: `bad-uppfoljning-controller` (användes i tidigare jobb i Simrishamns kommun, har nu endast historiskt intresse).
+
 ### Utvecklingspotential
 Skills som användaren vill göra bättre över tid.
 
 ### Förbättringsförslag för nästa analys
 1–2 konkreta idéer (t.ex. "lägg till datum för senaste uppdatering", "be användaren sätta värde 1–5 på 3 skills").
 
+### Rensningsprotokoll (vid närhet till 50-gränsen)
+När antalet skills är 48–50: producera en prioriterad rensningslista. Prioritera först historiska skills, sedan tidsbundna/specifika med lågt uttryckt värde. Fråga alltid användaren innan något föreslås tas bort. Motivera varje kandidat med värde + ålder + användning.
+
 ## Viktiga principer
 
 - Skilj alltid på **objektiv användning** och **subjektiv värdering**.
 - En skill med låg användning men högt värde ska inte föreslås för borttagning.
+- Historiska skills kan tas bort vid behov av utrymme, men behåll dem tills användaren godkänner.
 - Bygg alltid vidare på tidigare analys – upprepa inte från noll.
 - Var transparent om vad som är uppmätt och vad som är bedömt.
+- Föreslå vid behov 2–3 konkreta cross-references som saknas mellan skills (enligt meta-skill-global-persistence).
 
 ## Cross-references
 
-- Lokal Grok-version: Denna skill finns också som en Grok-skill (`skill-analys`) för användaren.
+- GitHub-version (tillgänglig för flera LLM:er): https://github.com/kentlundgren/AI-teknik/tree/main/.claude/skills/skill-analys
 - Använd `controllerutangranser-blog-generator` om du vill skriva ett inlägg om meta-användning av skills.
 - Använd `ai-minne-formagor-organisation` när analysen handlar om hur skills, minne och organisation hänger ihop.
+- Använd `meta-skill-global-persistence` för regler om cross-references och uppdatering av skills.
 
 ## Referenser
 
 Ingen extern källa. Analysen bygger på användarens egna skills och uttryckta värderingar.
+
+## Senaste ändringar
+- **2026-12-30 11:05 CEST (Stockholm)**: Uppdaterade till version 1.1. Införde dynamisk räkning av skills, metadata-extraktion, kategori för historiska skills (med exempel bad-uppfoljning-controller), rensningsprotokoll som prioriterar historiska vid 50-gränsen, och förstärkta principer. Uppdaterade arbetsgång och rapportformat.
+- **2026-12-30 10:48 CEST (Stockholm)**: Skapade skill-analys version 1.0.
+
+## Framtida optimering med SkillOpt (när du sitter vid dator)
+
+När du har tillgång till en dator med Python-miljö och LLM API-nycklar (OpenAI, Claude m.fl.), använd **Microsoft SkillOpt** (https://github.com/microsoft/SkillOpt/tree/main) för att optimera detta skill.
+
+**Varför SkillOpt?** Det behandlar SKILL.md som en trainable text-parameter för frusna LLM-agenter. Med trajectory-driven edits, validation-gated updates, epochs och bounded edits (add/delete/replace) förbättras instruktionerna iterativt – endast validerade förbättringar accepteras. Ger kompaktare, mer pålitliga `best_skill.md` som deployas direkt.
+
+**Snabbstart:**
+1. `git clone https://github.com/microsoft/SkillOpt.git && cd SkillOpt`
+2. `pip install skillopt` (eller med WebUI: `pip install -e ".[webui]"`)
+3. Förbered task/benchmark för detta skill + valideringskriterier (t.ex. korrekt rapportformat, korrekt prioritering av historiska skills).
+4. Kör optimiseringsloop (rollout → reflect → edit → validate).
+5. Testa `best_skill.md`, deploya efter review.
+6. För automatisk evolution: SkillOpt-Sleep.
