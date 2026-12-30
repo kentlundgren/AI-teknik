@@ -3,11 +3,11 @@ name: skill-analys
 description: "Analysera användarens skills objektivt och subjektivt. Visar användning, värdering, utvecklingspotential och rensningskandidater. Bygger vidare på tidigare analyser. Aktiveras när användaren ber om skill-analys, skillanalys, analysera mina skills eller liknande."
 metadata:
   type: workflow
-  version: "1.1"
+  version: "1.2"
   created_via: conversation
   purpose: Recurring meta-analysis of the user's skills with both usage tracking and subjective value
   created: 2026-12-30
-  last_updated: 2026-12-30 11:05 CEST (Stockholm)
+  last_updated: 2026-12-30 11:30 CEST (Stockholm)
 ---
 
 # Skill-analys
@@ -54,6 +54,20 @@ Skills som användaren vill göra bättre över tid.
 ### Rensningsprotokoll (vid närhet till 50-gränsen)
 När antalet skills är 48–50: producera en prioriterad rensningslista. Prioritera först historiska skills, sedan tidsbundna/specifika med lågt uttryckt värde. Fråga alltid användaren innan något föreslås tas bort. Motivera varje kandidat med värde + ålder + användning.
 
+### Problem med borttagning av skills
+Användaren har upprepade gånger haft problem med att skills återskapas efter radering (både via UI på grok.com/skills och via lokal radering i `/root/.grok/server-skills/`). Exempel: berlin-schillerkiez-trip och intervju-skillsen (18–21 aug 2026) har återkommit flera gånger efter borttagning.
+
+**Möjliga orsaker:** Asynkron synkronisering mellan UI och filsystem, automatisk återställning från backup/session-minne, eller annan process som återregistrerar skills.
+
+**Arbetsregel vid borttagning:**
+- När användaren ber om att ta bort en eller flera skills: radera katalogerna under `/root/.grok/server-skills/<skill-namn>/` med `rm -rf`.
+- Verifiera omedelbart med `ls` att de är borta.
+- Uppdatera loggen i `references/usage-and-value.md`.
+- Notera i rapporten att raderingen skett och att återskapande kan förekomma.
+- Om skills återkommer: radera igen och dokumentera det som ett känt problem.
+
+**Framtida förbättring:** Undersök om det finns ett mer permanent sätt att markera skills som "raderade" (t.ex. via en ignore-lista i loggen eller meta-skill) så att de inte återskapas automatiskt. Tills vidare: upprepa radering vid behov och var transparent om problemet.
+
 ## Viktiga principer
 
 - Skilj alltid på **objektiv användning** och **subjektiv värdering**.
@@ -75,6 +89,7 @@ När antalet skills är 48–50: producera en prioriterad rensningslista. Priori
 Ingen extern källa. Analysen bygger på användarens egna skills och uttryckta värderingar.
 
 ## Senaste ändringar
+- **2026-12-30 11:30 CEST (Stockholm)**: Uppdaterade till version 1.2. Lade till sektion om problem med borttagning av skills (återskapande efter radering). Dokumenterade arbetsregel för radering via rm -rf och verifiering. Noterade kända exempel (berlin och intervju-skills).
 - **2026-12-30 11:05 CEST (Stockholm)**: Uppdaterade till version 1.1. Införde dynamisk räkning av skills, metadata-extraktion, kategori för historiska skills (med exempel bad-uppfoljning-controller), rensningsprotokoll som prioriterar historiska vid 50-gränsen, och förstärkta principer. Uppdaterade arbetsgång och rapportformat.
 - **2026-12-30 10:48 CEST (Stockholm)**: Skapade skill-analys version 1.0.
 
