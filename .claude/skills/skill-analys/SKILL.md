@@ -7,12 +7,15 @@ metadata:
   created_via: conversation
   purpose: Recurring meta-analysis of the user's skills with both usage tracking and subjective value
   created: 2026-12-30
-  last_updated: 2026-12-30 11:40 CEST (Stockholm)
+  last_updated: 2026-12-30 11:50 CEST (Stockholm)
 ---
 
-# Skill-analys
+# Skill-analys (version 1.3 – senast uppdaterad 2026-12-30 11:50 CEST)
 
 Producera en tydlig, konsekvent rapport över användarens skills varje gång han ber om en "skill-analys".
+
+**Aktuell version:** 1.3  
+**Senast uppdaterad:** 2026-12-30 11:50 CEST (Stockholm)
 
 ## När du ska använda detta skill
 - Användaren skriver "skill-analys", "analysera mina skills", "vilka skills används mest/minst" eller liknande.
