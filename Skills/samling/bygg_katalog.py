@@ -31,11 +31,17 @@ class Stopp(Exception):
 # --- Källor (adaptrar). Varje källa har las() -> (poster, varningar) ---
 
 class MappKalla:
-    """En mapp på disk med en undermapp per skill."""
+    """En mapp på disk med en undermapp per skill.
 
-    def __init__(self, etikett, mapp):
+    publik=True betyder att mappen redan ligger i ett publikt repo: dess skills
+    är publika om jag inte säger nej. Namn i utom hålls dolda ändå.
+    """
+
+    def __init__(self, etikett, mapp, publik=False, utom=()):
         self.etikett = etikett
         self.mapp = Path(mapp).expanduser()
+        self.publik = publik
+        self.utom = {_id(namn) for namn in utom}
 
     def las(self):
         if not self.mapp.is_dir():
@@ -61,6 +67,7 @@ class MappKalla:
         beskrivning = huvud.get("description", "")
         konto = manifest.get(fil.parent.name, {})
         return {
+            "publik_kalla": self.publik and _id(namn) not in self.utom,
             "namn": namn,
             "beskrivning": beskrivning,
             "version": huvud.get("version") or _version_i_rubrik(brodtext),
@@ -104,6 +111,7 @@ class ListKalla:
                     "sokvag": str(self.fil),
                     "upphov": rad.get("upphov", "egen"),
                     "pekare": False,
+                    "publik_kalla": False,
                     "innehall": "",
                 }
                 for rad in rader
@@ -118,7 +126,9 @@ class ListKalla:
 def bygg_katalog(kallor, omdomen):
     """Returnerar (hela_katalogen, publika_katalogen, varningar).
 
-    En skill är publik bara om omdömet säger "publik": true.
+    En skill är publik om omdömet säger "publik": true, eller om den finns i en
+    publik mapp och omdömet inte säger "publik": false. I det andra fallet byggs
+    det publika kortet bara av det som står i de publika mapparna.
     """
     grupper, varningar = {}, []
     for kalla in kallor:
@@ -130,30 +140,21 @@ def bygg_katalog(kallor, omdomen):
     bedomningar = omdomen.get("skills", {})
     ordning = {skill_id: plats for plats, skill_id in enumerate(omdomen.get("ordning", []))}
 
-    hela = []
+    hela, publika = [], []
     for skill_id in sorted(grupper, key=lambda i: (ordning.get(i, len(ordning)), i)):
         kopior = grupper[skill_id]
-        fulla = [k for k in kopior if not k["pekare"]] or kopior
-        huvudkopia = max(fulla, key=lambda k: k["andrad"])
         eget = bedomningar.get(skill_id, {})
-        hela.append({
-            "id": skill_id,
-            "namn": huvudkopia["namn"],
-            "beskrivning": eget.get("beskrivning") or huvudkopia["beskrivning"],
-            "kallor": sorted({k["kalla"] for k in kopior}),
-            "version": huvudkopia["version"],
-            "andrad": huvudkopia["andrad"],
-            "kategori": eget.get("kategori", ""),
-            "upphov": huvudkopia["upphov"],
-            "skiljer_sig": len({k["innehall"] for k in fulla if k["innehall"]}) > 1,
-            "sokvagar": [k["sokvag"] for k in kopior],
-        })
+        kort = _kort(skill_id, kopior, eget)
+        fran_publik_mapp = [k for k in kopior if k["publik_kalla"]]
+        kort["publik_forvald"] = bool(fran_publik_mapp)
+        hela.append(kort)
 
-    publika = [
-        {falt: kort[falt] for falt in PUBLIKA_FALT}
-        for kort in hela
-        if bedomningar.get(kort["id"], {}).get("publik") is True
-    ]
+        val = eget.get("publik")
+        if val is True:
+            publika.append({falt: kort[falt] for falt in PUBLIKA_FALT})
+        elif val is None and fran_publik_mapp:
+            oppet = _kort(skill_id, fran_publik_mapp, eget)
+            publika.append({falt: oppet[falt] for falt in PUBLIKA_FALT})
     return hela, publika, varningar
 
 
@@ -165,14 +166,23 @@ def kor(mapp):
         raise Stopp("kallor_privat.json saknas. Utgå från kallor.exempel.json.")
 
     omdomen = _las_json(mapp / "skills_privat.json")
-    if omdomen is None:
-        if _las_json(mapp / "skills.json"):
-            raise Stopp("skills_privat.json saknas men skills.json har kort. Inget skrivet.")
-        omdomen = {}
+    saknar_omdomen = omdomen is None
+    omdomen = omdomen or {}
 
     typer = {"mapp": MappKalla, "lista": ListKalla}
-    kallor = [typer[k["typ"]](k["etikett"], _fran(mapp, k["sokvag"])) for k in konfiguration]
+    kallor = [
+        typer[k["typ"]](
+            k["etikett"], _fran(mapp, k["sokvag"]),
+            **{n: k[n] for n in ("publik", "utom") if n in k},
+        )
+        for k in konfiguration
+    ]
     hela, publika, varningar = bygg_katalog(kallor, omdomen)
+
+    if saknar_omdomen:
+        forsvinner = {k["id"] for k in _las_json(mapp / "skills.json") or []} - {k["id"] for k in publika}
+        if forsvinner:
+            raise Stopp(f"skills_privat.json saknas och {len(forsvinner)} publika kort skulle försvinna. Inget skrivet.")
 
     _skriv_json(mapp / "katalog_privat.json", hela)
     _skriv_json(mapp / "skills.json", publika)
@@ -180,6 +190,23 @@ def kor(mapp):
 
 
 # --- Internt ---
+
+def _kort(skill_id, kopior, eget):
+    """Ett kort av ett antal kopior. Fullversioner går före pekare."""
+    fulla = [k for k in kopior if not k["pekare"]] or kopior
+    huvudkopia = max(fulla, key=lambda k: k["andrad"])
+    return {
+        "id": skill_id,
+        "namn": huvudkopia["namn"],
+        "beskrivning": eget.get("beskrivning") or huvudkopia["beskrivning"],
+        "kallor": sorted({k["kalla"] for k in kopior}),
+        "version": huvudkopia["version"],
+        "andrad": huvudkopia["andrad"],
+        "kategori": eget.get("kategori", ""),
+        "upphov": huvudkopia["upphov"],
+        "skiljer_sig": len({k["innehall"] for k in fulla if k["innehall"]}) > 1,
+        "sokvagar": [k["sokvag"] for k in kopior],
+    }
 
 def _fran(mapp, sokvag):
     sokvag = Path(sokvag).expanduser()

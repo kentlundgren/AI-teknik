@@ -12,7 +12,9 @@
   {
     "typ": "mapp",
     "etikett": "AI-teknik",
-    "sokvag": "../../.claude/skills"
+    "sokvag": "../../.claude/skills",
+    "publik": true,
+    "utom": []
   },
   {
     "typ": "lista",

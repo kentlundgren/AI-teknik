@@ -8,6 +8,7 @@
 
   UPPDATERING 2026-12-30: första versionen, läsande (byggsteg 2). Version 1.0.
   UPPDATERING 2026-12-30: rangordna, bedöma, importera och exportera (byggsteg 3). Version 1.1.
+  UPPDATERING 2026-12-30: rangordna och kommentera direkt, utan egen fil. Version 1.2.
 -->
 <html lang="sv">
 <head>
@@ -48,7 +49,7 @@
         <label id="upphovFalt" hidden>Upphov
           <select id="upphov"></select>
         </label>
-        <label class="egetFalt" hidden>Status
+        <label>Status
           <select id="filterStatus">
             <option value="">Alla</option>
             <option value="aktiv">Aktiv</option>
@@ -68,7 +69,7 @@
             <option value="ordning">Min ordning</option>
             <option value="namn">Namn</option>
             <option value="andrad">Senast ändrad</option>
-            <option value="varde" class="egetVal" hidden>Värde</option>
+            <option value="varde">Värde</option>
           </select>
         </label>
       </div>
@@ -81,7 +82,7 @@
         <button type="button" id="exportera">Exportera mina omdömen</button>
         <span id="sparlage" role="status"></span>
         <p class="tips">Dra i <span aria-hidden="true">⠿</span> eller använd pilarna för att rangordna.
-          Spara den exporterade filen som <code>skills_privat.json</code> i sidans mapp.</p>
+          Ordning och kommentarer sparas bara i den här webbläsaren. Exportera för att få dem som en fil.</p>
       </div>
       <datalist id="kategorier"></datalist>
       <ol id="kort" class="kort"></ol>
@@ -99,7 +100,7 @@
   </main>
 
   <footer class="ram">
-    <p class="versionsrad">Version 1.1 · 2026-12-30 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.2 · 2026-12-30 · Kent Lundgren</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/AI-teknik/tree/main/Skills/samling"

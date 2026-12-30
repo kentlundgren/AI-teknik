@@ -22,6 +22,7 @@
 
   UPPDATERING 2026-12-30: första versionen, byggsteg 2.
   UPPDATERING 2026-12-30: omdömen, rangordning, lagring och export, byggsteg 3.
+  UPPDATERING 2026-12-30: publik_forvald (skills ur publika mappar) räknas som publik.
 */
 (function (rot) {
   "use strict";
@@ -136,7 +137,7 @@
       return Object.assign({}, post, {
         kategori: eget.kategori !== undefined ? eget.kategori : (post.kategori || ""),
         beskrivning: eget.beskrivning || post.beskrivning || "",
-        publik: eget.publik === true,
+        publik: eget.publik !== undefined ? eget.publik : post.publik_forvald === true,
         varde: eget.varde || "",
         status: eget.status || "",
         kommentar: eget.kommentar || "",

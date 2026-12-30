@@ -40,6 +40,18 @@ class KatalogTest(unittest.TestCase):
         _, publika, _ = self.bygg(omdomen)
         self.assertEqual(set(publika[0]), set(PUBLIKA_FALT))
 
+    def test_publik_mapp_publiceras_utan_att_lacka_privata_kopior(self):
+        skriv_skill(self.a, "x", "description: Privat text")
+        skriv_skill(self.b, "x", "description: Öppen text")
+        skriv_skill(self.b, "nej", "description: T")
+        skriv_skill(self.b, "dold", "description: T")
+        kallor = [MappKalla("Privat", self.a), MappKalla("Repo", self.b, publik=True, utom=["dold"])]
+        hela, publika, _ = bygg_katalog(kallor, {"skills": {"nej": {"publik": False}}})
+        self.assertEqual([k["id"] for k in publika], ["x"])
+        self.assertEqual(publika[0]["beskrivning"], "Öppen text")
+        self.assertEqual(publika[0]["kallor"], ["Repo"])
+        self.assertEqual({k["id"]: k["publik_forvald"] for k in hela}, {"x": True, "nej": True, "dold": False})
+
     def test_pekare_och_fullversion_blir_ett_kort(self):
         skriv_skill(self.a, "x", "description: 'Pekar-skill: se B'\nversion: 9")
         skriv_skill(self.b, "x", "description: >\n  Den fulla\n  texten\nmetadata:\n  version: \"2.0\"")

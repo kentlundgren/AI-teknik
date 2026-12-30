@@ -11,7 +11,7 @@ Sidan är en undersida till [Skills](https://kentlundgren.github.io/AI-teknik/Sk
 1. Kopiera [kallor.exempel.json](https://github.com/kentlundgren/AI-teknik/blob/main/Skills/samling/kallor.exempel.json) till `kallor_privat.json` och ange mapparna.
 2. Kör `python bygg_katalog.py` i mappen.
 3. Öppna sidan och välj `katalog_privat.json` längst ned, tillsammans med `skills_privat.json` om den finns.
-4. Rangordna, bedöm och markera vad som ska vara publikt.
+4. Rangordna, bedöm och markera vad som ska vara publikt. Skills ur en mapp med `"publik": true` i `kallor_privat.json` är publika från början.
 5. Exportera och spara filen som `skills_privat.json` i mappen.
 6. Kör `python bygg_katalog.py` igen, så att `skills.json` uppdateras.
 

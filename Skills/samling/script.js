@@ -5,22 +5,22 @@
   UPPDATERING 2026-12-30: första versionen. Version 1.0.
   UPPDATERING 2026-12-30: rangordna, bedöma, importera och exportera. Redigeringen
   visas bara när en egen katalogfil är öppnad. Version 1.1.
+  UPPDATERING 2026-12-30: rangordning, värde, status och kommentar går att använda
+  direkt i den publika vyn. Publikval och publik beskrivning kräver egen fil. Version 1.2.
 */
 (function () {
   "use strict";
 
   let lagring = null;
   try { lagring = window.localStorage; } catch (fel) { /* lagring avstängd */ }
-  // Två lägen: den publika vyn ser aldrig mina sparade omdömen.
-  const publikSamling = window.Samling.skapa();
-  const egenSamling = window.Samling.skapa(lagring);
-  let samling = publikSamling;
+  const samling = window.Samling.skapa(lagring);
   const el = function (id) { return document.getElementById(id); };
   const reglage = ["sok", "kalla", "kategori", "upphov", "filterStatus", "filterPublik", "sortering"];
   const BESKRIVNING_MAX = 180; // tecken som visas innan resten fälls ut
   let privat = false;
   const oppna = new Set(); // vilka korts omdömen som är utfällda
   let dras = null;
+  let platsnummer = new Map();
 
   function skapaElement(tagg, klass, text) {
     const nod = document.createElement(tagg);
@@ -72,6 +72,11 @@
     return nod;
   }
 
+  // Den publika vyn visar bara skills som finns i den inlästa katalogen.
+  function synliga(filter, sortering) {
+    return samling.visa(filter, sortering).filter(function (k) { return privat || !k.borttagen; });
+  }
+
   // Sparar ett fält och uppdaterar bara kortets märken, så att markören ligger kvar.
   function bedom(k, namn, varde, rad) {
     const andring = {};
@@ -118,14 +123,15 @@
     publikRad.append(publik, "Visa publikt");
 
     detaljer.append(
-      skapaElement("summary", "", "Mina omdömen"),
-      publikRad,
+      skapaElement("summary", "", "Kommentera och bedöm"),
       falt("Värde 1–5", varde),
       falt("Status", status),
       falt("Kategori", kategori),
-      falt("Kommentar (privat)", kommentar),
-      falt("Publik beskrivning (ersätter originalet)", egen)
+      falt("Kommentar (sparas i din webbläsare)", kommentar)
     );
+    if (privat) {
+      detaljer.append(publikRad, falt("Publik beskrivning (ersätter originalet)", egen));
+    }
     return detaljer;
   }
 
@@ -171,7 +177,7 @@
     });
     nod.append(
       handtag,
-      skapaElement("span", "plats", "Plats " + (k.plats + 1)),
+      skapaElement("span", "plats", "Plats " + platsnummer.get(k.id)),
       knapp("topp", "⤒", "Flytta överst", i > 0 || k.plats > 0 ? 0 : null),
       knapp("upp", "↑", "Flytta upp", i > 0 ? kort[i - 1].plats : null),
       knapp("ner", "↓", "Flytta ner", i < kort.length - 1 ? kort[i + 1].plats : null)
@@ -192,10 +198,10 @@
     if (k.version) { fakta.push("version " + k.version); }
     if (k.andrad) { fakta.push("ändrad " + k.andrad); }
 
-    if (privat && el("sortering").value === "ordning") { rad.append(flyttrad(k, i, kort, rad)); }
+    if (el("sortering").value === "ordning") { rad.append(flyttrad(k, i, kort, rad)); }
     rad.append(rubrik, marken(k), beskrivning(k.beskrivning));
     if (fakta.length) { rad.append(skapaElement("p", "fakta", fakta.join(" · "))); }
-    if (privat) { rad.append(omdomen(k, rad)); }
+    rad.append(omdomen(k, rad));
     return rad;
   }
 
@@ -204,7 +210,7 @@
     el("sparlage").textContent = lage.sparfel
       ? "Webbläsaren kan inte spara. Exportera innan du stänger sidan."
       : !lage.harOmdomen
-        ? "Inga omdömen inlästa. Har du en skills_privat.json, öppna den innan du exporterar."
+        ? "Inget ändrat än."
         : lage.osparat ? "Ändringar som inte är exporterade." : "Allt är exporterat.";
   }
 
@@ -214,17 +220,19 @@
       kalla: el("kalla").value,
       kategori: el("kategori").value,
       upphov: el("upphov").value,
-      status: privat ? el("filterStatus").value : "",
+      status: el("filterStatus").value,
       publik: privat ? el("filterPublik").value : ""
     };
-    const kort = samling.visa(filter, el("sortering").value);
-    const antal = samling.val().antal;
+    const kort = synliga(filter, el("sortering").value);
+    const alla = synliga();
+    const antal = alla.length;
+    platsnummer = new Map(alla.map(function (k, i) { return [k.id, i + 1]; }));
     el("kort").replaceChildren.apply(el("kort"), kort.map(ritaKort));
     el("status").textContent = antal === 0
       ? "Inga skills är publicerade än."
       : "Visar " + kort.length + " av " + antal + " skills" + (privat ? " ur din egen fil." : ".");
-    el("verktyg").hidden = !privat;
-    if (privat) { visaLage(); }
+    el("verktyg").hidden = antal === 0;
+    visaLage();
   }
 
   function fyllVal(id, varden) {
@@ -246,10 +254,8 @@
   }
 
   function ladda(katalog, nyaOmdomen) {
-    const vald = privat ? egenSamling : publikSamling;
-    vald.ladda(katalog, nyaOmdomen);
-    samling = vald;
-    document.querySelectorAll(".egetFalt, .egetVal").forEach(function (nod) { nod.hidden = !privat; });
+    samling.ladda(katalog, nyaOmdomen);
+    document.querySelectorAll(".egetFalt").forEach(function (nod) { nod.hidden = !privat; });
     fyllListor();
     rita();
   }
@@ -263,15 +269,16 @@
     el("filfel").textContent = "";
     Promise.all(filer.map(function (fil) { return fil.text().then(JSON.parse); }))
       .then(function (innehall) {
-        const katalog = innehall.find(Array.isArray) || senasteKatalog;
+        const egenKatalog = innehall.find(Array.isArray);
+        const katalog = egenKatalog || senasteKatalog;
         const nya = innehall.find(function (data) { return !Array.isArray(data); });
-        if (!katalog) { throw new Error("Välj katalog_privat.json också."); }
-        if (nya && egenSamling.lage().osparat &&
+        if (!katalog) { throw new Error("Katalogen är inte inläst än."); }
+        if (nya && samling.lage().osparat &&
             !window.confirm("Ändringar i webbläsaren är inte exporterade. Ersätta dem med filen?")) {
           return;
         }
         const varPrivat = privat;
-        privat = true;
+        privat = privat || Boolean(egenKatalog);
         try {
           ladda(katalog, nya);
         } catch (fel) {
@@ -337,6 +344,7 @@
     })
     .then(function (katalog) {
       if (privat) { return; } // en egen fil har redan öppnats
+      senasteKatalog = katalog;
       ladda(katalog);
       // Kortens ankare finns först nu.
       const mal = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));

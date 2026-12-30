@@ -1,6 +1,6 @@
 # PRD: Min skill-samling
 
-**Version 0.4 · 2026-12-30 · utkast, byggsteg 1–4 är byggda**
+**Version 0.5 · 2026-12-30 · utkast, byggsteg 1–4 är byggda**
 
 En sida som visar mina skills samlade, där jag kan rangordna och kommentera dem. Det jag tycker ska sedan kunna läsas av [skill-analys](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/skill-analys/SKILL.md) vid nästa körning.
 
@@ -52,7 +52,8 @@ Samma skill finns ofta i flera källor, till exempel som pekare och som fullvers
 
 Repot är publikt. Därför gäller:
 
-- En ny skill är dold tills jag markerar den som publik.
+- En ny skill är dold tills jag markerar den som publik. Undantag: skills i en mapp som redan är publik (`"publik": true` i källkonfigurationen) visas direkt, och kortet byggs då bara av det som står i den mappen. Enskilda namn kan undantas med `"utom"`.
+- Rangordning och kommentarer går att använda direkt på sidan. De sparas i besökarens egen webbläsare.
 - En publik beskrivning kan jag skriva om, eftersom originalet ibland nämner saker som inte hör hemma på en öppen sida.
 - De privata filerna läggs i `.gitignore` **innan de skapas första gången**.
 - Sidan skickar ingenting till någon server.
