@@ -28,3 +28,5 @@ __pycache__/
 
 # Skill-samlingens privata filer (omdömen, hela katalogen, källsökvägar)
 Skills/samling/*_privat.json
+# Skill-analys loggar (användning och omdömen) hör inte hemma i det publika repot
+.claude/skills/skill-analys/references/

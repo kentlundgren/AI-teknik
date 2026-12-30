@@ -40,6 +40,7 @@ Pedagogisk översikt om *vad* en skill är, *var* skills bor globalt kontra per 
 | [`kent-paverka-ai-verktyg`](./kent-paverka-ai-verktyg/) | v5 | Hitta, rösta och kommentera feature requests; logg i `LOGG.md` | — |
 | [`kent-presentationer`](./kent-presentationer/) | v15 | Mönster för självspelande presentationer (motor + data, hastigheter, `Nr1`/`Nr2`) | — |
 | [`kent-projektstruktur`](./kent-projektstruktur/) | v1.0 | Var ny kod, fil eller mapp ska ligga; redovisa alternativ när något skapas | — |
+| [`skill-analys`](https://github.com/kentlundgren/AI-teknik/blob/main/.claude/skills/skill-analys/SKILL.md) | v1.5 | Rapport över skills (användning, värde, rensning) med underlag från [skill-samlingen](https://kentlundgren.github.io/AI-teknik/Skills/samling/); frågar före radering | — |
 
 Skills som bara gäller **en del av repot** kan ligga närmare innehållet, till exempel [`kent-advanced-rag`](../../AI_modeller/Claude/olika_Claude_modeller/.claude/skills/kent-advanced-rag/) under Claude-kompassen.
 
@@ -50,7 +51,7 @@ Skills som bara gäller **en del av repot** kan ligga närmare innehållet, till
 | Agentiskt arbete | `kent-agentiska-arbetsfloden`, `langkatekesen-protokoll`, `kent-jobbsok-sortering` |
 | Arbetssätt och struktur | `kent-ai-arbetssatt`, `kent-projektstruktur`, `kent-paverka-ai-verktyg`, `kent-autohotkey`, `djupa-moduler-prd`, `grilla-mig` |
 | Innehåll och webb | `kent-presentationer`, `kent-interaktiv-rangordning`, `humanizer-ton`, `ai-prompt-modes` |
-| Översikt och uppföljning | `kent-hitta-projekt`, `kent-manadsrapport` |
+| Översikt och uppföljning | `kent-hitta-projekt`, `kent-manadsrapport`, `skill-analys` |
 
 ## Ny skill här
 
